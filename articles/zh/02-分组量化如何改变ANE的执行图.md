@@ -17,7 +17,7 @@
 设一个输出通道的 64 个输入权重代码为 q，每个代码是有符号 INT4。K64 分组量化把输入通道分成两个 K32 组，各组拥有独立 scale `s₀`、`s₁`：
 
 $$
-W = \operatorname{concat}(s_0q_0, s_1q_1),\qquad
+W = \mathrm{concat}(s_0q_0, s_1q_1),\qquad
 (Wx)_o = \sum_{g\in\{0,1\}} s_g\sum_{k\in g}q_{o,k}x_k .
 $$
 

@@ -17,7 +17,7 @@ This article uses two synthetic workloads. The performance experiment is a 512-c
 Consider one output channel with 64 signed INT4 input weight codes. The K64 grouped-weight probe divides them into two K32 groups, each with its own scale, `s₀` or `s₁`:
 
 $$
-W = \operatorname{concat}(s_0q_0, s_1q_1),\qquad
+W = \mathrm{concat}(s_0q_0, s_1q_1),\qquad
 (Wx)_o = \sum_{g\in\{0,1\}} s_g\sum_{k\in g}q_{o,k}x_k .
 $$
 
