@@ -20,7 +20,7 @@ Prefill 重置缓存，并包含首 token 采样。Decode 从准备好的缓存�
 
 ![预热后的 prefill 与 decode 吞吐。](../../docs/figures/g3-speed.svg)
 
-<!-- claim:g3.n.1024@g3-005 -->1K<!-- /claim --> 时，ANE prefill 为 <!-- claim:g3.prefill.1024.ane-rate@g3-006 -->832.4 token/s<!-- /claim -->，GPU 为 <!-- claim:g3.prefill.1024.gpu-rate@g3-007 -->3,235.9 token/s<!-- /claim -->；GPU 快 <!-- claim:g3.prefill.1024.gpu-faster@g3-008 -->3.89×<!-- /claim -->。<!-- claim:g3.n.16384@g3-009 -->16K<!-- /claim --> 时，两侧分别为 <!-- claim:g3.prefill.16384.ane-rate@g3-010 -->50.9 token/s<!-- /claim --> 和 <!-- claim:g3.prefill.16384.gpu-rate@g3-011 -->2,312.7 token/s<!-- /claim -->。这不是随输入增长而逐渐下降的同一条平滑曲线。
+<!-- claim:g3.n.1024@g3-005 -->1K<!-- /claim --> 时，ANE prefill 为 <!-- claim:g3.prefill.1024.ane-rate@g3-006 -->832.4 token/s<!-- /claim -->，GPU 为 <!-- claim:g3.prefill.1024.gpu-rate@g3-007 -->3,235.9 token/s<!-- /claim -->；GPU 的速度是 ANE 的 <!-- claim:g3.prefill.1024.gpu-faster@g3-008 -->3.89 倍<!-- /claim -->。<!-- claim:g3.n.16384@g3-009 -->16K<!-- /claim --> 时，两侧分别为 <!-- claim:g3.prefill.16384.ane-rate@g3-010 -->50.9 token/s<!-- /claim --> 和 <!-- claim:g3.prefill.16384.gpu-rate@g3-011 -->2,312.7 token/s<!-- /claim -->。这不是随输入增长而逐渐下降的同一条平滑曲线。
 
 ANE 的图包含 <!-- claim:g3.graph-contexts@g3-012 -->256 / 2K / 32K<!-- /claim --> 上下文。一个能装入较小图的 prompt，可能在下一步 decode 时越过容量边界。原始事件显示，从 <!-- claim:g3.n.2048@g3-013 -->2K<!-- /claim --> KV 开始的续写已使用更大的 extend 图，而 <!-- claim:g3.n.2048@g3-014 -->2K<!-- /claim --> prefill 仍能装入较小图；更长的 prefill 也会进入更大的 prompt 图。这使曲线转折能与具体函数选择对应，但尚未隔离各项编译器或运行时代价。
 
@@ -30,7 +30,7 @@ ANE 的图包含 <!-- claim:g3.graph-contexts@g3-012 -->256 / 2K / 32K<!-- /clai
 
 token 速率可以换算成模型的有效工作速率。每个 prefill token 要过 <!-- claim:g3.projection-parameters-cn@g3-050 -->36.3 亿<!-- /claim --> 个投影权重，因此 ANE 在 <!-- claim:g3.n.1024@g3-052 -->1K<!-- /claim --> 为 <!-- claim:g3.prefill.1024.ane-tflops@g3-051 -->6.0 TFLOP/s<!-- /claim -->，在 <!-- claim:g3.short-contexts@g3-054 -->500–2K<!-- /claim --> 保持 <!-- claim:g3.short-prefill-ane-tflops@g3-053 -->5.9–6.4 TFLOP/s<!-- /claim -->，GPU 则为 <!-- claim:g3.prefill.1024.gpu-tflops@g3-055 -->23.5 TFLOP/s<!-- /claim -->。作为参照，同一台机器的 ANE 合成 FP16 卷积链在单一固定形状下约为 <!-- claim:g3.synthetic-fp16@g3-066 -->18.8 T 源图等效 ops/s<!-- /claim -->，与这里同样按每个 MAC 记两个 op；那是另一种图，不是硬件峰值。假设 decode 每步读取一次 <!-- claim:g3.weight-bytes@g3-056 -->8.04 GB<!-- /claim --> 的 FP16 权重与已有 KV，并累计缓存增长，模型推算 ANE 为 <!-- claim:g3.decode.1024.ane-bandwidth@g3-057 -->115 GB/s<!-- /claim -->，GPU 为 <!-- claim:g3.decode.1024.gpu-bandwidth@g3-058 -->249 GB/s<!-- /claim -->，而且 GPU 这个数字一直到 <!-- claim:g3.n.8192@g3-059 -->8K<!-- /claim --> 都大致保持这个水平。推算字节率大致平稳，与带宽主导的模型一致，但瓶颈尚未独立确认。ANE 的较低速率可能来自自身的访存限制、固定图重复工作或宿主开销，这些因素尚未分离。两个数字都是由实测 token 速率和模型结构换算的有效工作速率；字节模型不计当前 token 的写入和固定图填充，没有测量设备计数器或 DRAM 流量。
 
-图容量是一个可检验的解释。假设一个查询位置计算 <!-- claim:g3.largest-graph@g3-060 -->32K<!-- /claim --> 图中的全部 key，其注意力工作量为 <!-- claim:g3.attention-flops-largest-graph@g3-061 -->19.3 GFLOP/token<!-- /claim -->，而投影为 <!-- claim:g3.projection-flops@g3-062 -->7.27 GFLOP/token<!-- /claim -->。这是该图在明确假设下的运算量；完整 prefill 请求会使用多个容量的图，编译器也可能跳过被 mask 的工作。实测 ANE prefill 从 <!-- claim:g3.n.2048@g3-063 -->2K<!-- /claim --> 到 <!-- claim:g3.n.4096@g3-064 -->4K<!-- /claim --> 下降了 <!-- claim:g3.prefill-drop@g3-065 -->9.6×<!-- /claim -->。这套运算计数不能判定实测下降中有多少来自图容量；文末的图形梯度实验可以检验这个解释。
+图容量是一个可检验的解释。假设一个查询位置计算 <!-- claim:g3.largest-graph@g3-060 -->32K<!-- /claim --> 图中的全部 key，其注意力工作量为 <!-- claim:g3.attention-flops-largest-graph@g3-061 -->19.3 GFLOP/token<!-- /claim -->，而投影为 <!-- claim:g3.projection-flops@g3-062 -->7.27 GFLOP/token<!-- /claim -->。这是该图在明确假设下的运算量；完整 prefill 请求会使用多个容量的图，编译器也可能跳过被 mask 的工作。实测中，ANE 在 <!-- claim:g3.n.2048@g3-063 -->2K<!-- /claim --> 时的 prefill 速度是 <!-- claim:g3.n.4096@g3-064 -->4K<!-- /claim --> 时的 <!-- claim:g3.prefill-drop@g3-065 -->9.6 倍<!-- /claim -->。这套运算计数不能判定实测下降中有多少来自图容量；文末的图形梯度实验可以检验这个解释。
 
 ## 3. 低功率与低能耗是两件事
 
@@ -40,7 +40,7 @@ token 速率可以换算成模型的有效工作速率。每个 prefill token �
 
 ![每输入 token 或 decode token 的组件能量绝对值。](../../docs/figures/g3-energy.svg)
 
-<!-- claim:g3.short-contexts@g3-026 -->500–2K<!-- /claim --> prefill 的 ANE 每输入 token 能量为 GPU 的 <!-- claim:g3.short-prefill-energy-x@g3-027 -->0.70–0.75×<!-- /claim -->；<!-- claim:g3.long-contexts@g3-028 -->4K–16K<!-- /claim --> 则为 <!-- claim:g3.long-prefill-energy-ratio@g3-029 -->2.08–2.43×<!-- /claim -->。长上下文下，ANE 路径的功率虽然低，运行时间却足以使每 token 能量更高。短上下文 decode 接近，时间归属范围包含能量相等；<!-- claim:g3.decode-long-contexts@g3-030 -->2K–16K<!-- /claim --> 时，ANE decode 的每 token 组件能量为 GPU 的 <!-- claim:g3.long-decode-energy-ratio@g3-031 -->1.67–2.37×<!-- /claim -->。
+<!-- claim:g3.short-contexts@g3-026 -->500–2K<!-- /claim --> prefill 的 ANE 每输入 token 能量为 GPU 的 <!-- claim:g3.short-prefill-energy-x@g3-027 -->0.70–0.75 倍<!-- /claim -->；<!-- claim:g3.long-contexts@g3-028 -->4K–16K<!-- /claim --> 则为 <!-- claim:g3.long-prefill-energy-ratio@g3-029 -->2.08–2.43 倍<!-- /claim -->。长上下文下，ANE 路径的功率虽然低，运行时间却足以使每 token 能量更高。短上下文 decode 接近，时间归属范围包含能量相等；<!-- claim:g3.decode-long-contexts@g3-030 -->2K–16K<!-- /claim --> 时，ANE decode 的每 token 组件能量为 GPU 的 <!-- claim:g3.long-decode-energy-ratio@g3-031 -->1.67–2.37 倍<!-- /claim -->。
 
 主要能量是工作区间内 CPU＋GPU＋ANE 的软件估计总和，不扣闲置基线。它不是插座输入能量，也不是完全归属于所选加速器的能量。两条路径的热起始不同，观察器开销没有独立隔离。原始功率字段、接收时钟、时间假设与敏感性计算见 [METHODS](../../findings/qwen3-4b-prefill-decode/METHOD.md#procedure)。
 

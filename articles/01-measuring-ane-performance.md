@@ -1,56 +1,56 @@
-# Measuring quantized ANE performance: a 35 T ops/s positive control
+# How we check that a quantized model really runs faster on ANE
 
 English | [中文](zh/01-如何验证ANE的量化加速.md)
 
 2026-09-10 · [Series index](README.md)
 
-## Abstract
+## In short
 
-A synthetic 128-layer convolution chain reaches approximately 35 T source-equivalent operations per second on M5 Pro. To establish what this measures, we check persisted graph representations, numerical references, compiler plans, preferred devices and ANE participation separately before timing. The results support acceleration on this quantized graph path. Per-operation execution placement, physical instructions and full-model benefits remain unproven.
+Asking for ANE and seeing a shorter time does not prove that quantization made ANE faster. The model may have run elsewhere, or returned wrong values. This article shows what we check before we trust a time, using a synthetic chain of 128 convolutions. On an M5 Pro, the 8-bit and 4-bit versions reach about 35 T operations per second, about 1.86–1.87× the speed of FP16. That shows that quantization can speed up this graph on ANE. It does not show where each operation runs, whether the hardware computes in INT8, or that a full model gains.
 
-## 1. Define the work before interpreting the speed
+## 1. What the speed counts
 
-The workload is a 128-layer convolution chain with a fixed shape of `[1,512,64,64]`. Each layer is a 512×512 pointwise convolution over 4096 spatial positions. We define its source-graph work as
+The test is a chain of 128 convolutions with a fixed shape of `[1,512,64,64]`. Each layer is a 512×512 pointwise convolution over 4096 positions. We count its work as
 
 `2 × depth × 512² × 4096`
 
-The factor of 2 counts a multiply and an add per MAC; it does not count device instructions. At depth 128, this gives 274,877,906,944 source-equivalent operations, or approximately 0.2749 T operations. At depth 2, it gives 4,294,967,296. Reported T ops/s divides this work by the p50 synchronous prediction time in seconds and then by 10¹². For example, 274,877,906,944 operations divided by approximately 7.84 ms gives about 35.06 T ops/s. The numerator counts source convolutions only, while the prediction time also includes graph operations such as QDQ, slicing and reduction. This measures how fast the synthetic source graph completes; it cannot be converted directly to model token/s.
+The 2 counts one multiplication and one addition; it is not a number of device instructions. With 128 layers, this gives 274,877,906,944 operations, about 0.2749 T. With 2 layers, it gives 4,294,967,296. The speed in T ops/s is this work divided by the median time of a call. For example, 274,877,906,944 operations in about 7.84 ms make about 35.06 T ops/s. Only the convolutions are counted, but the time also includes the quantize steps, slices and additions. The result tells you how fast this graph finishes. You cannot turn it into tokens per second.
 
-Weights come from Hadamard matrices, layer-specific permutations and sign flips, with the same initial values reconstructed from a seed. The weight codes use only ±1 with a shared scale, so they cover neither the full four-bit code range nor real group-scale distributions. Inputs contain only 16 independent spatial vectors, repeated across 4096 positions. This supports stable reference calculations and byte-level repeatability checks, but does not represent high-entropy LLM activations. [Methods and quantization boundaries](../docs/METHODS.md).
+The weights come from Hadamard matrices, with rows permuted and signs flipped in each layer, and can be rebuilt from a seed. They are only ±1 times one shared scale, so they cover neither all 4-bit values nor the scales of a real model. The input has only 16 different vectors, repeated over 4096 positions. This makes the correct answer easy to compute and to compare byte for byte, but it does not look like real LLM data. [Methods](../docs/METHODS.md)
 
-## 2. Compare each representation with its numerical reference
+## 2. Each version needs its own correct answer
 
-FP16, W8A8 and A8W4 start from the same initial weights in this synthetic workload. W8A8 and A8W4 insert activation quantize–dequantize operations, or QDQ, between layers, so the three graphs are not quality-equivalent models. The FP16 reference accumulates in FP32 and converts to binary16 at the boundaries. The quantized reference uses the declared scales, binary16 intermediate boundaries and Q8 round-to-nearest with ties away from zero (RZA). A separate ties-to-even (RNE) reference diagnoses rounding differences; it does not replace the admission reference.
+FP16, W8A8 (8-bit weights and activations) and A8W4 (4-bit weights, 8-bit activations) start from the same weights. The last two also quantize and dequantize the activations between layers (QDQ), so the three graphs compute slightly different things. The FP16 reference adds in FP32 and rounds to FP16 at the end of each layer. The quantized reference uses the declared scales, rounds to FP16 in between, and rounds to 8 bits with ties going away from zero (RZA). A second one with ties to even (RNE) only helps to explain differences; it does not decide whether a run passes.
 
-Similar W8A8 and A8W4 speeds therefore establish similar throughput under these synthetic controls. They do not establish equal speed or quality for arbitrary real weights. The split experiment also changes K-axis slicing, the FP16 addition tree and rounding boundaries, so the wide and split32 paths each need their own frozen reference.
+That W8A8 and A8W4 are about equally fast here does not mean that they would be with real weights, or that their quality is the same. Splitting a convolution also changes where values are rounded, so the split and unsplit versions each have their own reference, fixed in advance.
 
-![Frozen workload and persisted-asset checks lead to numerical, resource and device admission, then timing and evidence review.](../docs/figures/evidence-pipeline.svg)
+![The workload and the saved files are fixed first; then come the checks of the output, the resources and the device, and only then the timing.](../docs/figures/evidence-pipeline.svg)
 
-Figure 1. The suite builds evidence in stages. Numerical failures, CPU selection and insufficient evidence remain observations and are excluded from the performance comparison.
+Figure 1. The order of the checks. A version with wrong output, or one that ran on the CPU or left too little evidence, is recorded but not timed.
 
-## 3. Four controls make correctness testable
+## 3. Four calls that test the output
 
-Each independent process first runs the original input, an all-zero input, a sign-negated input and a repeat of the original. The linear convolution chains and grouped probes should negate their outputs when the input is negated; the multiplication probes should leave their outputs unchanged. Every output is saved and hashed. The repeated original must match byte for byte, and every zero-control output value must be zero. All controls require finite outputs. Nonzero positive and negative controls assessed by relative L2 also require at least 25% nonzero output values. The relative-L2 limits are 0.01 for depth 2 and 0.05 for depth 128; the exact-grid grouped and multiplication probes require zero numerical difference.
+Before any timing, each process makes four calls: the normal input, all zeros, the input with its sign flipped, and the normal input again. Flipping the sign should flip the output of the convolution chains and the grouped-weight tests, and leave the multiply tests unchanged. The repeated call must match byte for byte, and zeros must give zeros. All outputs must be finite, and where we allow a small error, at least 25% of the values must be nonzero. The allowed relative L2 error is 0.01 for 2 layers and 0.05 for 128. The grouped-weight and multiply tests must be exact.
 
-These controls detect failures such as zero outputs, sign errors and unstable repetition, without establishing correctness over all inputs. For example, Core AI `group-native64` has ANE participation in the smoke results but fails its numerical controls, excluding it from timing. Both Core ML grouped assets pass numerical checks but select CPU.
+This catches outputs that are zero, have the wrong sign or change between calls. It does not prove that every input gives the right answer. It does filter out real cases: Core AI's `group-native64` ran on ANE with wrong values, so it was not timed. Both grouped-weight versions in Core ML gave the right values, but ran on the CPU.
 
-## 4. Audit the persisted assets independently
+## 4. Check the saved file, not the code that made it
 
-The Python object before conversion is not the final artifact. Core ML assets must be reloaded from the saved protobuf and weight blobs. The audit follows input dependencies through conv, QDQ, slice and add operations, identifies which weights and intermediate values each convolution reads, and independently decodes weights, scales, zero points and INT4 data. Core AI assets are read from saved bytecode and checked for INT8 weights or four-bit palette indices. Unknown representations, including optimizer transformations the audit cannot identify, fail the audit.
+The Python object before conversion is not what runs. For Core ML, we load the saved file again, follow the connections between its operations, note which weights each convolution really reads, and decode the weights, scales and zero points ourselves. For Core AI, we read the saved bytecode and check its INT8 weights or 4-bit indices. If we do not recognise a format, for example because the optimizer changed it, the check fails.
 
-This separates a request for low-bit operations from a saved model containing an identifiable low-bit representation. It also exposes two frontend forms of grouped weights: Core ML uses direct signed INT4 with blockwise scaling; Core AI uses four-bit indices, an INT8 lookup table and scales. Matching probe semantics does not imply matching serialization or device kernels. The audit records relative paths and SHA-256 hashes for all asset files and checks them again later.
+So we know that the saved model really contains low-bit weights, rather than that we asked for them. It also showed that the two toolkits store grouped weights differently. Core ML saves signed INT4 with a scale per block, and Core AI saves 4-bit indices, an INT8 table and scales. The same test can therefore run different code on the device. We record the path and SHA-256 of every file and check them again later.
 
-## 5. Compiler plans, preferred devices and ANE participation answer different questions
+## 5. Supported, preferred and really used are three different things
 
-The Core ML host saves model descriptions and compute plans, including supported and preferred devices for operations. A separate capture of the target process's unified log must contain successful ANE requests within every control window. The Core AI host requests Neural Engine specialization and records the loaded function identity and control-window participation, but the current interface provides no per-operation placement trace.
+For Core ML, we save the compute plan, which lists the supported and preferred device of each operation. Separately, we record the system log of the process, and every one of the four calls must contain a successful ANE request. For Core AI, we ask for ANE, record which function was loaded, and check the log in the same way. Core AI does not tell us where each operation ran.
 
-A serialized `conv` or `constexpr` describes the graph. A preferred device describes the compiler plan. An ANE request shows participation during a control window. None establishes exclusive ANE execution for every operation or physical INT8 instructions. Requesting `.cpuAndNeuralEngine` or four-bit weights does not establish either claim. Reports therefore separate serialized representation, numerical checks, plan, preferred device, ANE participation and physical INT8 evidence.
+The saved graph shows what was asked for. The preferred device shows what the compiler intends. A request in the log shows that ANE took part in that call. None of them shows that every operation ran on ANE, or that the hardware computed in INT8. Our reports list these separately.
 
-## 6. What the 35 T ops/s positive control establishes
+## 6. What the 35 T ops/s mean
 
-The fresh throughput experiment uses Apple M5 Pro, macOS 27.0 build 26A428, Xcode 27.0, coremltools 9.0 and coreai-torch 0.4.1 / coreai-core 1.0.0b2. Each configuration runs in three independent processes. After the four controls, each process performs 10 warmups and 30 synchronous measurements. Configuration order is forward, reverse, then forward across the three rounds. [Per-call records](../results/fresh/throughput.json).
+We used an Apple M5 Pro with macOS 27.0 build 26A428, Xcode 27.0, coremltools 9.0 and coreai-torch 0.4.1 / coreai-core 1.0.0b2. Each version ran in three processes. After the four checks, each process made 10 warmup calls and 30 timed ones. The versions ran in forward, reverse and forward order. [Every call](../results/fresh/throughput.json)
 
-| Configuration | p50 range (ms) | Source-equivalent throughput (T ops/s) |
+| Version | Median time per call, over three processes (ms) | Speed (T ops/s) |
 |---|---:|---:|
 | Core ML FP16 128 | 14.768–15.115 | 18.19–18.61 |
 | Core ML W8A8 128 | 7.934–8.052 | 34.14–34.65 |
@@ -58,17 +58,17 @@ The fresh throughput experiment uses Apple M5 Pro, macOS 27.0 build 26A428, Xcod
 | Core AI W8A8 128 | 7.839–7.865 | 34.95–35.06 |
 | Core AI A8W4 128 | 7.833–7.837 | 35.07–35.09 |
 
-The timing window covers the Swift synchronous prediction or function call, including runtime, waiting and synchronization costs within that call. Output copying, validation, hashing and file writes happen outside the window. Unified-log capture stops after the controls, before warmup and measurement. This is not isolated kernel execution time.
+The time covers the whole call from Swift, including the runtime and waiting. Copying, checking and saving the output are not included, and the log recording stops before the warmup. So this is not the time of the computation on ANE alone.
 
-Approximately 35 T ops/s is the Core AI W8A8/A8W4 rate calculated from each process's p50 and the source-graph work definition. The highest A8W4 process reaches 35.09 T ops/s. Against FP16 at approximately 18.8 T ops/s, the quantized chain runs at about 1.86–1.87× the speed in paired rounds. This supplies a positive control for the tested path, without establishing a general ANE peak or full-model performance. The rate and the ratio depend on the test weights, inputs and graph as much as on the format: at the same shapes, weights with <!-- claim:g1w.weights.zero-fraction@g1w-001 -->73.63%<!-- /claim --> exact zeros make FP16 itself <!-- claim:g1w.density.old.speed@g1w-002 -->1.88×<!-- /claim --> faster and cut the A8W4 gain over FP16 from <!-- claim:g1w.codebook.old.a8-over-fp16@g1w-003 -->1.89×<!-- /claim --> to <!-- claim:g1w.codebook.full.a8-over-fp16@g1w-004 -->1.36×<!-- /claim -->; the gain also shrinks with depth, to <!-- claim:g1w.depth.both-1.speed@g1w-005 -->0.86×<!-- /claim --> of W4A16 speed for a single layer. [Speed-up conditions](../findings/quantized-speedup-conditions/). The 30 samples within a process are correlated observations; the three-process range is not a confidence interval.
+"About 35 T ops/s" is the speed of W8A8 and A8W4 through Core AI; the fastest process, with A8W4, reached 35.09. FP16 reached about 18.8, so the quantized chain ran at about 1.86–1.87× its speed. This is not ANE's peak or the speed of a full model. It also depends on the test itself. With the same shapes, but weights of which <!-- claim:g1w.weights.zero-fraction@g1w-001 -->73.63%<!-- /claim --> are exactly zero, FP16 runs at <!-- claim:g1w.density.old.speed@g1w-002 -->1.88×<!-- /claim --> its speed here, and A8W4's speed relative to FP16 falls from <!-- claim:g1w.codebook.old.a8-over-fp16@g1w-003 -->1.89×<!-- /claim --> to <!-- claim:g1w.codebook.full.a8-over-fp16@g1w-004 -->1.36×<!-- /claim -->. With fewer layers the gain shrinks as well: with one layer, A8W4 runs at only <!-- claim:g1w.depth.both-1.speed@g1w-005 -->0.86×<!-- /claim --> the speed of W4A16, which has 4-bit weights and FP16 activations. [When 8-bit activations help](../findings/quantized-speedup-conditions/). The 30 calls in one process are not independent, and the range over three processes is not a confidence interval.
 
-![Throughput for five full-shape configurations: bars show the median rate across three independent processes, with paired speed ratios on the right.](../docs/figures/throughput-by-process.svg)
+![Speed of the five versions: bars show the median of three processes, with the speed relative to FP16 on the right.](../docs/figures/throughput-by-process.svg)
 
-Figure 2. Bar lengths are medians of the three process rates; labels give their full ranges, not confidence intervals. Rates divide source operations by each process's p50. Ratios on the right compare each quantized path's speed with FP16 in the same round. [Figure sources and exact fields](../docs/figures/manifest.json).
+Figure 2. Each bar is the median of three processes, and its label gives the full range. The ratios on the right compare each quantized version with FP16 from the same round. [Data behind the figure](../docs/figures/manifest.json)
 
-## 7. Reproduce or recompute
+## 7. Try it, or recompute it
 
-On a supported Apple host, use the locked environment:
+On a supported Mac:
 
 ```sh
 uv sync --locked --extra apple
@@ -77,13 +77,13 @@ uv sync --locked --extra apple
 .venv/bin/ane-scope report runs/my-throughput
 ```
 
-The output directory must be new. Export, compilation, host-execution or damaged-evidence failures are recorded as execution failures. Candidates that fail numerical or device admission remain observations and skip timing. Check `manifest.json`, each process's `admission.json` and its measurement count: a successful exit code does not mean every configuration accelerated successfully. Before running, check the machine, OS, SDK, dependencies and source identity. Saved source snapshots, data and asset hashes identify the run.
+The output directory must be new. If exporting, compiling or running fails, or the evidence is damaged, the run is recorded as failed. A version with wrong output, or without ANE requests, is recorded but not timed. A successful exit code therefore does not mean that every version ran faster: look at `manifest.json`, at `admission.json` in each process directory, and at the number of timed calls. The run saves its source code, data and file hashes, so you can tell later exactly what ran.
 
-Without a device, read the result JSON with the Python standard library and recompute T ops/s as `source_ops / (p50_ms × 10^9)`, including the process ranges and paired ratios. That checks the arithmetic of the report; it supplies no new device-participation or physical-INT8 evidence. Installation requirements, offline caching and resource limits are in the [reproduction guide](../docs/REPRODUCING.md). The runner does not download models automatically. These commands check the bundled tables without executing device code:
+Without a device, you can recompute the speeds from the recorded calls as `source_ops / (p50_ms × 10^9)`. That checks our arithmetic, not whether ANE was used. The [reproduction guide](../docs/REPRODUCING.md) covers installation, working offline and resource limits. Nothing downloads a model. These commands check the published tables:
 
 ```sh
 .venv/bin/python scripts/summarize.py
 .venv/bin/python results/historical/tests/verify_historical.py
 ```
 
-The positive control provides a comparison point for the [next article](02-group-quantization-and-split.md), which examines how preserving quantization granularity changes executable graphs and split costs. The later [W4A16 service study](04-w4a16-service-tradeoffs.md) measures W4A16 component speed, thermal response and GPU coexistence as a separate experiment.
+The [next article](02-group-quantization-and-split.md) looks at 4-bit weights with several scales per output channel, and what it costs to run them. A [later one](04-w4a16-service-tradeoffs.md) runs a 4-bit MLP for longer and measures heat and its effect on other GPU work.

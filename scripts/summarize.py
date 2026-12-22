@@ -293,8 +293,7 @@ def claims():
     for stem, zh_name, values in [
             ('01-measuring-ane-performance', '01-如何验证ANE的量化加速', first),
             ('02-group-quantization-and-split', '02-分组量化如何改变ANE的执行图', second),
-            ('03-arithmetic-compatibility', '03-ANE算术兼容性', third),
-            ('README', 'README', [f'{max(r["tops"] for r in a8w4):.0f}'])]:
+            ('03-arithmetic-compatibility', '03-ANE算术兼容性', third)]:
         for name in (f'articles/{stem}.md', f'articles/zh/{zh_name}.md'):
             registered[name] = list(dict.fromkeys(values))
     spec = importlib.util.spec_from_file_location('short_query_verify', ROOT / 'findings/ane-short-decode-query/repro/verify.py')

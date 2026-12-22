@@ -1,86 +1,81 @@
-# Group quantization on ANE: representation, compatibility and SplitConv cost
+# Group-quantized weights on ANE: what runs, what breaks and what splitting costs
 
 English | [中文](zh/02-分组量化如何改变ANE的执行图.md)
 
 2026-09-10 · [Series index](README.md)
 
-Group scales determine decoded weight values, but also constrain how a graph can be expressed, whether a compiler accepts it and what execution costs. A small compatibility probe and a separate performance ablation with the same weights expose different parts of this relationship.
+Many 4-bit models give each output channel several scales, one per group of inputs. That affects more than the size of the file. In our tests, Core ML ran such weights on the CPU, and Core AI ran them on ANE with wrong values. Splitting the weights gives the right answer on ANE through Core AI, but takes about four times as long in a synthetic test.
 
-## 1. Storing the weights is only the first check
+## 1. A correct file is only the first step
 
-LLM group quantization is often described as a storage format: several input channels share a scale, and weight codes multiplied by that scale participate in matrix multiplication. On Apple's inference stack, asset correctness, compiler support for the scale granularity and ANE participation need separate checks. Successful export and correct CPU output do not establish ANE execution.
+Group quantization is usually described as a way to store weights: a few input channels share a scale, and each code is multiplied by it. On Apple's stack, three more questions follow. Is the saved file right? Does the compiler accept this kind of scale? And does the model really run on ANE? A successful export and a correct result on the CPU answer only the first.
 
-This article uses two synthetic workloads. The performance experiment is a 512-channel chain with seeded Hadamard weights and Q8-grid inputs tiled across 4096 positions. The compatibility experiment uses 64 output channels, small K64 grouped weights and an identity-matrix input. They answer different questions, and neither evaluates LLM quality. [Methods and evidence scope](../docs/METHODS.md).
+We use two synthetic tests. The one for speed is a chain with 512 channels, seeded Hadamard weights, and inputs repeated over 4096 positions. The one for compatibility is small: 64 inputs, 64 outputs, grouped weights and an identity matrix as input. They answer different questions, and neither measures the quality of an LLM. [Methods](../docs/METHODS.md)
 
-## 2. What K32 group scales mean
+## 2. What a group scale is
 
-Consider one output channel with 64 signed INT4 input weight codes. The K64 grouped-weight probe divides them into two K32 groups, each with its own scale, `s₀` or `s₁`:
+Take one output channel with 64 signed INT4 weights. Our small test divides them into two groups of 32, each with its own scale, `s₀` or `s₁`:
 
-$$
-W = \mathrm{concat}(s_0q_0, s_1q_1),\qquad
-(Wx)_o = \sum_{g\in\{0,1\}} s_g\sum_{k\in g}q_{o,k}x_k .
-$$
+$$ W = \mathrm{concat}(s_0q_0, s_1q_1),\qquad (Wx)_o = \sum_{g\in\{0,1\}} s_g\sum_{k\in g}q_{o,k}x_k . $$
 
-These are weight scales per input group and output channel. They are neither activation scales nor one weight scale shared by the whole output channel, often called a per-cout scale.
+These scales belong to the weights. There is one for each group of inputs in each output channel, not one for the whole output channel, and they have nothing to do with activations.
 
-That distinction enables splitting. Express K64 as two K32 convolutions, and each sub-convolution needs only one weight scale per output channel:
+This is why splitting works. Written as two convolutions with 32 inputs each, every convolution needs only one scale per output channel:
 
-$$
-W x = (s_0q_0)x_0 + (s_1q_1)x_1.
-$$
+$$ W x = (s_0q_0)x_0 + (s_1q_1)x_1. $$
 
-In exact real arithmetic this is equivalent to the original grouped weights. Applying the same decomposition to K512 gives 16 K32 convolutions and 15 additions per layer, or 32 convolutions and 30 additions over two layers.
+With exact arithmetic, the result is the same. For 512 inputs, one layer becomes 16 convolutions and 15 additions, and two layers become 32 convolutions and 30 additions.
 
-![Two-layer wide K512 convolutions compared with sixteen K32 partial convolutions per layer and balanced FP16 reduction.](../docs/figures/split-structure.svg)
+![Two layers with one 512-input convolution each, compared with sixteen 32-input convolutions per layer whose results are added in FP16.](../docs/figures/split-structure.svg)
 
-Figure 1. Each path executes a complete graph in one host prediction. The split graph contains 32 convolutions, 30 additions and one inter-layer QDQ across two layers. The smaller K64 compatibility probe is shown separately below the throughput graph.
+Figure 1. Each version is one graph and runs in one call. The split one has 32 convolutions, 30 additions and one QDQ between its two layers. The small compatibility test is drawn separately below.
 
-These counts describe operations inside the exported graph, not host calls. Both layers and the intermediate QDQ are exported as one model function, and one prediction executes the whole graph.
+These are operations inside one exported model, not separate calls.
 
-Graph equivalence does not imply equivalent floating-point execution. The split reference has FP16 boundaries at the partial sums, balanced reduction tree and inter-layer QDQ, unlike the wide-K path. Each therefore uses its own frozen reference. [Reference definitions](../docs/METHODS.md).
+The same formula does not give the same bits. The split version rounds to FP16 after every part and every addition, and the unsplit one does not. Each is therefore checked against its own reference, fixed in advance. [Details](../docs/METHODS.md)
 
-## 3. What the wide-K positive control establishes
+## 3. Without groups, quantization does help
 
-In the 128-layer wide K512 chain, Core AI W8A8 reaches 34.95–35.06 T ops/s and A8W4 reaches 35.07–35.09 T ops/s. The quantized paths run at about 1.86–1.87× FP16 speed in paired rounds. The [fresh throughput records](../results/fresh/throughput.json) show that timed configurations passed numerical and ANE controls.
+In a chain of 128 layers with one shared scale, Core AI reaches 34.95–35.06 T ops/s with W8A8 and 35.07–35.09 with A8W4, about 1.86–1.87× the speed of FP16. All versions gave correct outputs and made ANE requests. [Every call](../results/fresh/throughput.json)
 
-This establishes a working low-bit ANE path for the fixed graph, chip and toolchain. Low-entropy ±1 weights and readily expressible scales do not generalize to arbitrary Q4_0 weights, LLM throughput or energy efficiency. Core AI provides no per-operation execution trace, and `physical_INT8_proven=false`.
+So low-bit weights can run faster on ANE, at least for this graph, chip and software. The weights are only ±1 and their scale is simple, so this says nothing about real 4-bit checkpoints, tokens per second or energy. We also cannot see where each operation ran, or whether the hardware computed in INT8.
 
-## 4. The cost of SplitConv
+## 4. What splitting costs
 
-The Core AI A8W4 wide K512 and K32 SplitConv versions of the synthetic bridge graph both pass numerical and ANE controls. Each configuration runs in three independent processes, with four controls, 10 warmups and 30 measurements per process. The three rounds run wide/split, split/wide, then wide/split. The wide path runs at 4.10×, 4.05× and 3.96× the split path's speed in the paired rounds, a range of 3.96–4.10×. The [measurements](../docs/MEASUREMENTS.md) give p50 ranges of 0.432–0.446 ms for the wide path and 1.764–1.772 ms for the split path.
+We ran the same two-layer A8W4 graph through Core AI, once with 512-input convolutions and once split into groups of 32. Both gave correct outputs and ran on ANE. Each version ran in three processes with 10 warmup calls and 30 timed ones, and the order changed between rounds. The unsplit version ran at 4.10×, 4.05× and 3.96× the speed of the split one, a range of 3.96–4.10×. It took 0.432–0.446 ms per call, and the split one 1.764–1.772 ms. [Measurements](../docs/MEASUREMENTS.md)
 
-This measures a graph-structure change; it does not establish a universal fourfold cost for group quantization. K32 decomposition adds graph convolutions, partial sums and an addition tree. It also changes fusion opportunities, scheduling, narrow-K kernels and FP16 reduction boundaries. The experiment does not isolate those contributions. It establishes that the complete split graph is substantially slower on this host. The paths use separate frozen numerical references, so identical weights do not require bitwise-identical floating-point outputs.
+This does not mean that group quantization always costs a factor of four. Splitting adds convolutions and additions, and it also changes how the compiler combines and schedules them, which code runs for small convolutions, and where values are rounded. We have not separated these effects. We only know that the whole split graph is much slower on this Mac.
 
-A historical measurement has the wide path at 4.44× split speed, with one process per configuration. That [historical pair](../results/historical/selected-evidence.json) belongs to a different run and cannot be pooled with the three fresh pairs. The difference between runs cannot be attributed directly to a software change.
+An earlier run, with one process per version, gave 4.44×. It is [a separate test](../results/historical/selected-evidence.json) and not part of the range above. We do not know why the two differ.
 
-![Three independent-process pairs: wide K512 takes about 0.43–0.45 ms and K32 split takes about 1.76–1.77 ms.](../docs/figures/split-latency.svg)
+![Time per call in three pairs of processes: about 0.43–0.45 ms unsplit and 1.76–1.77 ms split.](../docs/figures/split-latency.svg)
 
-Figure 2. Lines connect the wide and split configurations within each round; they are not a time series. The axis starts at zero. Dividing split p50 by wide p50 gives the wide path's relative speed. The historical 4.44× pair is excluded from the three fresh pairs. [Point values](../docs/figures/manifest.json).
+Figure 2. Each line connects the two versions from one round; it does not show a change over time. The earlier 4.44× is not included. [Data behind the figure](../docs/figures/manifest.json)
 
-## 5. Native K64 separates two compatibility failures
+## 5. Core ML and Core AI fail in different ways
 
-The small grouped test uses `[64,64,1,1]` signed INT4 weights, two K32 scales per output row and an identity-matrix input. The persisted Core ML direct-INT4 native K64 asset decodes correctly and produces correct output, but its compiler plan selects CPU. The split version is also numerically correct and selects CPU. More specifically, the native K64 convolution lists only CPU support. Both split convolutions list CPU and ANE support but prefer `MLCPUComputeDevice`, with no successful ANE requests in any of the four control windows. ANE support therefore does not substitute for ANE preference or observed ANE requests.
+**Core ML.** The small test uses `[64,64,1,1]` signed INT4 weights with two scales per output row. Core ML saves them correctly and gives the right output, but runs them on the CPU, whether split or not. The reasons differ. Unsplit, only the CPU is listed as supported. Split, both the CPU and ANE are listed, but Core ML prefers the CPU, and none of the four test calls made an ANE request. So "supported" does not mean "used".
 
-The Core AI native K64 lookup-table path has ANE participation but produces incorrect output matching the flattened-scale prediction, with relative L2 approximately 0.450247 against the intended reference. Its K32 split control matches the exact reference and has ANE participation. This supports a scale-indexing hypothesis without proving the internal implementation. The frameworks use different weight representations, so these observations cannot be reduced to a shared backend bug. [Flattened-scale finding](../findings/coreai-flattened-scale/).
+**Core AI.** Core AI runs the unsplit version on ANE and gets it wrong, with a relative L2 error of 0.450247. The output is exactly what you get if the two-dimensional scale table is read as one flat list. The split version is exactly right, also on ANE. This suggests that the wrong scales are used, but we have not seen where. The two toolkits store these weights differently, so there is no reason to assume one shared bug. [Details](../findings/coreai-flattened-scale/)
 
-A historical K64 fragment with 15360 output channels and Gemma-derived weights triggered a Core ML diagnostic that ANE supports only per-cout/per-tensor scales. The current 64-output test is a different experiment: output shape, weights and scale distributions all differ. [Historical rejection record](../results/historical/coreml-native-k64-rejection.json). The older Core ML K32 split had ANE participation, whereas the current small K32 split selects CPU. This motivates further experiments but does not isolate shape as the cause.
+**A real piece of a model.** For a piece of Gemma with 15360 outputs, Core ML's compiler said why it refused: ANE supports only one scale per output channel or per tensor. [The message](../results/historical/coreml-native-k64-rejection.json). Split, that piece did run on ANE, while our small split test runs on the CPU. The two differ in size, weights and scales, so we do not know which of these matters.
 
-## 6. Observations and mechanism hypotheses
+## 6. What we saw, and what might explain it
 
-The hypotheses below are explanations to test. They are separate from the observed results.
+The explanations in this table have not been tested.
 
-| Observation | Established evidence | Mechanism hypothesis | Unresolved question |
+| What we saw | How we know | Possible explanation | Still open |
 |---|---|---|---|
-| Core ML native K64 is numerically correct but CPU-preferred | Correct assets and outputs; no ANE admission | The compiler restricts scales grouped along K | Which combination of granularity, QDQ and layout triggers the restriction? |
-| Core AI native K64 matches the flattened-scale prediction | ANE participation and incorrect output occur together | The native LUT path handles K-group scale indices differently from the reference | How does internal IR map to a device kernel? |
-| The small Core AI K32 split is correct and has ANE participation | The split reference, controls and device events pass | Per-cout scales in sub-convolutions are easier for the runtime to accept | What do addition, scheduling and kernel selection each cost? |
-| The wide path runs at about four times split speed | Synchronous prediction timings from three independent-process pairs | Narrow-K computation, reduction or fusion/scheduling costs increase | What are the individual operation costs, and which can be fused? |
+| Core ML computes the unsplit weights correctly, on the CPU | Correct file and output; no ANE request | The compiler does not accept scales that change along the inputs | Is it the grouping, the QDQ, the layout or a combination? |
+| Core AI gets the unsplit weights wrong, as if it read the scales as a flat list | Wrong output and ANE requests in the same calls | The lookup-table path picks the wrong scale for a group | Which step inside does this? |
+| Core AI gets the split weights right, on ANE | Correct output and ANE requests | One scale per output channel is easier for it to handle | How much do the additions, scheduling and choice of code each cost? |
+| Unsplit runs at about four times the speed of split | Times from three pairs of processes | Small convolutions, additions or scheduling cost more | What does each operation cost, and which could be combined? |
 
-Static decoding, device participation, physical integer instructions and model quality remain separate evidence layers. A failed numerical or device check excludes that representation from the benchmark comparison.
+A correct file, a run on ANE, INT8 arithmetic in the hardware and a good model are four different things, and each needs its own evidence. If the output is wrong or ANE was not used, we do not compare the speed.
 
-## 7. Reproduction and next experiments
+## 7. Try it, and what to test next
 
-In the [locked environment](../docs/REPRODUCING.md), use new output directories:
+Use the [locked environment](../docs/REPRODUCING.md) and new output directories:
 
 ```sh
 .venv/bin/ane-scope run --suite split --output runs/article-split
@@ -89,8 +84,8 @@ In the [locked environment](../docs/REPRODUCING.md), use new output directories:
 .venv/bin/ane-scope verify runs/article-groups
 ```
 
-The resource guard runs these serially. Candidates that fail numerical or device admission remain recorded and skip timing. To check existing results without ANE, run `.venv/bin/python scripts/summarize.py`; it recomputes the tables from [per-call split measurements](../results/fresh/split.json).
+These run one after another. Versions with wrong output, or without ANE requests, are recorded but not timed. Without ANE, `.venv/bin/python scripts/summarize.py` recomputes the tables from [every recorded call](../results/fresh/split.json).
 
-Further experiments should change input A8 QDQ, K partitioning or reduction independently while holding the data fixed. When changing scale granularity, first check whether decoded weight values stay the same. If requantization is needed, report its quality effects separately. Real Q4_0 weights with broader distributions, dense activations, other shapes, chips and software versions need independent validation.
+Next, change one thing at a time while keeping the data the same: the 8-bit inputs, the size of the groups, or how the parts are added. If you change the kind of scale, first check that the weights still decode to the same values. If they do not, report the effect on quality separately. Real 4-bit weights, dense activations, other shapes, chips and versions all remain to be tested.
 
-The later [W4A16 service study](04-w4a16-service-tradeoffs.md) measures W4A16 component speed, thermal response and GPU coexistence as a separate experiment.
+A [later article](04-w4a16-service-tradeoffs.md) runs a real 4-bit MLP for longer and measures heat and its effect on other GPU work.

@@ -57,6 +57,7 @@ class ComponentClaims(unittest.TestCase):
                 body = (self.root / name).read_text()
                 registered = {v.replace('−', '-') for v in re.findall(
                     r'<!-- claim:' + family + r'\.[^>]+-->(.*?)<!-- /claim -->', body)}
+                registered = {value.replace(' 倍', '×') for value in registered}
                 self.assertLessEqual(set(values), registered, (family, name))
 
     def test_one_wrong_occurrence_fails_by_name(self):
