@@ -1,7 +1,7 @@
 # W4A16 service: a quarter of the GPU's speed, flat memory, idle fans at equal load
 
 The native ANE path now has a completed component experiment behind it. On one M5 Pro it
-ran the MLP at **0.248×** the MLX GPU's speed, and at **0.270×** under sustained service.
+ran the MLP at **<!-- claim:g2.ane-share@summary-share -->0.248×<!-- /claim -->** the MLX GPU's speed, and at **<!-- claim:g2.service-share@summary-service-share -->0.270×<!-- /claim -->** under sustained service.
 Two native ANE hosts showed none of the historical Python per-call memory growth. At equal
 load both engines left the fans at idle while the GPU sensor read a few degrees warmer;
 fans rose only when the GPU ran flat out. A matrix foreground showed a smaller tail penalty
@@ -22,9 +22,9 @@ defines each timing boundary and the separate numerical references.
 
 ![All three host rates and their medians across seven MLP sizes.](../../docs/figures/g2-throughput.svg)
 
-At N1024, the median of three independent host rates is about **6,760 positions/s**
-on ANE and **27,300 positions/s** on GPU. The figure shows all seven sizes, including the slower GPU N512
-host; exact rates are in [MEASUREMENTS](../../docs/MEASUREMENTS.md). N is a position
+At N1024, the median of three independent host rates is about **<!-- claim:g2.ane-rate@ane-rate -->6,760 positions/s<!-- /claim -->**
+on ANE and **<!-- claim:g2.gpu-rate@gpu-rate -->27,300 positions/s<!-- /claim -->** on GPU. The figure shows all seven sizes, including the slower GPU N512
+host; exact rates are in [MEASUREMENTS](MEASUREMENTS.md). N is a position
 count within this component, not a full-model context length. Above 256 positions the ANE
 rate is flat because each request is split into fixed 256-position tiles. The
 [historical Python comparison](../ane-vs-gpu-prefill/) and earlier native timing remain
@@ -37,7 +37,7 @@ choice without identifying the hardware ceiling.
 ![Three same-host tile64/tile256 pairs.](../../docs/figures/g2-tile.svg)
 
 Sustained service gives a different ratio. At saturation the ANE completed **6.4**
-requests/s and the GPU **23.7**, putting ANE speed at **0.270×** the GPU speed. The service loop checks,
+requests/s and the GPU **23.7**, putting ANE speed at **<!-- claim:g2.service-share@service-share -->0.270×<!-- /claim -->** the GPU speed. The service loop checks,
 hashes and logs every response — about 4.4 ms per request on both engines — and that fixed
 cost takes a larger share of the faster GPU's time. No overhead is deducted from either
 number.
@@ -47,17 +47,17 @@ number.
 ![Completed requests per second against GPU sensor temperature and fan 0 speed, for all six equal-rate pairs and four saturated blocks.](../../docs/figures/g2-load-fans.svg)
 
 At three fixed arrival rates, all **14,244** inference requests completed and all six
-starting pairs matched. Up to **4.9 requests/s**, the fans stayed at their idle speed on
-both engines: the median block-start speed is about **1,350 RPM** for fan 0, and every
+starting pairs matched. Up to **<!-- claim:g2.equal-rate-max@equal-rate -->4.9 requests/s<!-- /claim -->**, the fans stayed at their idle speed on
+both engines: the median block-start speed is about **<!-- claim:g2.fan-idle@fan-idle -->1,350 RPM<!-- /claim -->** for fan 0, and every
 equal-rate window mean sits within a few RPM of it. The GPU sensor mean still differed:
-GPU minus ANE was **1.33–3.29°C** across the six-minute windows (**1.3–3.3 °C** rounded),
+GPU minus ANE was **1.33–3.29°C** across the six-minute windows (**<!-- claim:g2.temperature-gap@temperature -->1.3–3.3 °C<!-- /claim -->** rounded),
 and the CPU sensor 0.69–2.23°C. Most blocks did not reach a platform, so these are
 transient observations, not equilibrium differences.
 
 ![Six equal-rate pairs and their mean temperature differences.](../../docs/figures/g2-matched-rate-thermal.svg)
 
-Fans separated only at full load. The ANE at **6.4 requests/s** left them at idle; the GPU
-at **23.7** ran fan 0 at **3,100–3,500 RPM**, with final five-minute GPU sensor medians of
+Fans separated only at full load. The ANE at **<!-- claim:g2.ane-saturated@ane-saturated -->6.4 requests/s<!-- /claim -->** left them at idle; the GPU
+at **<!-- claim:g2.gpu-saturated@gpu-saturated -->23.7 requests/s<!-- /claim -->** ran fan 0 at **<!-- claim:g2.fan-saturated@fan-saturated -->3,100–3,500 RPM<!-- /claim -->**, with final five-minute GPU sensor medians of
 70.0–72.0°C against 57.5–58.8°C in the ANE blocks. All four windows met the recorded
 platform rule and both starting pairs matched. The GPU completed about 3.7 times the work,
 so these blocks cannot establish a fan advantage at equal work. Work rate and
@@ -92,7 +92,7 @@ The memory-access foreground shows the baseline effect more strongly. Its alone 
 violated deadlines on **13.50% / 13.37%** of arrivals, versus **5.75% / 5.83%** with ANE and
 **12.36% / 12.34%** with GPU. That does not show that ANE improves memory performance; this
 baseline needs explaining before any memory-access comparison is read. The full all-arrival
-denominators are in [MEASUREMENTS](../../docs/MEASUREMENTS.md).
+denominators are in [MEASUREMENTS](MEASUREMENTS.md).
 
 The hypothesis is that moving this inference to the ANE leaves more GPU capacity for the
 foreground. A crossed animation-off/on comparison, repeated matrix trials with matched
@@ -103,7 +103,7 @@ load alone cannot measure maximum spare capacity.
 ## Memory: no per-call growth on the native host
 
 Four fresh hosts completed 512 measured N4096 requests each. The two native ANE hosts
-made **33,728** stage calls each and ended **60–62 MiB** smaller than they started.
+each made **<!-- claim:g2.native-calls@native-calls -->33,728 calls<!-- /claim -->** to the pipeline stages and ended **<!-- claim:g2.native-shrink@native-shrink -->60–62 MiB<!-- /claim -->** smaller than they started.
 Retaining one gate output per gate call, as the [historical Python path](../iosurface-per-call-growth/)
 did, would have added about **61.8 GiB** from gate calls alone. Host, pipeline, tile size
 and run all differ from that Python round, so this is not an A/B test of the binding; it
@@ -130,8 +130,8 @@ The [evidence bundle](../../results/historical/g2-w4a16-night/) contains selecte
 fields for every service event, all audited temperature/fan/resource samples,
 the original classifications and source identities. Recalculation needs no Apple
 hardware. Replaying the full numerical/device audit or rerunning the experiment
-still needs the closed workspace and model assets; the public CLI does not yet
+still needs the research workspace and model assets; the public CLI does not yet
 provide this suite. See [reproduction levels](METHOD.md#rebuild-the-records).
 
-This is a separate W4A16 experiment. A8W4 is paused; its reopening conditions are in
+This is a separate W4A16 experiment. What it leaves open is in
 [RESEARCH.md](../../docs/RESEARCH.md).

@@ -223,9 +223,7 @@ def claims():
                         / prefill['engines']['A']['rows']['4096']['p50_outer_ms'])
 
     headline = [
-        *gpu_gap,                                      # ANE against the GPU, 4K then 1K
         f'{int(leak[0]):,}',                           # bytes leaked per call
-        span(split_ratios(split), 2, '×'),             # split / wide latency ratio
         f'{validated:,}',                              # outputs the model reproduces
         str(residuals),                                # residuals it cannot explain
         ratio('coreai-w8a8-128'),                      # paired speed-up over FP16
@@ -238,7 +236,7 @@ def claims():
         f'{old["slowdown"]:.2f}×',
         rate('coreai-w8a8-128'),
     ]
-    registered = {'README.md': headline + [detail[3]], 'README.zh-CN.md': headline,
+    registered = {'README.md': headline, 'README.zh-CN.md': headline,
             'findings/README.md': [f'{validated:,}', *gpu_gap,
                                    str(native['numeric_mismatches']), f'{int(leak[0]):,}'],
             'findings/ane-vs-gpu-prefill/README.md': gpu_gap,

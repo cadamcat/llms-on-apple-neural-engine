@@ -4,6 +4,8 @@ Two parts of a Qwen3-4B-sized layer were exported in several equivalent forms an
 
 Weights and inputs are seeded random values, so this measures the forms, not a model.
 
+![Milliseconds per ANE call for two MLP layouts and three attention forms.](../../docs/figures/export-forms.svg)
+
 ## MLP: tokens on the width axis
 
 coreai-models moved the iOS MLP's tokens from the batch axis to the width axis after [#497](https://github.com/apple/coreai-models/issues/497). Both layouts here share weights of 2560 → 9728 → 2560:

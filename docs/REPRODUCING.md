@@ -165,6 +165,9 @@ python results/historical/tests/verify_arithmetic.py
 python results/historical/tests/verify_historical.py
 python scripts/verify_g2.py
 python scripts/verify_g3.py
+python scripts/verify_g4a.py
+python scripts/verify_g6.py
+python scripts/verify_ane_compiler_disk.py
 python scripts/verify_g1w.py
 python scripts/verify_g5.py
 python findings/coreai-qdq-multiply-scale/repro/verify.py
@@ -181,7 +184,7 @@ python scripts/render_figures.py --check
 
 The portable tests cover midpoint rules, saturation, invalid scales, parity
 controls and tampered evidence. `summarize.py` checks generated tables and
-registered document values. Key values in both README openings have named
+registered document values. Key values in the READMEs, findings and articles have named
 references: each marked occurrence checks its value and unit against its
 evidence source. Other registered values use numeric boundaries within the
 document. Unregistered prose remains outside these checks.

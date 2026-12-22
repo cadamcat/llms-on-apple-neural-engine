@@ -26,23 +26,24 @@ class Quantity:
 
 
 # Location names identify individual references, including repeated quantities.
-README_LOCATIONS = {
-    'speed-card': 'g2.ane-share',
-    'calls-card': 'g2.native-calls',
-    'memory-card': 'g2.native-shrink',
-    'temperature-card': 'g2.temperature-gap',
-    'arithmetic-card': 'arithmetic.q8-summary',
+README_LOCATIONS = {'arithmetic-card': 'arithmetic.q8-summary'}
+SERVICE_LOCATIONS = {
+    'summary-share': 'g2.ane-share',
+    'summary-service-share': 'g2.service-share',
     'ane-rate': 'g2.ane-rate',
     'gpu-rate': 'g2.gpu-rate',
     'service-share': 'g2.service-share',
     'equal-rate': 'g2.equal-rate-max',
     'fan-idle': 'g2.fan-idle',
-    'temperature-detail': 'g2.temperature-gap',
+    'temperature': 'g2.temperature-gap',
     'ane-saturated': 'g2.ane-saturated',
     'gpu-saturated': 'g2.gpu-saturated',
     'fan-saturated': 'g2.fan-saturated',
+    'native-calls': 'g2.native-calls',
+    'native-shrink': 'g2.native-shrink',
 }
-DOCUMENTS = {'README.md': 'en', 'README.zh-CN.md': 'zh'}
+DOCUMENTS = {'README.md': ('en', README_LOCATIONS), 'README.zh-CN.md': ('zh', README_LOCATIONS),
+             'findings/w4a16-service-tradeoffs/README.md': ('en', SERVICE_LOCATIONS)}
 
 
 def quantities(root, data):
@@ -133,11 +134,11 @@ def check_document(body, catalog, language, required=README_LOCATIONS, name='doc
 def check_local_quotes(root, data):
     catalog = quantities(root, data)
     problems = []
-    for name, language in DOCUMENTS.items():
+    for name, (language, required) in DOCUMENTS.items():
         body = (Path(root) / name).read_text()
         # Complete-model claim families are checked by their own registries.
         body = re.sub(r'<!-- claim:(?!g2\.|arithmetic\.)[^>]+-->.*?<!-- /claim -->', '', body, flags=re.DOTALL)
-        problems.extend(check_document(body, catalog, language, name=name))
+        problems.extend(check_document(body, catalog, language, required=required, name=name))
     return problems
 
 

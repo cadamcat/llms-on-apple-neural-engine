@@ -14,7 +14,7 @@ their prices — see [workarounds/](../workarounds/).
 
 **[Qwen3-4B on a 256 / 2K / 32K graph ladder](qwen3-4b-prefill-decode/)** — The earlier complete-model run. GPU is faster across the measured contexts; ANE uses less component energy for short prefill, but more once it selects the 32K graph. [Complete-model scope](qwen3-4b-prefill-decode/METHOD.md#test-conditions-and-limits).
 
-**[The exported form of the same layer changes its ANE speed](ane-export-layout/)** — an MLP of Qwen3-4B's size runs at <!-- claim:layout.mlp.fp16.64.speed@layout-001 -->1.59×<!-- /claim --> (FP16) and <!-- claim:layout.mlp.w4.64.speed@layout-002 -->2.07×<!-- /claim --> (4-bit) the speed with its tokens on the width axis at 64 tokens per call, and attention at 8 tokens per call at up to <!-- claim:layout.attention.8.16640.blocked-speed@layout-003 -->2.03×<!-- /claim --> in a blocked form. The complete-model results above used the slower forms.
+**[The exported form of the same layer changes its ANE speed](ane-export-layout/)** — an MLP of Qwen3-4B's size runs at <!-- claim:layout.mlp.fp16.64.speed@layout-001 -->1.59×<!-- /claim --> (FP16) and <!-- claim:layout.mlp.w4.64.speed@layout-002 -->2.07×<!-- /claim --> (4-bit) the speed with its tokens on the width axis at 64 tokens per call, and attention at 8 tokens per call at up to <!-- claim:layout.attention.8.16640.blocked-speed@layout-003 -->2.03×<!-- /claim --> in a blocked form. The complete-model results above used the older MLP layout and attention form.
 
 **[W4A16 service: a quarter of the GPU's speed, flat memory, idle fans at equal load](w4a16-service-tradeoffs/)** —
 The run measures three hosts per engine at seven sizes. Two native ANE hosts ran 33,728 stage

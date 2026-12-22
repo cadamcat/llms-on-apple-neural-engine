@@ -247,11 +247,12 @@ class G4AClaims(unittest.TestCase):
         self.assertIn('missing claim g4a.decode.1024.ane-rate@g4a-011', ' '.join(self.check(body)))
 
     def test_component_check_ignores_other_families(self):
-        from doc_claims import check_local_quotes
+        from doc_claims import DOCUMENTS, check_local_quotes
         from g2.evidence import derive as derive_g2
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary)
-            for name in ('README.md', 'README.zh-CN.md'):
+            for name in DOCUMENTS:
+                (root / name).parent.mkdir(parents=True, exist_ok=True)
                 shutil.copy2(ROOT / name, root / name)
             shutil.copytree(ROOT / 'results/historical', root / 'results/historical')
             self.assertEqual(check_local_quotes(root, derive_g2()), [])

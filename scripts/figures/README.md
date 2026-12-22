@@ -144,6 +144,10 @@ two seconds. Rendering does not downsample the data. The seven figures expose
 observations under the reported display condition; none converts CPU process
 percentages to GPU overhead or temperature to energy.
 
+## Export forms
+
+[export-forms.svg](../../docs/figures/export-forms.svg) shows medians of the timed blocks in the [export-form records](../../findings/ane-export-layout/repro/recorded/): two MLP layouts as bars, three attention forms as lines over the number of keys. The three panels have their own scales. Keys are evenly spaced positions, not a linear axis.
+
 ## Graph-ladder figures
 
 These figures use the same Canvas, ANE teal and GPU blue as the component plots. Each point is rebuilt from the [portable graph-ladder request and power fields](../../results/historical/g3-qwen3-4b/); the manifest lists the exact sources and plotted values.

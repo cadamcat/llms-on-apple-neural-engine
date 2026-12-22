@@ -44,11 +44,11 @@ def inspect_svg(path: Path) -> None:
 
 def generate(out: Path) -> dict:
     sys.path.insert(0, str(ROOT / 'scripts'))
-    from figures import architecture, arithmetic, measurements, g2, g3, g4a
+    from figures import architecture, arithmetic, measurements, g2, g3, g4a, layout
 
     out.mkdir(parents=True, exist_ok=True)
     figures = []
-    for module in (architecture, arithmetic, measurements, g2, g3, g4a):
+    for module in (architecture, arithmetic, measurements, g2, g3, g4a, layout):
         for item in module.generate(ROOT, out):
             inspect_svg(out / item['filename'])
             figures.append(item)

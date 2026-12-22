@@ -3660,6 +3660,184 @@
       },
       "generation": "Shared standard-library Canvas; request, power and disk recomputation.",
       "scope": "Qwen3-4B FP16 on one M5 Pro; matched ANE graphs against the GPU and the earlier graph ladder; software component energy."
+    },
+    {
+      "filename": "export-forms.svg",
+      "sources": [
+        "findings/ane-export-layout/repro/recorded/runs.json"
+      ],
+      "points_or_scope": [
+        {
+          "weights": "fp16",
+          "tokens_per_call": 8,
+          "batch_ms": 1.0663143284573986,
+          "width_ms": 1.0730018125983611
+        },
+        {
+          "weights": "fp16",
+          "tokens_per_call": 64,
+          "batch_ms": 1.7564030503882657,
+          "width_ms": 1.1055920674419881
+        },
+        {
+          "weights": "w4",
+          "tokens_per_call": 8,
+          "batch_ms": 0.6297822631004213,
+          "width_ms": 0.6236863171555356
+        },
+        {
+          "weights": "w4",
+          "tokens_per_call": 64,
+          "batch_ms": 1.2902978645743768,
+          "width_ms": 0.6230867161544851
+        },
+        {
+          "form": "apple",
+          "tokens_per_call": 8,
+          "keys": 1280,
+          "ms": 0.7236985149488104
+        },
+        {
+          "form": "apple",
+          "tokens_per_call": 8,
+          "keys": 4352,
+          "ms": 1.3763231264608684
+        },
+        {
+          "form": "apple",
+          "tokens_per_call": 8,
+          "keys": 8448,
+          "ms": 2.4841704976602137
+        },
+        {
+          "form": "apple",
+          "tokens_per_call": 8,
+          "keys": 16640,
+          "ms": 5.2437047627189886
+        },
+        {
+          "form": "row",
+          "tokens_per_call": 8,
+          "keys": 1280,
+          "ms": 0.6647970109151202
+        },
+        {
+          "form": "row",
+          "tokens_per_call": 8,
+          "keys": 4352,
+          "ms": 1.0122463775340274
+        },
+        {
+          "form": "row",
+          "tokens_per_call": 8,
+          "keys": 8448,
+          "ms": 1.611562880236305
+        },
+        {
+          "form": "row",
+          "tokens_per_call": 8,
+          "keys": 16640,
+          "ms": 2.8603840076190474
+        },
+        {
+          "form": "blocked",
+          "tokens_per_call": 8,
+          "keys": 1280,
+          "ms": 0.6751367843197833
+        },
+        {
+          "form": "blocked",
+          "tokens_per_call": 8,
+          "keys": 4352,
+          "ms": 1.031911415272007
+        },
+        {
+          "form": "blocked",
+          "tokens_per_call": 8,
+          "keys": 8448,
+          "ms": 1.524447112807124
+        },
+        {
+          "form": "blocked",
+          "tokens_per_call": 8,
+          "keys": 16640,
+          "ms": 2.571489457865663
+        },
+        {
+          "form": "apple",
+          "tokens_per_call": 64,
+          "keys": 1280,
+          "ms": 0.6435586029504246
+        },
+        {
+          "form": "apple",
+          "tokens_per_call": 64,
+          "keys": 4352,
+          "ms": 1.918614109466038
+        },
+        {
+          "form": "apple",
+          "tokens_per_call": 64,
+          "keys": 8448,
+          "ms": 4.341164739884393
+        },
+        {
+          "form": "apple",
+          "tokens_per_call": 64,
+          "keys": 16640,
+          "ms": 15.416161775510204
+        },
+        {
+          "form": "row",
+          "tokens_per_call": 64,
+          "keys": 1280,
+          "ms": 0.8032157137222131
+        },
+        {
+          "form": "row",
+          "tokens_per_call": 64,
+          "keys": 4352,
+          "ms": 2.580579915760243
+        },
+        {
+          "form": "row",
+          "tokens_per_call": 64,
+          "keys": 8448,
+          "ms": 5.23715512543554
+        },
+        {
+          "form": "row",
+          "tokens_per_call": 64,
+          "keys": 16640,
+          "ms": 13.374391816806257
+        },
+        {
+          "form": "blocked",
+          "tokens_per_call": 64,
+          "keys": 1280,
+          "ms": 0.814909443028389
+        },
+        {
+          "form": "blocked",
+          "tokens_per_call": 64,
+          "keys": 4352,
+          "ms": 2.6473708188606953
+        },
+        {
+          "form": "blocked",
+          "tokens_per_call": 64,
+          "keys": 8448,
+          "ms": 5.059924171717173
+        },
+        {
+          "form": "blocked",
+          "tokens_per_call": 64,
+          "keys": 16640,
+          "ms": 9.827397738562091
+        }
+      ],
+      "generation": "Shared standard-library Canvas; medians recomputed from the timed blocks.",
+      "scope": "Isolated MLP and attention graphs with random values on one M5 Pro; no complete layer or model."
     }
   ]
 }

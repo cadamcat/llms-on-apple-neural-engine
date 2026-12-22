@@ -56,14 +56,20 @@
     "layout-054": "layout.timed-calls"
   },
   "README.md": {
-    "layout-001": "layout.mlp.fp16.64.speed",
-    "layout-002": "layout.mlp.w4.64.speed",
-    "layout-003": "layout.attention.8.16640.blocked-speed"
+    "layout-001": "layout.mlp.64.speeds",
+    "layout-002": "layout.attention.8.16640.blocked-speed",
+    "layout-003": "layout.mlp.64.speeds",
+    "layout-004": "layout.mlp.fp16.64.speed",
+    "layout-005": "layout.mlp.w4.64.speed",
+    "layout-006": "layout.attention.8.16640.blocked-speed"
   },
   "README.zh-CN.md": {
-    "layout-001": "layout.mlp.fp16.64.speed",
-    "layout-002": "layout.mlp.w4.64.speed",
-    "layout-003": "layout.attention.8.16640.blocked-speed"
+    "layout-001": "layout.mlp.64.speeds",
+    "layout-002": "layout.attention.8.16640.blocked-speed",
+    "layout-003": "layout.mlp.64.speeds",
+    "layout-004": "layout.mlp.fp16.64.speed",
+    "layout-005": "layout.mlp.w4.64.speed",
+    "layout-006": "layout.attention.8.16640.blocked-speed"
   },
   "docs/RESEARCH.md": {
     "layout-001": "layout.attention.8.16640.blocked-speed",

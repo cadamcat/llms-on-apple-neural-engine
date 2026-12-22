@@ -22,6 +22,7 @@ def quantities(data, g4a):
         add(f'mlp.{w}.{q}.speed', f"{r['speed']:.2f}×")
         add(f'mlp.{w}.{q}.rounds', span(r['rounds'], 3, '×'))
     add('mlp.first.fp16.64.speed', f"{data['mlp_first']['fp16', 64]['speed']:.2f}×")
+    add('mlp.64.speeds', span([data['mlp'][w, 64]['speed'] for w in ('fp16', 'w4')], 2, '×'))
     add('mlp.8.speeds', span([data['mlp'][w, 8]['speed'] for w in ('fp16', 'w4')], 2, '×'))
     for q in (64, 8):
         for c in CONTEXTS:

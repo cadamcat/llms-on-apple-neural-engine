@@ -401,7 +401,7 @@ def quoted_values(data):
     article.append(f'{min(gpu_ends):.2f}–{max(gpu_ends):.2f}')
     article.extend(f'{r["last_footprint_bytes"]/2**20:.0f}' for r in native)
     article = list(dict.fromkeys(article))
-    return {'README.md':common,'README.zh-CN.md':common,
+    return {
             'findings/w4a16-service-tradeoffs/README.md':common+extra,
             'articles/04-w4a16-service-tradeoffs.md':common+extra+article,
             'articles/zh/04-W4A16留在ANE上值得吗.md':common+extra+article,

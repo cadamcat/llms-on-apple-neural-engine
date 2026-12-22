@@ -60,7 +60,7 @@ Foreground work consists of fixed matrix and memory-access GPU workloads. Each i
 
 ![p95 and p99 across all eighteen foreground slots, with unmatched thermal starts marked.](../docs/figures/g2-coexistence-tails.svg)
 
-Figure 5. Each panel has its own millisecond scale. Solid lines show p95 and dashed lines p99. Quantiles use completed work; violation rates use all arrivals. [Full counts](../docs/MEASUREMENTS.md).
+Figure 5. Each panel has its own millisecond scale. Solid lines show p95 and dashed lines p99. Quantiles use completed work; violation rates use all arrivals. [Full counts](../findings/w4a16-service-tradeoffs/MEASUREMENTS.md).
 
 Only the second 0.5F matrix group has matched thermal starts. Its foreground p95 is **30.921 ms** alone, **30.771 ms** with ANE and **34.248 ms** with GPU inference. ANE stays close to baseline while GPU inference raises the tail. Other matrix groups have the same direction, but their starting temperature and fan differences affect interpretation. Each of the twelve inference coexistence streams completes 792 requests without a soft-deadline violation.
 
