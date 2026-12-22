@@ -1,5 +1,6 @@
 """Exercise portable G4 A accounting against corrupted disposable bundles."""
 import gzip
+import hashlib
 import importlib.util
 import json
 from pathlib import Path
@@ -259,10 +260,29 @@ class G4AClaims(unittest.TestCase):
 class G4AImportRedaction(unittest.TestCase):
     def test_personal_paths_are_refused(self):
         reader = importer.Reader(ROOT)
-        for value in ('/Users/someone/file', '/private/var/folders/ab/cd/T/x'):
+        for value in ('/Users/someone/file', '/Volumes/disk/file', '/private/var/folders/ab/cd/T/x'):
             with self.assertRaisesRegex(ValueError, 'personal_path'):
                 reader.clean({'path': value})
         self.assertEqual(reader.clean(str(ROOT) + '/results/x'), 'results/x')
+
+    def test_workspace_folder_behind_a_link(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            moved, recorded = Path(temporary) / 'moved', Path(temporary) / 'recorded'
+            (moved / 'results').mkdir(parents=True)
+            recorded.mkdir()
+            (moved / 'results/config.json').write_text('{}')
+            (recorded / 'results').symlink_to(moved / 'results')
+            (recorded / 'shared').symlink_to(recorded / 'results')
+            reader = importer.Reader(recorded)
+            path = str(recorded / 'results/config.json')
+            self.assertEqual(reader.clean(path), 'results/config.json')
+            self.assertEqual(reader.json(path), {})
+            self.assertEqual(reader.json(recorded / 'shared/config.json'), {})
+            self.assertEqual(sorted(reader.sources), ['results/config.json'])
+            with self.assertRaisesRegex(ValueError, 'outside_workspace'):
+                reader.relative(Path(temporary) / 'other.json')
+            digest = hashlib.sha256(b'{}').hexdigest()
+            self.assertEqual(importer.launch_hash({'files': {path: digest}}, reader, 'results/config.json'), digest)
 
     def test_listing_redaction(self):
         row = ('g3-flow-h 53431 someone txt REG 1,13 777912320 0 36700836 '

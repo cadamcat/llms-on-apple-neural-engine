@@ -94,7 +94,7 @@ def extract(workspace, output):
     tiers = []
     for weights, assets in (('fp16', config['fp16_q4_assets']), ('w4', config['w4_assets'])):
         for capacity, path in sorted(assets.items(), key=lambda x: int(x[0])):
-            base = Path(path).resolve().relative_to(reader.workspace)
+            base = Path(reader.relative(path))
             model = base / f'{base.name}.aimodel'
             tier = reader.json(base / 'TIER.json')
             if tier['capacity'] != int(capacity):
@@ -104,7 +104,7 @@ def extract(workspace, output):
             tiers.append({'weights': weights, 'capacity': int(capacity), 'tier': {k: v for k, v in tier.items() if k != 'source_main_hash'},
                           'metadata': reader.json(base / 'metadata.json'),
                           'main_mlirb_bytes': launch['asset_stats'][str(reader.workspace / model / 'main.mlirb')][0]})
-    codes = Path(config['w4_codes']).resolve().relative_to(reader.workspace)
+    codes = Path(reader.relative(config['w4_codes']))
     inventory = reader.json(codes / 'INVENTORY.json')
     g4a.launch_hash(launch, reader, (codes / 'INVENTORY.json').as_posix())
     reference = reader.json(plan / 'w4-reference/REFERENCE.json')
@@ -150,7 +150,7 @@ def extract(workspace, output):
         'changes_from_g4a_host': changes,
         'scope': 'Query sessions use the G4 A host rebuilt with a wider decode-query allow-list; the repeat arms use the G4 A binaries.'})
 
-    inputs = reader.json(Path(g4_config['inputs']).resolve().relative_to(reader.workspace))
+    inputs = reader.json(reader.relative(g4_config['inputs']))
     requests, sessions, arms, idle, closures, windows = [], [], [], [], {}, []
     for capture in config['captures']:
         for s in capture:

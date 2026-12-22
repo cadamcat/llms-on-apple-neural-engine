@@ -19,7 +19,7 @@ def without_hashes(value):
 
 
 def extract(workspace, output):
-    workspace = Path(workspace).resolve()
+    workspace = Path(workspace).absolute()
     output = Path(output)
     output.mkdir(parents=True, exist_ok=False)
     sources = {}
@@ -42,7 +42,7 @@ def extract(workspace, output):
             return [clean(v) for v in value]
         if isinstance(value, str):
             value = value.replace(str(workspace) + '/', '')
-            if '/Users/' in value:
+            if '/Users/' in value or '/Volumes/' in value:
                 raise ValueError('personal_path')
         return value
 

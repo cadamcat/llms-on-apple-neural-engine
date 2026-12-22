@@ -20,7 +20,8 @@ ENGINE_SWIFT = 'vendor/coreai-models/swift/Sources/CoreAILanguageModels/Inferenc
 
 class Reader:
     def __init__(self, workspace):
-        self.workspace = Path(workspace).resolve()
+        # Records name files by the path the runs used; the files may now be behind links to another disk.
+        self.workspace = Path(workspace).absolute()
         self.sources = {}
 
     def raw(self, path):
@@ -28,14 +29,20 @@ class Reader:
         if not path.is_absolute():
             path = self.workspace / path
         data = path.read_bytes()
-        self.sources[path.resolve().relative_to(self.workspace).as_posix()] = {'bytes': len(data)}
+        self.sources[self.relative(path)] = {'bytes': len(data)}
         return data
 
     def json(self, path):
         return json.loads(self.raw(path))
 
     def relative(self, path):
-        return Path(path).resolve().relative_to(self.workspace).as_posix()
+        """Follow links, then name the file by its place in the workspace even when its folder is stored elsewhere."""
+        located = Path(path).resolve()
+        for start in range(1, len(located.parts)):
+            relative = Path(*located.parts[start:])
+            if (self.workspace / relative).resolve() == located:
+                return relative.as_posix()
+        raise ValueError('outside_workspace')
 
     def clean(self, value):
         if isinstance(value, dict):
@@ -44,7 +51,7 @@ class Reader:
             return [self.clean(v) for v in value]
         if isinstance(value, str):
             value = value.replace(str(self.workspace) + '/', '')
-            if '/Users/' in value or '/var/folders/' in value:
+            if any(prefix in value for prefix in ('/Users/', '/Volumes/', '/var/folders/')):
                 raise ValueError('personal_path')
         return value
 
@@ -143,7 +150,7 @@ def extract(workspace, output):
     active = reader.json(Path(TIERS) / 'ACTIVE-ASSETS.json')
     tiers = []
     for n, c in zip(config['inputs_N'], config['capacities'], strict=True):
-        base = Path(config['ane_assets'][str(c)]).resolve().relative_to(reader.workspace)
+        base = Path(reader.relative(config['ane_assets'][str(c)]))
         model = base / f'{base.name}.aimodel'
         tier = reader.json(base / 'TIER.json')
         compiled = reader.json(Path(TIERS) / f'COMPILED-{c}.json')
@@ -200,7 +207,7 @@ def extract(workspace, output):
                         for arm, path in config['hosts'].items()},
         'scope': 'Host engine selection and the G4 fixed-capacity additions; not exclusive per-operation device placement.'})
 
-    inputs = reader.json(Path(config['inputs']).resolve().relative_to(reader.workspace))
+    inputs = reader.json(reader.relative(config['inputs']))
     continuation_source = reader.json(reader.relative(config['continuation_source']))
     if continuation_source['generated_ids'] != config['continuation']:
         raise ValueError('continuation_source')

@@ -47,7 +47,7 @@ def extract(workspace, output):
             return [clean(v) for v in obj]
         if isinstance(obj, str):
             text = obj.replace(str(workspace) + '/', '')
-            if '/Users/' in text:
+            if '/Users/' in text or '/Volumes/' in text:
                 raise ValueError('Unexpected personal path in selected evidence')
             return text
         return obj
@@ -194,4 +194,4 @@ if __name__ == '__main__':
     parser.add_argument('--workspace', type=Path, required=True)
     parser.add_argument('--output', type=Path, required=True)
     args = parser.parse_args()
-    extract(args.workspace.resolve(), args.output.resolve())
+    extract(args.workspace.absolute(), args.output.resolve())
