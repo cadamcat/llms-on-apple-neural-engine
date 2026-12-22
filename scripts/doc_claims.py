@@ -115,7 +115,7 @@ def check_document(body, catalog, language, required=README_LOCATIONS, name='doc
                 continue
             expected = catalog[claim].display(language)
             actual = ' '.join(body[start:token.start()].split())
-            if actual != expected:
+            if actual != expected and not (language == 'zh' and actual == expected.replace('×', ' 倍')):
                 problems.append(f'{name}:{line}: {identity}: expected {expected!r}, got {actual!r}; '
                                 f'source: {catalog[claim].source}')
         else:
@@ -144,7 +144,7 @@ def check_local_quotes(root, data):
 
 def contains_number(body, value):
     """Require a complete numeric token; 13 must not match 113 or 13.50."""
-    body = re.sub(r'<!--.*?-->', '', body, flags=re.DOTALL).replace('\u2212', '-')
+    body = re.sub(r'<!--.*?-->', '', body, flags=re.DOTALL).replace('\u2212', '-').replace(' 倍', '×')
     value = value.replace('\u2212', '-')
     return re.search(r'(?<![\dA-Za-z_.,])' + re.escape(value) +
                      r'(?![\dA-Za-z_%]|[.,]\d)', body) is not None

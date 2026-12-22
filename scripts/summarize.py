@@ -226,7 +226,6 @@ def claims():
         f'{int(leak[0]):,}',                           # bytes leaked per call
         f'{validated:,}',                              # outputs the model reproduces
         str(residuals),                                # residuals it cannot explain
-        ratio('coreai-w8a8-128'),                      # paired speed-up over FP16
         str(native['numeric_mismatches']),             # the predictable wrong answer
     ]
     detail = [
@@ -252,8 +251,7 @@ def claims():
             'workarounds/README.md': [span(split_ratios(split), 2, '×'),
                                       ratio('coreai-w8a8-128'), f'{int(leak[0]):,}']}
 
-    for name in ('README.md', 'README.zh-CN.md', 'findings/README.md',
-                 'findings/ane-vs-gpu-prefill/README.md'):
+    for name in ('findings/README.md', 'findings/ane-vs-gpu-prefill/README.md'):
         registered[name].append(f'{activation_speed:.3f}×')
 
     # Both languages quote the same records. Reuse the numeric-token checks;

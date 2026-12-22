@@ -64,6 +64,16 @@ class DocumentClaims(unittest.TestCase):
         self.assertNotEqual(result.returncode, 0, result.stdout + result.stderr)
         self.assertIn('g2.service-share@summary-service-share: expected', result.stderr)
 
+    def test_chinese_ratio_may_use_bei_but_not_another_value(self):
+        from doc_claims import Quantity, check_document
+        catalog = {'x.speed': Quantity('2.03×', '', '', 'record')}
+        body = '<!-- claim:x.speed@x-001 -->{}<!-- /claim -->'
+        run = lambda text, language: check_document(body.format(text), catalog, language,
+                                                    required={'x-001': 'x.speed'}, name='page')
+        self.assertEqual(run('2.03 倍', 'zh'), [])
+        self.assertIn('x.speed@x-001', ' '.join(run('2.30 倍', 'zh')))
+        self.assertIn('x.speed@x-001', ' '.join(run('2.03 倍', 'en')))
+
     def test_wrong_unit_fails_at_its_location(self):
         value = self.catalog['g2.ane-rate'].display('en')
         self.edit(value + '<!-- /claim -->', value.replace('positions/s', 'requests/s') + '<!-- /claim -->')

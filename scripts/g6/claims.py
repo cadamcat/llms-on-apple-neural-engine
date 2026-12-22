@@ -36,6 +36,9 @@ def quantities(data):
     lengths = sorted({p['context'] for p in data['repeat_pairs']})
     both = lambda mode, ns: [v for n in ns for v in (pairs[(mode, n)]['energy_ratio'], pairs[(mode, n)]['g4a_energy_ratio'])]
     add('two-run.short-prefill-energy-x', span(both('prefill', lengths[:3]), 2, '×'))
+    percent = lambda values: span([100 * v for v in values], 0, '%')
+    add('two-run.short-prefill-energy-share', percent(both('prefill', lengths[:3])))
+    add('two-run.decode-energy-share', percent(both('decode', lengths)))
     add('two-run.long-prefill-energy-x', span(both('prefill', lengths[3:]), 2, '×'))
     add('two-run.decode-energy-x', span(both('decode', lengths), 2, '×'))
     for (mode, n), p in pairs.items():

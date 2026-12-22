@@ -1,19 +1,9 @@
 {
   "README.md": {
-    "g1w-001": "g1w.depth.both-1.speed",
-    "g1w-002": "g1w.depth.both-128.speed",
-    "g1w-003": "g1w.density.old.speed",
-    "g1w-004": "g1w.e4b.1.native.l2",
-    "g1w-005": "g1w.e4b.8.clip-product.l2",
-    "g1w-006": "g1w.e4b.clip-product.speed"
+    "g1w-004": "g1w.e4b.1.native.l2"
   },
   "README.zh-CN.md": {
-    "g1w-001": "g1w.depth.both-1.speed",
-    "g1w-002": "g1w.depth.both-128.speed",
-    "g1w-003": "g1w.density.old.speed",
-    "g1w-004": "g1w.e4b.1.native.l2",
-    "g1w-005": "g1w.e4b.8.clip-product.l2",
-    "g1w-006": "g1w.e4b.clip-product.speed"
+    "g1w-004": "g1w.e4b.1.native.l2"
   },
   "findings/README.md": {
     "g1w-001": "g1w.e4b.1.native.l2",

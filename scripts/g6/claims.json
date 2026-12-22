@@ -1,19 +1,19 @@
 {
   "README.md": {
-    "g6-001": "g6.two-run.short-prefill-energy-x",
-    "g6-002": "g6.two-run.decode-energy-x",
-    "g6-014": "g6.q4-q8-speed",
+    "g6-018": "g6.two-run.short-prefill-energy-share",
+    "g6-019": "g6.two-run.decode-energy-share",
     "g6-015": "g6.w4.decode.1024.rate",
     "g6-016": "g6.n.1024",
-    "g6-017": "g6.w4.fp16-faster-decode"
+    "g6-017": "g6.w4.fp16-faster-decode",
+    "g6-014": "g6.q4-q8-speed"
   },
   "README.zh-CN.md": {
-    "g6-001": "g6.two-run.short-prefill-energy-x",
-    "g6-002": "g6.two-run.decode-energy-x",
-    "g6-014": "g6.q4-q8-speed",
+    "g6-018": "g6.two-run.short-prefill-energy-share",
+    "g6-019": "g6.two-run.decode-energy-share",
     "g6-015": "g6.n.1024",
     "g6-016": "g6.w4.decode.1024.rate",
-    "g6-017": "g6.w4.fp16-faster-decode"
+    "g6-017": "g6.w4.fp16-faster-decode",
+    "g6-014": "g6.q4-q8-speed"
   },
   "articles/06-qwen3-4b-matched-graphs.md": {
     "g6-001": "g6.q4-q8-speed",
