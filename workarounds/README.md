@@ -228,10 +228,10 @@ The *method* transfers, though. For any operation you suspect:
 
 - **Long-term residency remains unverified.** The historical Python path grew by
   [1,966,080 attributed bytes per gate call](../findings/iosurface-per-call-growth/).
-  Later native host and tiled-asset rounds passed bounded C64/C256 checks; the old SDK
+  Later native host and tiled-asset rounds passed bounded checks with 64- and 256-position tiles; the old SDK
   blocker no longer describes current progress. [Follow-up](../results/historical/native-mlp-followup.json).
 - **The GPU gap remains.** Historical Python ratios are separate from the later
-  native C256 result: 582.19 ms versus its same-round GPU 152.25 ms at 4K.
+  native 256-position-tile result: 582.19 ms versus its same-round GPU 152.25 ms at 4K.
   No matched real-MLP ablation establishes how much splitting contributes to it.
-  G2 adds finite thermal and coexistence observations, with display and thermal-start
+  The W4A16 service run adds finite thermal and coexistence observations, with display and thermal-start
   limits; energy remains open. [Service comparison](../findings/w4a16-service-tradeoffs/).

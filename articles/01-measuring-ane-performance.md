@@ -86,4 +86,4 @@ Without a device, read the result JSON with the Python standard library and reco
 .venv/bin/python results/historical/tests/verify_historical.py
 ```
 
-The positive control provides a comparison point for the [next article](02-group-quantization-and-split.md), which examines how preserving quantization granularity changes executable graphs and split costs. The later [G2 service study](04-w4a16-service-tradeoffs.md) measures W4A16 component speed, thermal response and GPU coexistence as a separate experiment.
+The positive control provides a comparison point for the [next article](02-group-quantization-and-split.md), which examines how preserving quantization granularity changes executable graphs and split costs. The later [W4A16 service study](04-w4a16-service-tradeoffs.md) measures W4A16 component speed, thermal response and GPU coexistence as a separate experiment.

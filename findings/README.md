@@ -5,7 +5,7 @@ what the evidence establishes, and — kept separate — what is still only a
 hypothesis. Boundaries that apply to every number are in
 [SCOPE.md](../docs/SCOPE.md).
 
-They inform one question: **when could an LLM earn its place on the Neural Engine instead of the GPU?** G3 and G4 A add complete-model FP16 speed and software component energy; the quantization, thermal and coexistence findings come from separate component experiments. For the other half — the things that *do* work, with
+They inform one question: **when could an LLM earn its place on the Neural Engine instead of the GPU?** The two Qwen3-4B findings add complete-model FP16 speed and software component energy; the quantization, thermal and coexistence findings come from separate component experiments. For the other half — the things that *do* work, with
 their prices — see [workarounds/](../workarounds/).
 
 ## The measured answer
@@ -15,7 +15,7 @@ their prices — see [workarounds/](../workarounds/).
 **[Qwen3-4B on a 256 / 2K / 32K graph ladder](qwen3-4b-prefill-decode/)** — The earlier complete-model run. GPU is faster across the measured contexts; ANE uses less component energy for short prefill, but more once it selects the 32K graph. [Complete-model scope](qwen3-4b-prefill-decode/METHOD.md#test-conditions-and-limits).
 
 **[W4A16 service: a quarter of the GPU's speed, flat memory, idle fans at equal load](w4a16-service-tradeoffs/)** —
-G2 measures three hosts per engine at seven sizes. Two native ANE hosts ran 33,728 stage
+The run measures three hosts per engine at seven sizes. Two native ANE hosts ran 33,728 stage
 calls each without the historical per-call growth. At equal load both engines left the
 fans at idle; only saturated GPU blocks raised them. A matrix foreground shows a smaller
 tail penalty beside ANE inference. Energy remains undetermined; the screensaver and unmatched
@@ -33,8 +33,8 @@ at 4096 positions A8W4 runs at 1.013× W4A16 speed.
 **[The historical Python gate grew by one output-sized increment per call](iosurface-per-call-growth/)**
 — 1,966,080 bytes, exactly the gate output size, through four different
 mitigations. That round's sustained-energy and GPU-coexistence runs were skipped.
-Later native host and tiled-asset rounds passed bounded C64/C256 memory checks, with C256
-at 582.19 ms versus its same-round GPU 152.25 ms for 4K, and two native G2 hosts ran
+Later native host and tiled-asset rounds passed bounded memory checks with 64- and 256-position tiles; the latter took
+582.19 ms versus its same-round GPU 152.25 ms for 4K, and two native W4A16 service hosts ran
 33,728 stage calls each without the growth. [Follow-up](../results/historical/native-mlp-followup.json).
 The native results are separate, single-process observations.
 
@@ -91,37 +91,37 @@ from 32 published scalars, with no Apple hardware.
 | [ANE compiler service disk](ane-compiler-service-disk/) | Observed on one machine and macOS build; minimal reproduction pending | Recompute the listed sizes and free-space changes |
 | [Native W4A16 service](w4a16-service-tradeoffs/) | Completed component run; equal-load fans identical; coexistence signal from one matched group; energy undetermined | Recompute all selected service and sensor scalars; device rerun needs workspace assets |
 | [GPU 2.9–5.1× faster than ANE](ane-vs-gpu-prefill/) | First observation: 3 of 9 planned processes | Recompute the ratios; re-measuring needs the closed workspace |
-| [Output-sized Python growth per call](iosurface-per-call-growth/) | Historical Python result; native G2 hosts ran 33,728 stage calls each without it; long-term stability open | Same |
+| [Output-sized Python growth per call](iosurface-per-call-growth/) | Historical Python result; native W4A16 service hosts ran 33,728 stage calls each without it; long-term stability open | Same |
 | [Core ML rejects K-grouped scales](coreml-grouped-scale-cpu/) | Reproduced on two shapes | Stored records yes; a fresh run needs a device |
 | [Core AI grouped-scale discrepancy](coreai-flattened-scale/) | Reproduced; flattened-scale prediction matches, internal mechanism unobserved | Same |
 | [Decomposition runs ~4× slower](split-decomposition-cost/) | Measured, cause not isolated | Yes — recompute from stored per-call rows |
 | [Execution model](execution-model/) | Two models: 13 final Q8 residuals; more before QDQ | Recompute published counts; full arrays are not distributed |
 | [Dot product outside the bracket](fp16-dot-residual/) | Localized; mechanism unproven | Yes — 32 published terms |
 | [Short decode queries](ane-short-decode-query/) | Reproduced in 36 and 1 layers; failing operator not located; width 3 untested | Recorded outcomes yes; a device run needs the model source and exporter |
-| [Palettized preset on the GPU](coreai-palettized-weights-gpu/) | One preset, one-layer matched pair plus the complete model at two inputs; rejected operation unknown | Recorded logs and G6 blocks yes; a device run needs the model source |
+| [Palettized preset on the GPU](coreai-palettized-weights-gpu/) | One preset, one-layer matched pair plus the complete model at two inputs; rejected operation unknown | Recorded logs and complete-model blocks yes; a device run needs the model source |
 | [QDQ multiply scale](coreai-qdq-multiply-scale/) | Reproduced model-free in Core AI and Core ML; substitution rule predicts both Core AI probes and a new Core ML input; mechanism unobserved | Yes — raw probe outputs; a device run needs no model |
-| [Quantized speed-up conditions](quantized-speedup-conditions/) | Measured on synthetic chains, one repeated E4B MLP and one real E4B gate at two sizes; causes not isolated | Yes — recompute from stored per-call timings and G7 blocks |
-| [Core ML and Core AI on the same codes](coreml-coreai-same-codes/) | G7 tested one Core ML four-bit representation; where Core ML's four-bit time goes is not located | Yes — recompute from G7 blocks and power frames; a device run needs the checkpoint codes |
-| [Core ML direct INT4](coreml-direct-int4/) | Two palette forms and direct INT4, per-output-channel scales; where the palette time goes is not located; one 1024-position MLP comparison spans two phases | Yes — recompute from G8 blocks and power frames; a device run needs the checkpoint codes |
+| [Quantized speed-up conditions](quantized-speedup-conditions/) | Measured on synthetic chains, one repeated E4B MLP and one real E4B gate at two sizes; causes not isolated | Yes — recompute from stored per-call timings and the projection blocks |
+| [Core ML and Core AI on the same codes](coreml-coreai-same-codes/) | One Core ML four-bit representation tested; where Core ML's four-bit time goes is not located | Yes — recompute from its blocks and power frames; a device run needs the checkpoint codes |
+| [Core ML direct INT4](coreml-direct-int4/) | Two palette forms and direct INT4, per-output-channel scales; where the palette time goes is not located; one 1024-position MLP comparison spans two phases | Yes — recompute from its blocks and power frames; a device run needs the checkpoint codes |
 | [Attention product precision](attention-product-precision/) | Localized to `P @ V`; synthetic inputs only | Timings yes; relative L2 values are imported scalars |
 
 ## What is not claimed
 
 **The performance numbers describe the tested implementations.** The historical
-Python path, G2 native component service, and G3/G4 A complete-model paths use
+Python path, the native W4A16 service, and the complete-model paths use
 different hosts and graph schedules. Their comparisons do not isolate hardware
-limits. G2 has its own three-host repetitions; the earlier stopped three-process
+limits. The service run has its own three-host repetitions; the earlier stopped three-process
 plan remains incomplete.
 
 Physical INT8 execution, exclusive per-operation placement and full-model task
-quality remain unestablished. G2 provides finite thermal and coexistence observations;
-its energy is **undetermined** because the power capture failed. G3 and G4 A provide
+quality remain unestablished. The service run provides finite thermal and coexistence observations;
+its energy is **undetermined** because the power capture failed. The complete-model runs provide
 software component energy, with the measurement boundaries described in
 [SCOPE](../docs/SCOPE.md). Each finding is scoped to the tested chip, inputs and
 recorded software stack. Repeating the arithmetic probes on another chip and
 toolchain would test whether their output patterns recur.
 
 The synthetic benchmark suite times candidates that pass its numerical and device
-controls. G1-W and G5 diagnostic tables also include variants that fail their
+controls. The E4B QAT and attention diagnostic tables also include variants that fail their
 numerical screens, so a timing alone does not establish a usable path. Toolchain
 fixes are recorded in new runs, separately from the original observations.

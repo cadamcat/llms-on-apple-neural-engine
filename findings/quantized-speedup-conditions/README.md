@@ -24,7 +24,7 @@ At 128 layers, moving the boundary QDQs does not remove the gain: interlayer QDQ
 
 ## Positions per call on a real projection
 
-G7 ran the first E4B gate projection, 2560 → 10240 with the checkpoint's four-bit codes and per-channel scales, through Core AI on the Neural Engine. Inputs are seeded RMS-normalized activations; each configuration ran in three new hosts for 120 s. Rates are three-round medians in positions per second; ratios are the three paired rounds.
+The two-runtime comparison ran the first E4B gate projection, 2560 → 10240 with the checkpoint's four-bit codes and per-channel scales, through Core AI on the Neural Engine. Inputs are seeded RMS-normalized activations; each configuration ran in three new hosts for 120 s. Rates are three-round medians in positions per second; ratios are the three paired rounds.
 
 | Positions per call | FP16 | W4A16 | W8A8 | A8W4 | A8W4 speed vs W4A16 | A8W4 energy vs W4A16 |
 |---:|---:|---:|---:|---:|---:|---:|
@@ -85,7 +85,7 @@ python scripts/verify_g1w.py
 python scripts/verify_g7.py
 ```
 
-The first recomputes every G1-W time, ratio and fitted line above from the bundled per-call timings, and checks them against the summaries recorded when each round closed. The second recomputes the G7 projection rates and component energy from block windows, call counts and power frames.
+The first recomputes every E4B QAT time, ratio and fitted line above from the bundled per-call timings, and checks them against the summaries recorded when each round closed. The second recomputes the projection rates of the two-runtime comparison and component energy from block windows, call counts and power frames.
 
 ## What this does not show
 
@@ -95,5 +95,5 @@ No evidence here shows a physical INT8 datapath: an A8 graph can be faster for o
 
 - [g1w-e4b-mobile-qat/timings.json.gz](../../results/historical/g1w-e4b-mobile-qat/) — <!-- claim:g1w.measured-calls@g1w-068 -->56,768<!-- /claim --> measured calls
 - [evidence.json](../../results/historical/g1w-e4b-mobile-qat/evidence.json) — fixtures, summaries recorded at close, E4B relative L2
-- [g7-coreml-coreai](../../results/historical/g7-coreml-coreai/) — the G7 projection blocks, admissions and power frames
-- [PROVENANCE.md](../../docs/PROVENANCE.md#g1-w-and-g5-imports) — sources and transformations
+- [g7-coreml-coreai](../../results/historical/g7-coreml-coreai/) — the two-runtime projection blocks, admissions and power frames
+- [PROVENANCE.md](../../docs/PROVENANCE.md#e4b-qat-and-attention-runs) — sources and transformations

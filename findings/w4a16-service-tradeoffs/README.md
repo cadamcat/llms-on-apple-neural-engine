@@ -10,7 +10,7 @@ beside ANE inference than beside GPU inference.
 Three conditions travel with these observations: an unintended Ventura dynamic screensaver
 ran during the experiment, five of six coexistence groups had unmatched starting
 temperatures, and the power capture failed its acceptance rules, so energy is undetermined.
-[G2 scope](METHOD.md#test-conditions-and-limits).
+[Conditions and limits](METHOD.md#test-conditions-and-limits).
 
 ## The comparison
 
@@ -102,17 +102,17 @@ load alone cannot measure maximum spare capacity.
 
 ## Memory: no per-call growth on the native host
 
-Four fresh P0 hosts completed 512 measured N4096 requests each. The two native ANE hosts
+Four fresh hosts completed 512 measured N4096 requests each. The two native ANE hosts
 made **33,728** stage calls each and ended **60–62 MiB** smaller than they started.
 Retaining one gate output per gate call, as the [historical Python path](../iosurface-per-call-growth/)
 did, would have added about **61.8 GiB** from gate calls alone. Host, pipeline, tile size
 and run all differ from that Python round, so this is not an A/B test of the binding; it
 shows the per-call growth is not a property of every entry point.
 
-Across the 23,183 resource samples of the r4 device period, the peak component footprint
+Across the 23,183 resource samples of the device period, the peak component footprint
 was **2.928 GiB** and all-owned RSS **2.419 GiB**, with no observed swap growth. The rise-and-reset in all-owned RSS during
 the coexistence phase is the memory-access foreground, not an inference host. The
-component peak occurred in P2; at the same N4096 size in P0, MLX hosts ended at
+component peak occurred in the seven-size phase; at the same N4096 size in the memory phase, MLX hosts ended at
 1.55–2.32 GiB and native ANE hosts at 536 MiB. Host recycling and finite observation are
 part of this result; it does not establish indefinite residency.
 
@@ -131,7 +131,7 @@ fields for every service event, all audited temperature/fan/resource samples,
 the original classifications and source identities. Recalculation needs no Apple
 hardware. Replaying the full numerical/device audit or rerunning the experiment
 still needs the closed workspace and model assets; the public CLI does not yet
-provide a G2 suite. See [reproduction levels](METHOD.md#rebuild-the-records).
+provide this suite. See [reproduction levels](METHOD.md#rebuild-the-records).
 
 This is a separate W4A16 experiment. A8W4 is paused; its reopening conditions are in
 [RESEARCH.md](../../docs/RESEARCH.md).

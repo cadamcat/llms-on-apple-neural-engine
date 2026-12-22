@@ -23,9 +23,9 @@
 
 ![Qwen3-4B 六档输入下的 prefill 与 decode 速度：GPU、按输入匹配容量图的 ANE，以及此前 256 / 2K / 32K 三档图上的 ANE。](docs/figures/g4a-speed.svg)
 
-每侧每档输入各用一个宿主会话：预热一次，<!-- claim:g4a.repetitions@g4a-048 -->3<!-- /claim --> 次强制续写、各 <!-- claim:g4a.decode-steps@g4a-049 -->256<!-- /claim --> 步 decode 的请求，再做一组只输出 1 个 token 的 prefill 请求。模型加载、预热和静置不计入；速度来自逐 token 时钟。G3 对照使用等长的起始 decode 窗口计算速度与能量。
+每侧每档输入各用一个宿主会话：预热一次，<!-- claim:g4a.repetitions@g4a-048 -->3<!-- /claim --> 次强制续写、各 <!-- claim:g4a.decode-steps@g4a-049 -->256<!-- /claim --> 步 decode 的请求，再做一组只输出 1 个 token 的 prefill 请求。模型加载、预热和静置不计入；速度来自逐 token 时钟。三档图对照使用等长的起始 decode 窗口计算速度与能量。
 
-<!-- claim:g4a.n.1024@g4a-022 -->1K<!-- /claim --> 输入时，<strong>ANE prefill 为 <!-- claim:g4a.prefill.1024.ane-rate@g4a-023 -->887.7 token/s<!-- /claim --></strong>，<strong>GPU 为 <!-- claim:g4a.prefill.1024.gpu-rate@g4a-024 -->3,177.1 token/s<!-- /claim --></strong>，GPU 快 <!-- claim:g4a.prefill.1024.gpu-faster@g4a-025 -->3.58×<!-- /claim -->。输入越长 ANE 降得越多，到 <!-- claim:g4a.n.16384@g4a-026 -->16K<!-- /claim --> 时 GPU 的 prefill 快 <!-- claim:g4a.prefill.16384.gpu-faster@g4a-027 -->15.94×<!-- /claim -->，decode 快 <!-- claim:g4a.decode.16384.gpu-faster@g4a-028 -->3.87×<!-- /claim -->。虚线是此前那次运行，ANE 在 256 / 2K / 32K 三档图中选择：从 <!-- claim:g4a.n.2048@g4a-029 -->2K<!-- /claim --> 开始的 decode 在那里为 <!-- claim:g4a.g3.decode.2048.ane-rate@g4a-030 -->3.11 token/s<!-- /claim -->，这里为 <!-- claim:g4a.decode.2048.ane-rate@g4a-031 -->13.70 token/s<!-- /claim -->。两次使用相同的权重与输入，并在同一宿主实现基础上作了适配，本轮 GPU 速度为 G3 的 <!-- claim:g4a.vs-g3.gpu-speed@g4a-032 -->0.97–1.02×<!-- /claim -->。计时包含宿主和框架工作，比较的是当前实现，不是硬件上限。
+<!-- claim:g4a.n.1024@g4a-022 -->1K<!-- /claim --> 输入时，<strong>ANE prefill 为 <!-- claim:g4a.prefill.1024.ane-rate@g4a-023 -->887.7 token/s<!-- /claim --></strong>，<strong>GPU 为 <!-- claim:g4a.prefill.1024.gpu-rate@g4a-024 -->3,177.1 token/s<!-- /claim --></strong>，GPU 快 <!-- claim:g4a.prefill.1024.gpu-faster@g4a-025 -->3.58×<!-- /claim -->。输入越长 ANE 降得越多，到 <!-- claim:g4a.n.16384@g4a-026 -->16K<!-- /claim --> 时 GPU 的 prefill 快 <!-- claim:g4a.prefill.16384.gpu-faster@g4a-027 -->15.94×<!-- /claim -->，decode 快 <!-- claim:g4a.decode.16384.gpu-faster@g4a-028 -->3.87×<!-- /claim -->。虚线是此前那次运行，ANE 在 256 / 2K / 32K 三档图中选择：从 <!-- claim:g4a.n.2048@g4a-029 -->2K<!-- /claim --> 开始的 decode 在那里为 <!-- claim:g4a.g3.decode.2048.ane-rate@g4a-030 -->3.11 token/s<!-- /claim -->，这里为 <!-- claim:g4a.decode.2048.ane-rate@g4a-031 -->13.70 token/s<!-- /claim -->。两次使用相同的权重与输入，并在同一宿主实现基础上作了适配，本轮 GPU 速度为那次运行的 <!-- claim:g4a.vs-g3.gpu-speed@g4a-032 -->0.97–1.02×<!-- /claim -->。计时包含宿主和框架工作，比较的是当前实现，不是硬件上限。
 
 ![六档输入下两侧的 prefill 推算算力（TFLOP/s）与 decode 推算读取速率（GB/s），分为投影与注意力、权重与 KV 两部分。](docs/figures/g4a-implied.svg)
 
@@ -33,9 +33,9 @@
 
 ![六档输入下每 token 组件能量，按 CPU、GPU、ANE 计数器分段，GPU 路径与 ANE 路径并排。](docs/figures/g4a-energy.svg)
 
-汇总 G4 A 与 G6 的各输入测点，<!-- claim:g6.short-contexts@g6-005 -->500–2K<!-- /claim --> prefill 的 ANE 每输入 token 组件能量为 GPU 的 <!-- claim:g6.two-run.short-prefill-energy-x@g6-006 -->0.68–0.81×<!-- /claim -->，<!-- claim:g6.long-contexts@g6-007 -->4K–16K<!-- /claim --> prefill 为 <!-- claim:g6.two-run.long-prefill-energy-x@g6-008 -->0.90–1.33×<!-- /claim -->，decode 为 <!-- claim:g6.two-run.decode-energy-x@g6-009 -->0.86–1.18×<!-- /claim -->。这些范围包含不同输入长度和两次运行；图中展示 G4 A。[配对结果](findings/qwen3-4b-graph-capacity/#repeat-and-decode-query-width)列出同输入的跨轮变化。
+汇总本次与重复测试的各输入测点，<!-- claim:g6.short-contexts@g6-005 -->500–2K<!-- /claim --> prefill 的 ANE 每输入 token 组件能量为 GPU 的 <!-- claim:g6.two-run.short-prefill-energy-x@g6-006 -->0.68–0.81×<!-- /claim -->，<!-- claim:g6.long-contexts@g6-007 -->4K–16K<!-- /claim --> prefill 为 <!-- claim:g6.two-run.long-prefill-energy-x@g6-008 -->0.90–1.33×<!-- /claim -->，decode 为 <!-- claim:g6.two-run.decode-energy-x@g6-009 -->0.86–1.18×<!-- /claim -->。这些范围包含不同输入长度和两次运行；图中展示第一次。[配对结果](findings/qwen3-4b-graph-capacity/#repeat-and-decode-query-width)列出同输入的跨轮变化。
 
-图中 G4 A 的 ANE 路径 decode 窗口内，组件能量有 <!-- claim:g4a.ane-arm-gpu-decode-share@g4a-046 -->32–58%<!-- /claim --> 记在整机 GPU 计数器上，尚未归属到具体进程或算子。这些是 CPU＋GPU＋ANE 软件能量估计，不扣空载，每个块各自通过能耗验收；ANE <!-- claim:g4a.n.4096@g4a-047 -->4K<!-- /claim --> 两个块运行期间 CPU 计数器被其他活动抬高。† 标记 CPU 功率高于相邻档的块。须线描述采样时间边界，不代表传感器精度；这些不是整机输入电量。
+图中这次运行的 ANE 路径 decode 窗口内，组件能量有 <!-- claim:g4a.ane-arm-gpu-decode-share@g4a-046 -->32–58%<!-- /claim --> 记在整机 GPU 计数器上，尚未归属到具体进程或算子。这些是 CPU＋GPU＋ANE 软件能量估计，不扣空载，每个块各自通过能耗验收；ANE <!-- claim:g4a.n.4096@g4a-047 -->4K<!-- /claim --> 两个块运行期间 CPU 计数器被其他活动抬高。† 标记 CPU 功率高于相邻档的块。须线描述采样时间边界，不代表传感器精度；这些不是整机输入电量。
 
 [方法与边界](findings/qwen3-4b-graph-capacity/METHOD.md#matched-graphs-conditions-and-limits) · [详细文章](articles/zh/06-按输入匹配的ANE固定图.md) · [此前 256 / 2K / 32K 三档图的结果](findings/qwen3-4b-prefill-decode/)
 
@@ -59,14 +59,14 @@
 | **K32 拆分**为按输出通道的 scale | Core AI 小型兼容探针通过；独立合成消融[慢约 4 倍](findings/split-decomposition-cost/)，不是通用代价 |
 | **分组 4-bit 走 Core AI 原生 LUT 路径** | 接受、确有 ANE 活动，[并且算错](findings/coreai-flattened-scale/)——4096 个值里错 1921 个，且可预测 |
 | **原生 ANE 宿主上的 W4A16 服务** | [约为 GPU 速度的四分之一](findings/w4a16-service-tradeoffs/)。相同负载下两侧风扇都在怠速；前台矩阵负载与 ANE 同跑时尾延迟代价更小。能耗未判定 |
-| **常驻执行** | 历史 Python gate 每调用保留 1,966,080 字节；两个原生 G2 宿主各做了 33,728 次 stage 调用，进程内存占用在结束时比开始时低 60–62 MiB；[无限期常驻未测](findings/iosurface-per-call-growth/) |
+| **常驻执行** | 历史 Python gate 每调用保留 1,966,080 字节；两个原生 W4A16 服务宿主各做了 33,728 次 stage 调用，进程内存占用在结束时比开始时低 60–62 MiB；[无限期常驻未测](findings/iosurface-per-call-growth/) |
 | **W4A16 对比 A8W4** | 取决于每次调用的位置数。一个真实 E4B gate 走 Core AI 时，A8W4 在 64 个位置下为 W4A16 速度的 <!-- claim:g7.coreai.gate.64.a8w4-over-w4a16.speed@g7-101 -->0.976–0.990×<!-- /claim -->，[在 1024 个位置下为 <!-- claim:g7.coreai.gate.1024.a8w4-over-w4a16.speed@g7-102 -->1.359–1.360×<!-- /claim -->](findings/quantized-speedup-conditions/#positions-per-call-on-a-real-projection)。历史 4K 配对循环调用 64 个位置的资产，[为 1.013×](findings/ane-vs-gpu-prefill/) |
 | **测过的 W8A8 合成控制** | 可加速——Core AI 受控 128 层链相对自身 FP16 基线为 **1.86–1.87×**。[收益取决于每次调用的工作量，也取决于权重](findings/quantized-speedup-conditions/)：A8W4 单层时速度为 W4A16 的 <!-- claim:g1w.depth.both-1.speed@g1w-001 -->0.86×<!-- /claim -->，128 层时 <!-- claim:g1w.depth.both-128.speed@g1w-002 -->1.33×<!-- /claim -->；精确零权重让 FP16 本身快 <!-- claim:g1w.density.old.speed@g1w-003 -->1.88×<!-- /claim --> |
 | **Gemma 4 E4B mobile QAT A8W4**，首层 MLP | [算错，而且不更快](findings/quantized-speedup-conditions/#a-released-qat-checkpoint)。ANE 上的 QDQ 乘法[用了另一个 QDQ 的 scale](findings/coreai-qdq-multiply-scale/)，走 Core ML 和走 Core AI 都一样：单个 MLP 偏差 <!-- claim:g1w.e4b.1.native.l2@g1w-004 -->339%<!-- /claim -->。加乘积裁剪后，重复八个 MLP 仍偏差 <!-- claim:g1w.e4b.8.clip-product.l2@g1w-005 -->21.6%<!-- /claim -->，速度为 W4A16 的 <!-- claim:g1w.e4b.clip-product.speed@g1w-006 -->0.976×<!-- /claim --> |
 | **用 Core ML 代替 Core AI**，同一份 E4B 码在 ANE 上 | [FP16 与 gate 的 W8A8 速度接近](findings/coreml-coreai-same-codes/)（分别为 Core AI 的 <!-- claim:g7.ml-over-ai.fp16.speed@g7-103 -->0.979–0.998×<!-- /claim --> 和 <!-- claim:g7.ml-over-ai.w8a8.speed@g7-104 -->0.962–0.967×<!-- /claim -->）。Core ML 的 4-bit 查表图只有 Core AI 速度的 <!-- claim:g7.ml-over-ai.four-bit.speed@g7-105 -->0.065–0.280×<!-- /claim -->，比 Core ML 自己的 FP16 还慢。[改存为直接 INT4](findings/coreml-direct-int4/) 后，同一份码的速度为 Core AI 4-bit 的 <!-- claim:g8.int4-over-coreai.same-phase.speed@g8-101 -->0.952–0.985×<!-- /claim --> |
 
 早期轮次作为独立记录保留。历史 Python MLP 中，64 位置时 GPU 快 **2.87×**，1024 时 **5.09×**，
-4096 时 **4.41×**，每侧单进程且提前停止；之后原生 C256 在 4096 位置为 582.19 ms，同轮 GPU 为
+4096 时 **4.41×**，每侧单进程且提前停止；之后原生宿主按 256 个位置分块，在 4096 位置为 582.19 ms，同轮 GPU 为
 152.25 ms，原生 `run` 时间仍包含运行时与同步。[Python 轮次](findings/ane-vs-gpu-prefill/) ·
 [原生后续记录](results/historical/native-mlp-followup.json)。各数字的边界
 见 [SCOPE.md](docs/SCOPE.md)。
@@ -78,8 +78,8 @@
 | 部分 | 内容 |
 |---|---|
 | 🔧 **四件真正能用的事** | 让分组 4-bit 能上加速器的那个改写、修好 QDQ 乘法的图表达、链足够深时能加速的那种量化方案，以及回收 ANE 编译服务占住的磁盘空间——每一件都写清了代价和边界。[workarounds/](workarounds/) |
-| 📊 **完整模型测量** | [G4 A](findings/qwen3-4b-graph-capacity/)测量 Qwen3-4B FP16 在六档输入、各用匹配容量 ANE 图时的 prefill、decode 与组件能量，G6 重复全部测点并把 decode 查询宽度减半；[G3](findings/qwen3-4b-prefill-decode/)测量同一模型在 256 / 2K / 32K 三档图上的表现。 |
-| 📊 **组件对照** | [G2](findings/w4a16-service-tradeoffs/)补入原生 W4A16 七档速度、原生宿主内存、同率与满负载温度与风扇响应、GPU 前台尾延迟。[早期 A8W4/W4A16/GPU 对照](findings/ane-vs-gpu-prefill/)保留原数值控制、按 PID 证据和停止状态；[G7](findings/coreml-coreai-same-codes/) 用同一份 E4B 码对比 Core ML 与 Core AI，[G8](findings/coreml-direct-int4/) 在 Core ML 中把它存成四种形式。不同轮次不合并。 |
+| 📊 **完整模型测量** | [匹配容量图测试](findings/qwen3-4b-graph-capacity/)测量 Qwen3-4B FP16 在六档输入、各用匹配容量 ANE 图时的 prefill、decode 与组件能量，重复测试覆盖全部测点并把 decode 查询宽度减半；[三档图测试](findings/qwen3-4b-prefill-decode/)测量同一模型在 256 / 2K / 32K 三档图上的表现。 |
+| 📊 **组件对照** | [W4A16 服务测试](findings/w4a16-service-tradeoffs/)补入原生 W4A16 七档速度、原生宿主内存、同率与满负载温度与风扇响应、GPU 前台尾延迟。[早期 A8W4/W4A16/GPU 对照](findings/ane-vs-gpu-prefill/)保留原数值控制、按 PID 证据和停止状态；[双运行时对照](findings/coreml-coreai-same-codes/) 用同一份 E4B 码对比 Core ML 与 Core AI，[四位存储对照](findings/coreml-direct-int4/) 在 Core ML 中把它存成四种形式。不同轮次不合并。 |
 | 🐛 **可复现的缺陷** | 三个工具链失败，各有最小复现、预期错误输出和配对反向对照，其中一个是 ANE 上的 QDQ 乘法取了另一个 QDQ 的 scale，Core AI 和 Core ML 都会出现；一个让整图静默转到 GPU 的编译失败；一个内存泄漏，含四种无效的缓解尝试与外部佐证；一个一直开着已删除编译输入的系统编译服务；一个 ANE 在 1 和 2 个位置时拒绝的 decode 查询形状；一个 ANE 编译失败却不向宿主报错的 4-bit palettization 预设；一个结构性代价，三组配对进程测得。[findings/](findings/) |
 | 🔬 **一个算术模型** | 候选算术模型在两个真实模型的 7,163,904 个最终 Q8 gate 输出上留下 13 处差异——以及已经定位的一个 32 项点积，不需要任何 Apple 硬件即可从公开标量验证。[模型](findings/execution-model/) · [残差](findings/fp16-dot-residual/) |
 
@@ -101,13 +101,13 @@
 - 🧪 **想复现或推翻这些结论。** → [REPRODUCING.md](docs/REPRODUCING.md)。
   已注册陈述可从随仓库记录离线核对；历史完整数组重放仍需原资产。
 
-**状态。** 研究产物，不是受支持的产品。尚无外部复现；G6 在同一台机器的新宿主会话中重复了 G4 A 的全部测点。G3、G4 A 与 G6 已有完整模型速度与软件组件能量，广泛的模型质量评测仍待完成。G2 有三个
+**状态。** 研究产物，不是受支持的产品。尚无外部复现；匹配容量图的全部测点已在同一台机器的新宿主会话中重复。完整模型测试已有完整模型速度与软件组件能量，广泛的模型质量评测仍待完成。W4A16 服务测试有三个
 限定条件：运行中有意外加载的动态屏保（收尾后才发现）；六个共存组中五组热起始不匹配；功率采集
-失败，能耗未判定。[G2 边界](findings/w4a16-service-tradeoffs/METHOD.md#test-conditions-and-limits) · [RESEARCH.md](docs/RESEARCH.md)
+失败，能耗未判定。[该测试的边界](findings/w4a16-service-tradeoffs/METHOD.md#test-conditions-and-limits) · [RESEARCH.md](docs/RESEARCH.md)
 
-## 早期组件测量（G2）
+## 早期组件测量：W4A16 服务
 
-G2 测量一个原生 W4A16 MLP，GPU 基线使用 MLX。下图的单位是组件位置，不是完整模型 token。
+这次运行测量一个原生 W4A16 MLP，GPU 基线使用 MLX。下图的单位是组件位置，不是完整模型 token。
 
 <table>
 <tr>
@@ -118,7 +118,7 @@ G2 测量一个原生 W4A16 MLP，GPU 基线使用 MLX。下图的单位是组�
 </tr>
 </table>
 
-![G2 第一层 MLP：七档位置数下三个独立宿主的全部曲线与两侧中位数。ANE 保持在每秒约 6,760 位置，GPU 在约 18,500 到 31,600 之间。](docs/figures/g2-throughput.svg)
+![第一层 MLP：七档位置数下三个独立宿主的全部曲线与两侧中位数。ANE 保持在每秒约 6,760 位置，GPU 在约 18,500 到 31,600 之间。](docs/figures/g2-throughput.svg)
 
 1024 位置时，ANE 路径约为 **<!-- claim:g2.ane-rate@ane-rate -->6,760 位置/s<!-- /claim -->**，MLX GPU 约 **<!-- claim:g2.gpu-rate@gpu-rate -->27,300 位置/s<!-- /claim -->**，均为每侧三个独立宿主的
 中位数。256 位置以上 ANE 曲线持平，是因为每个请求都被切成固定的 256 位置 tile；这描述的是这条
@@ -157,8 +157,8 @@ G2 测量一个原生 W4A16 MLP，GPU 基线使用 MLX。下图的单位是组�
 
 ## 快速开始
 
-先选要复现的结果：下方 `ane-scope run` 命令运行合成设备套件；首页 G2 的速度、内存、温度与风扇
-观察用 `python scripts/verify_g2.py` 离线重算；完整模型用 `python scripts/verify_g4a.py`、`python scripts/verify_g6.py` 与 `python scripts/verify_g3.py`。G2 设备重跑仍需研究工作区与模型资产。
+先选要复现的结果：下方 `ane-scope run` 命令运行合成设备套件；首页 W4A16 服务的速度、内存、温度与风扇
+观察用 `python scripts/verify_g2.py` 离线重算；完整模型用 `python scripts/verify_g4a.py`、`python scripts/verify_g6.py` 与 `python scripts/verify_g3.py`。服务测试的设备重跑仍需研究工作区与模型资产。
 [命令与结果对应表](docs/REPRODUCING.md#run) ·
 [当前源码的设备验证状态](docs/REPRODUCING.md#current-checkout-versus-the-measured-source)
 
@@ -188,15 +188,15 @@ python results/historical/tests/verify_prefill.py     # ANE/GPU 比值与泄漏
 python results/historical/tests/verify_native_followup.py  # 原生后续记录
 python results/historical/tests/verify_arithmetic.py  # 执行模型与那个点积
 python results/historical/tests/verify_historical.py  # 导入的计时记录
-python scripts/verify_g4a.py                         # G4 A 匹配容量图的速度与组件能量
-python scripts/verify_g6.py                          # G6 decode 查询宽度、W4 与 G4 A 重复
-python scripts/verify_g7.py                          # G7 同一份 E4B 码上的 Core ML 与 Core AI
-python scripts/verify_g8.py                          # G8 同一份 E4B 码的四位表示
+python scripts/verify_g4a.py                         # 完整模型，匹配容量图：速度与组件能量
+python scripts/verify_g6.py                          # 完整模型：重复、decode 查询宽度与 W4
+python scripts/verify_g7.py                          # 同一份 E4B 码上的 Core ML 与 Core AI
+python scripts/verify_g8.py                          # 同一份 E4B 码的四位表示
 python scripts/verify_ane_compiler_disk.py           # ANE 编译服务占住的磁盘空间
 python findings/ane-short-decode-query/repro/verify.py  # 1 和 2 个位置的 decode 查询
 python findings/coreai-palettized-weights-gpu/repro/verify.py  # palettization 预设的执行设备
-python scripts/verify_g3.py                          # G3 完整模型速度与组件能量
-python scripts/verify_g2.py                          # G2 请求、温度与资源统计
+python scripts/verify_g3.py                          # 完整模型，三档图：速度与组件能量
+python scripts/verify_g2.py                          # W4A16 服务：请求、温度与资源统计
 python scripts/verify_g1w.py                         # 量化加速条件与 E4B QAT MLP
 python scripts/verify_g5.py                          # 注意力精度与分块计时
 python findings/coreai-qdq-multiply-scale/repro/verify.py  # QDQ 乘法输出
@@ -215,8 +215,8 @@ python -m unittest discover -s tests -v               # 舍入、饱和、被篡
 | 路径 | 职责 |
 |---|---|
 | `workarounds/` | 四件真正能用的事，含各自的代价与边界 |
-| `findings/` | 每个发现一个目录：症状、复现、证据，以及哪些仍是假说 |
-| `results/historical/` | 导入记录——历史对照、算术证据，以及独立的 G2 服务、G3、G4 A 与 G6 完整模型、G7、G8 运行时对照数据包 |
+| `findings/` | 每个发现一个目录：症状、复现、证据，以及哪些仍是假说；导入的实验另有 `METHOD.md` 和 `MEASUREMENTS.md` |
+| `results/historical/` | 导入记录——历史对照、算术证据，以及独立的 W4A16 服务、完整模型与双运行时对照数据包 |
 | `results/fresh/` | 本包三个设备套件的每一次测量调用 |
 | `src/ane_scope/_coreml.py`、`_coreai.py` | 导出适配器与持久化图/权重审计 |
 | `src/ane_scope/references/` | 确定性 fixture 与显式算术参考 |
@@ -235,11 +235,11 @@ python -m unittest discover -s tests -v               # 舍入、饱和、被篡
 - **（2026-09-15）曾写单个 gate 不是寻找 A8 收益的地方。** 量化加速条件 finding 依据 512 通道合成链这样写，
   标题也写的是层数。真实 E4B gate 在 1024 个位置下有收益，[该 finding](findings/quantized-speedup-conditions/)
   现在写的是每次调用的工作量。
-- **（2026-09-11）G2 的第一版总结写过 ANE 运行时风扇转速较低。** 这只在满负载时成立，而那时 GPU
+- **（2026-09-11）W4A16 服务测试的第一版总结写过 ANE 运行时风扇转速较低。** 这只在满负载时成立，而那时 GPU
   完成的工作量约为 ANE 的 3.7 倍。相同负载下，两侧风扇都停在怠速。
-- **G2 的功率采集失败。** 接收器触及 1 GiB 上限，数据流也没有通过时钟对齐规则，六组同工作量
+- **W4A16 服务测试的功率采集失败。** 接收器触及 1 GiB 上限，数据流也没有通过时钟对齐规则，六组同工作量
   能耗比较全部未判定。
-- **G2 运行中有动态屏保。** Ventura 动态屏保在运行中自动加载，收尾后才发现，775 个背景快照都有
+- **W4A16 服务测试运行中有动态屏保。** Ventura 动态屏保在运行中自动加载，收尾后才发现，775 个背景快照都有
   它的进程。没有关闭动画的对照，它对两侧的影响未知。
 - **prefill 对照并不完整。** 九个计划中的计时进程只完成了三个，
   运行因内存保护被停止。这些比值是首批观测，不是通过验收的 benchmark。
@@ -258,7 +258,7 @@ python -m unittest discover -s tests -v               # 舍入、饱和、被篡
 
 ## 什么会改变这个答案
 
-G4 A 回答了 G3 留下的问题：与输入匹配的图消除了 ANE 在长输入上的大部分劣势，但 GPU 仍然领先。G6 在同一组图上每次只改一处。decode 查询从 8 个位置减到 4 个，速度为原来的 <!-- claim:g6.q4-q8-speed@g6-010 -->1.001–1.008×<!-- /claim -->，在这组图上缩窄逻辑查询未带来明显速度收益；编译后填充工作的成本及更窄查询的收益仍未确定；1 或 2 个位置的查询[无法执行](findings/ane-short-decode-query/)。上游 iOS 4-bit palettization 预设整图在 GPU 上执行，<!-- claim:g6.n.1024@g6-011 -->1K<!-- /claim --> decode 为 <!-- claim:g6.w4.decode.1024.rate@g6-012 -->2.87 token/s<!-- /claim -->，ANE 上的 4-bit 权重 decode 仍未测到；在一个 E4B 投影和 MLP 上，Core AI 的 4-bit 查表权重在 ANE 上[比 FP16 快 <!-- claim:g7.coreai.w4a16-over-fp16@g7-107 -->1.465–3.175×<!-- /claim -->](findings/coreml-coreai-same-codes/)。ANE 路径上的 GPU 能量在两种查询宽度下都是 <!-- claim:g6.decode-gpu-energy@g6-013 -->0.257–0.265 J/token<!-- /claim -->，来源仍待查明。在第二颗 Apple 芯片上复现、在同一宿主中常驻数小时，以及更广的质量评测，可以检验结果能否迁移和持续。
+匹配容量图回答了三档图留下的问题：与输入匹配的图消除了 ANE 在长输入上的大部分劣势，但 GPU 仍然领先。重复测试在同一组图上每次只改一处。decode 查询从 8 个位置减到 4 个，速度为原来的 <!-- claim:g6.q4-q8-speed@g6-010 -->1.001–1.008×<!-- /claim -->，在这组图上缩窄逻辑查询未带来明显速度收益；编译后填充工作的成本及更窄查询的收益仍未确定；1 或 2 个位置的查询[无法执行](findings/ane-short-decode-query/)。上游 iOS 4-bit palettization 预设整图在 GPU 上执行，<!-- claim:g6.n.1024@g6-011 -->1K<!-- /claim --> decode 为 <!-- claim:g6.w4.decode.1024.rate@g6-012 -->2.87 token/s<!-- /claim -->，ANE 上的 4-bit 权重 decode 仍未测到；在一个 E4B 投影和 MLP 上，Core AI 的 4-bit 查表权重在 ANE 上[比 FP16 快 <!-- claim:g7.coreai.w4a16-over-fp16@g7-107 -->1.465–3.175×<!-- /claim -->](findings/coreml-coreai-same-codes/)。ANE 路径上的 GPU 能量在两种查询宽度下都是 <!-- claim:g6.decode-gpu-energy@g6-013 -->0.257–0.265 J/token<!-- /claim -->，来源仍待查明。在第二颗 Apple 芯片上复现、在同一宿主中常驻数小时，以及更广的质量评测，可以检验结果能否迁移和持续。
 
 后续服务实验再测 GPU 风扇在 4.9 到 23.7 请求/s 之间从哪里开始升高，先覆盖 4.9 到约 6.4 请求/s；以及前台矩阵负载的尾延迟优势在关闭动画、匹配热起始并加入只占 CPU 的忙等基线后是否仍然存在。[RESEARCH.md](docs/RESEARCH.md) · [RELATED_WORK.md](docs/RELATED_WORK.md)
 

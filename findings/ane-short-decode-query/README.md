@@ -18,7 +18,7 @@ Each row is a new host process on one M5 Pro. The prompt runs through 64-positio
 
 | Bundle | Decode functions in the bundle | Width run | Outcome |
 |---|---|---:|---|
-| 36 layers, capacity 1,280 (the G4 A tier) | 1, 8, 64 | 8 | runs |
+| 36 layers, capacity 1,280 (the matched-graph tier) | 1, 8, 64 | 8 | runs |
 | same | same | 1 | fails after 19 successful requests |
 | 1 layer, capacity 768 | 1, 8, 64 | 8 | runs |
 | same | same | 1 | fails after 2 |
@@ -32,7 +32,7 @@ Tracing the graph at width 1 instead of the exporter's default 8 does not produc
 
 ## Boundary
 
-The coreai-models exporter specializes query widths 8, 16 and 64 by default; widths 1, 2 and 4 were added here through its class attribute. The failure is therefore on shapes outside the exporter's default set, reached with a two-line change to the host's allowed widths. Which operator or input the ANE request rejects, and whether width 3 runs, were not tested. G6 used width 4 to measure the effect of padded query positions on complete-model decode ([result](../qwen3-4b-graph-capacity/#repeat-and-decode-query-width)).
+The coreai-models exporter specializes query widths 8, 16 and 64 by default; widths 1, 2 and 4 were added here through its class attribute. The failure is therefore on shapes outside the exporter's default set, reached with a two-line change to the host's allowed widths. Which operator or input the ANE request rejects, and whether width 3 runs, were not tested. The matched-graph repeat used width 4 to measure the effect of padded query positions on complete-model decode ([result](../qwen3-4b-graph-capacity/#repeat-and-decode-query-width)).
 
 Environment: Apple M5 Pro, macOS 27.0 (26A428), coreai-models 7304c47, coreai-torch 0.4.2, Torch 2.9.0.
 

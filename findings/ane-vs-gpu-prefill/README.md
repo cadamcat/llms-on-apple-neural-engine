@@ -58,9 +58,9 @@ reproducible from this repository alone.
 **It is not a statement about what the hardware can do.** These are historical
 Python, 64-position-chunked measurements. The SDK limitation recorded then was
 subsequently overcome. A native Swift host replaced the Python path, a persistent
-pipeline followed, and a tiled-asset round measured C64/C256 with bounded memory checks.
+pipeline followed, and a tiled-asset round measured 64- and 256-position tiles with bounded memory checks.
 The [follow-up record](../../results/historical/native-mlp-followup.json) keeps that progression:
-C256 at 4096 positions takes **582.19 ms**, against its own round's GPU
+the 256-position tile at 4096 positions takes **582.19 ms**, against its own round's GPU
 **152.25 ms**. Both are complete external-interface timings; the rounds are not
 pooled. The follow-up also has one timed process per path, not a completed
 three-process benchmark. Native `run` includes runtime, scheduling and synchronization;
@@ -92,7 +92,7 @@ These findings motivate hypotheses about the gap:
    [Evidence](../split-decomposition-cost/). Neither its shape nor its scale
    distribution matches this MLP, so the similar ratio is not a causal decomposition.
 4. The historical Python path showed attributed memory growth; later native
-   C64/C256 passed short checks. [Progress and limits](../iosurface-per-call-growth/).
+   64- and 256-position tiles passed short checks. [Progress and limits](../iosurface-per-call-growth/).
 
 A matched real-MLP ablation is still needed to connect these constraints to the
 measured cost.
@@ -112,7 +112,7 @@ measured cost.
 
 ## Later service experiment
 
-[G2](../w4a16-service-tradeoffs/) adds a separate native W4A16 seven-size,
+A later [W4A16 service run](../w4a16-service-tradeoffs/) adds a separate native W4A16 seven-size,
 three-host comparison and finite thermal/coexistence observations. Its results
 do not change this Python round's three-of-nine completion record or establish
 an A8W4 improvement. The timing denominators and environments remain separate.

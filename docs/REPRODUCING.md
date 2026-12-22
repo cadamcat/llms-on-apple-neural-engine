@@ -56,22 +56,22 @@ Choose the command for the result you want to inspect:
 
 | Result | Command | Execution |
 |---|---|---|
-| G4 A complete Qwen3-4B with matched ANE graphs | `python scripts/verify_g4a.py` | Recompute bundled request, power and disk fields; no device |
-| G6 decode query width, W4 palettization and the G4 A repeat | `python scripts/verify_g6.py` | Recompute bundled request and power fields and admission-log counts; no device |
-| G7 Core ML and Core AI on the same E4B codes | `python scripts/verify_g7.py` | Re-admit recorded controls; recompute block speed and power fields; no device |
-| G8 four-bit representations of the same E4B codes | `python scripts/verify_g8.py` | Check asset audits; re-admit recorded controls; recompute block speed and power fields; no device |
+| Complete Qwen3-4B with matched ANE graphs | `python scripts/verify_g4a.py` | Recompute bundled request, power and disk fields; no device |
+| Its repeat, the decode query width and W4 palettization | `python scripts/verify_g6.py` | Recompute bundled request and power fields and admission-log counts; no device |
+| Core ML and Core AI on the same E4B codes | `python scripts/verify_g7.py` | Re-admit recorded controls; recompute block speed and power fields; no device |
+| Four-bit representations of the same E4B codes | `python scripts/verify_g8.py` | Check asset audits; re-admit recorded controls; recompute block speed and power fields; no device |
 | Disk space held by the ANE compiler service | `python scripts/verify_ane_compiler_disk.py` | Recompute redacted observations; no device |
-| G3 complete Qwen3-4B speed and component energy | `python scripts/verify_g3.py` | Recompute bundled raw request and power fields; no device |
-| G2 native W4A16 speed, memory, temperature and fans | `python scripts/verify_g2.py` | Recompute bundled observations; no device |
+| Complete Qwen3-4B on a 256 / 2K / 32K graph ladder | `python scripts/verify_g3.py` | Recompute bundled raw request and power fields; no device |
+| Native W4A16 service speed, memory, temperature and fans | `python scripts/verify_g2.py` | Recompute bundled observations; no device |
 | Grouped-scale and QDQ toolchain defects | `.venv/bin/ane-scope run --suite compatibility --output runs/my-compatibility` | Synthetic device probes |
 | Full compatibility smoke | `.venv/bin/ane-scope run --suite smoke --output runs/my-smoke` | Synthetic device probes |
 | Quantized versus FP16 speed | `.venv/bin/ane-scope run --suite throughput --output runs/my-throughput` | Synthetic device benchmark |
 | Wide versus K32-decomposed speed | `.venv/bin/ane-scope run --suite split --output runs/my-split` | Synthetic device benchmark |
 
-G2 device replay still requires the research workspace and model assets; see
-[G2 reproduction levels](../findings/w4a16-service-tradeoffs/METHOD.md#rebuild-the-records). The current Python
+Device replay of the W4A16 service run still requires the research workspace and model assets; see
+[its reproduction levels](../findings/w4a16-service-tradeoffs/METHOD.md#rebuild-the-records). The current Python
 orchestration also awaits a new device smoke after source changes; see the
-[validation status](#current-checkout-versus-the-measured-source).
+[source comparison](#current-checkout-versus-the-measured-source).
 
 ```sh
 .venv/bin/ane-scope run --suite smoke --output runs/my-smoke
@@ -195,7 +195,7 @@ version-pinned interfaces. A future package or compiler version may need a
 separately reviewed adapter. Do not silently accept an asset the audit cannot
 parse — a parse failure is the check working.
 
-The current [validation record](#current-checkout-versus-the-measured-source)
+The current [source comparison](#current-checkout-versus-the-measured-source)
 separates recorded device checks from later source changes. The identity report
 is portable and does not load a model. After an intentional source edit, review
 its differences and run `python scripts/check_source_identity.py --write` to

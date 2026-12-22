@@ -1,4 +1,4 @@
-# G3: complete Qwen3-4B FP16
+# Graph-ladder run: complete Qwen3-4B FP16
 
 This imported bundle supports offline recomputation of complete-model prefill/decode speed and software component energy on one M5 Pro. Both paths use Core AI. It contains no model weights or compiled models.
 
@@ -14,7 +14,7 @@ This imported bundle supports offline recomputation of complete-model prefill/de
 | `capture-status.json`, `closures.json` | Original all-channel integrity and process-closure records |
 | `provenance.json` | Sources and transformations |
 
-r4 supplies the single-request coverage curves. r5 supplies the warmed stage matrix and shared power capture. r6 supplies the longer short-prefill pair. Original short blocks remain in the bundle; the primary pair selection and its response requirement are checked by the recomputation code.
+Session r4 supplies the single-request coverage curves. r5 supplies the warmed stage matrix and shared power capture. r6 supplies the longer short-prefill pair. Original short blocks remain in the bundle; the primary pair selection and its response requirement are checked by the recomputation code.
 
 ```sh
 python scripts/verify_g3.py

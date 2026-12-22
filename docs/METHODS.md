@@ -115,7 +115,7 @@ comprehensive multiplication tests.
 The original Gemma-derived group fragment had 15360 output rows; the model-free
 probe here has 64. Device choice differs across those shapes, and each
 is reported. Historical methods and versions are in
-[HISTORICAL.md](PROVENANCE.md) and [PROVENANCE.md](PROVENANCE.md).
+[PROVENANCE.md](PROVENANCE.md).
 
 ## Component energy
 
@@ -125,4 +125,4 @@ The source timestamp is quantized, and its relation to the sample endpoint is no
 
 For each block, component energy is the sum of CPU, GPU and ANE joules. Dividing by completed tokens gives J/token; dividing by block seconds gives mean watts. Thus mean watts divided by block token/s gives the same J/token. There is no idle subtraction. The exact component breakdown and timing ranges are in [MEASUREMENTS](../findings/qwen3-4b-prefill-decode/MEASUREMENTS.md).
 
-A pair requires complete and equal work, a continuous power window and an active-versus-idle response in the corresponding accelerator domain. The response rule and all timing sensitivity cases are executable in `scripts/g3/power.py`. The original short prefill pair failed this rule on the GPU side; the longer r6 pair uses the ongoing r5 capture. Run IDs qualify request IDs, and the capture reference is checked explicitly. Host clocks label software boundaries; they are not timestamps for exclusive hardware occupancy.
+A pair requires complete and equal work, a continuous power window and an active-versus-idle response in the corresponding accelerator domain. The response rule and all timing sensitivity cases are executable in `scripts/g3/power.py`. The graph-ladder run's original short prefill pair failed this rule on the GPU side; the longer follow-up pair uses the same ongoing capture. Run IDs qualify request IDs, and the capture reference is checked explicitly. Host clocks label software boundaries; they are not timestamps for exclusive hardware occupancy.

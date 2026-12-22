@@ -6,14 +6,14 @@
 <rect width="900" height="480" class="f-bg"/>
 <text x="40" y="30" font-size="17" class="t-ink b">Qwen3-4B: one ANE graph per input size</text>
 <text x="40" y="50" font-size="12" class="t-muted">Complete FP16 model · M5 Pro · Core AI on both paths · GPU on its 32K asset</text>
-<text x="40" y="68" font-size="10.5" class="t-muted">G4 A gives each input an ANE graph of capacity N + 256 rounded up; G3 used graphs of 256 / 2K / 32K.</text>
+<text x="40" y="68" font-size="10.5" class="t-muted">Each input has an ANE graph of capacity N + 256 rounded up; the earlier run used graphs of 256 / 2K / 32K.</text>
 <path d="M40 96 L52 96" fill="none" class="s-blue" stroke-width="3" stroke-linecap="round"/>
 <text x="58" y="100" font-size="10.5" class="t-muted">GPU</text>
 <path d="M96.8 96 L108.8 96" fill="none" class="s-teal" stroke-width="3" stroke-linecap="round"/>
-<text x="114.8" y="100" font-size="10.5" class="t-muted">ANE, matched graph (G4 A)</text>
+<text x="114.8" y="100" font-size="10.5" class="t-muted">ANE, matched graph</text>
 <path d="M430 96 L442 96" fill="none" class="s-teal" stroke-width="2" stroke-dasharray="4 3"/>
 <circle cx="436" cy="96" r="3.2" class="f-card s-teal" stroke-width="1.6"/>
-<text x="450" y="100" font-size="10.5" class="t-muted">ANE, 256 / 2K / 32K graphs (G3)</text>
+<text x="450" y="100" font-size="10.5" class="t-muted">ANE, 256 / 2K / 32K graphs (earlier run)</text>
 <text x="85" y="136" font-size="12" class="t-ink sb">Prefill · input tokens/s (log scale)</text>
 <path d="M85 355.064 L400 355.064" fill="none" class="s-grid" stroke-width="1"/>
 <text x="76" y="359.064" font-size="10.5" class="t-muted" text-anchor="end">50</text>
@@ -94,7 +94,7 @@
 <circle cx="694" cy="345.89" r="3.2" class="f-card s-teal" stroke-width="1.6"/>
 <circle cx="757" cy="345.871" r="3.2" class="f-card s-teal" stroke-width="1.6"/>
 <circle cx="820" cy="345.89" r="3.2" class="f-card s-teal" stroke-width="1.6"/>
-<text x="40" y="420" font-size="13" class="t-muted">Decode: G4 A uses teacher-forced requests; G3 uses the first 256 steps of one decode block.</text>
-<text x="40" y="439" font-size="13" class="t-muted">Prefill: warmed one-token request blocks. G3 selects its 32K graph from 2K decode / 4K prefill.</text>
+<text x="40" y="420" font-size="13" class="t-muted">Decode: matched graphs use teacher-forced requests; the ladder uses the first 256 steps of one decode block.</text>
+<text x="40" y="439" font-size="13" class="t-muted">Prefill: warmed one-token request blocks. The ladder selects its 32K graph from 2K decode / 4K prefill.</text>
 <text x="40" y="458" font-size="13" class="t-muted">Rates include host work; they are not hardware ceilings.</text>
 </svg>

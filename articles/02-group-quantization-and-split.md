@@ -93,4 +93,4 @@ The resource guard runs these serially. Candidates that fail numerical or device
 
 Further experiments should change input A8 QDQ, K partitioning or reduction independently while holding the data fixed. When changing scale granularity, first check whether decoded weight values stay the same. If requantization is needed, report its quality effects separately. Real Q4_0 weights with broader distributions, dense activations, other shapes, chips and software versions need independent validation.
 
-The later [G2 service study](04-w4a16-service-tradeoffs.md) measures W4A16 component speed, thermal response and GPU coexistence as a separate experiment.
+The later [W4A16 service study](04-w4a16-service-tradeoffs.md) measures W4A16 component speed, thermal response and GPU coexistence as a separate experiment.

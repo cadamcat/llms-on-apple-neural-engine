@@ -4,9 +4,9 @@
 
 ## Test conditions and limits
 
-G1-W measures quantized speed on synthetic 1×1 convolution chains and on the first MLP of Gemma 4 E4B mobile QAT, and isolates the QDQ multiply defect with model-free graphs. It runs no complete model and measures no energy.
+These runs measure quantized speed on synthetic 1×1 convolution chains and on the first MLP of Gemma 4 E4B mobile QAT, and isolates the QDQ multiply defect with model-free graphs. They run no complete model and measure no energy.
 
-G1-W times awaited `function.run` calls from a native Swift host. The rounds use two or three fresh processes per arm; ranges are process medians, not confidence intervals. An A8 graph that is faster is not evidence of a physical INT8 datapath. ANE request logs show participation per call, not per-operation placement. The E4B stack repeats one real layer eight times behind a shared RMS norm, and its inputs are synthetic control rows. Relative L2 compares a device output with its own CPU reference: it is implementation error, not model quality.
+They time awaited `function.run` calls from a native Swift host. The rounds use two or three fresh processes per arm; ranges are process medians, not confidence intervals. An A8 graph that is faster is not evidence of a physical INT8 datapath. ANE request logs show participation per call, not per-operation placement. The E4B stack repeats one real layer eight times behind a shared RMS norm, and its inputs are synthetic control rows. Relative L2 compares a device output with its own CPU reference: it is implementation error, not model quality.
 
 All timings are recomputed from per-call records. The model checkpoint and activations are not distributed. [QDQ multiply](../coreai-qdq-multiply-scale/) is a separate finding from the same rounds.
 

@@ -2,7 +2,7 @@
 
 [English](../05-qwen3-4b-prefill-decode-energy.md) | 中文
 
-早期 W4A16 实验测的是一个 MLP 组件。G3 将对照推进到完整 Qwen3-4B FP16 推理，包含 attention、KV 更新、层间传递与 token 采样。两侧都通过同一个 Swift 宿主使用 Core AI；ANE 使用固定形状引擎，GPU 使用顺序引擎。本轮 GPU 基线与 G2 的 MLX 宿主不同。
+早期 W4A16 实验测的是一个 MLP 组件。这次运行将对照推进到完整 Qwen3-4B FP16 推理，包含 attention、KV 更新、层间传递与 token 采样。两侧都通过同一个 Swift 宿主使用 Core AI；ANE 使用固定形状引擎，GPU 使用顺序引擎。本轮 GPU 基线与那次实验的 MLX 宿主不同。
 
 问题是每条路径完成工作有多快、需要多少能量。两侧各自以能够达到的速度运行。匹配一个较低的请求到达率，回答的是后台服务的另一个问题。
 
@@ -10,7 +10,7 @@
 
 输入包含 <!-- claim:g3.contexts@g3-001 -->500 / 1,024 / 2,048 / 4,096 / 8,192 / 16,384<!-- /claim --> 个 token，来自固定快照中的本仓库研究文档。两侧使用相同的初始 token IDs、源权重、FP16 精度和 <!-- claim:g3.capacity@g3-002 -->32,768<!-- /claim --> 位置的 KV 容量。这是一台 M5 Pro 上的一组输入族。
 
-G3 先在每档上下文、每条路径完成一次完整请求：prefill 后接 <!-- claim:g3.coverage-steps@g3-003 -->256<!-- /claim --> 次 decode 前向。随后单独测量预热后的 prefill 与 decode 连续块。主图使用后一组数据，以完成的输入或输出 token 数除以整个工作块的时长。块内请求分发、reset 和记录间隙都算在内；模型加载、单独预热和恢复阶段不算。
+这次先在每档上下文、每条路径完成一次完整请求：prefill 后接 <!-- claim:g3.coverage-steps@g3-003 -->256<!-- /claim --> 次 decode 前向。随后单独测量预热后的 prefill 与 decode 连续块。主图使用后一组数据，以完成的输入或输出 token 数除以整个工作块的时长。块内请求分发、reset 和记录间隙都算在内；模型加载、单独预热和恢复阶段不算。
 
 Prefill 重置缓存，并包含首 token 采样。Decode 从准备好的缓存开始，完成 <!-- claim:g3.decode-steps@g3-004 -->1,024<!-- /claim --> 次顺序前向；遇到 EOS 仍继续，以固定工作次数。续写内容由模型自由生成，因此相同前向次数不代表文字相同或任务质量相等。已记录的控制将首输出 logits 与独立 CPU FP16 参考对照，并检查短问答与缓存状态；这不是覆盖输入分布的质量评测。
 
@@ -60,4 +60,4 @@ KV 图把每个 decode 请求分为连续的小段，展示同一次续写内的
 
 **（2026-09-13）** [文章 06](06-按输入匹配的ANE固定图.md) 给出了这组对照：为每档输入使用匹配容量的 ANE 图后，长上下文的大部分减速和额外能耗消失，GPU 仍然更快。
 
-G3 与现有量化结果属于不同实验。本轮使用 FP16，不能据此判断 A8W4 的收益；G2 的组件共存与风扇结果回答另外的问题。[边界](../../findings/qwen3-4b-prefill-decode/METHOD.md#test-conditions-and-limits) · [公开证据](../../results/historical/g3-qwen3-4b/) · [复算](../../findings/qwen3-4b-prefill-decode/METHOD.md#rebuild-the-records)。
+这次运行与现有量化结果属于不同实验。本轮使用 FP16，不能据此判断 A8W4 的收益；W4A16 服务测试的组件共存与风扇结果回答另外的问题。[边界](../../findings/qwen3-4b-prefill-decode/METHOD.md#test-conditions-and-limits) · [公开证据](../../results/historical/g3-qwen3-4b/) · [复算](../../findings/qwen3-4b-prefill-decode/METHOD.md#rebuild-the-records)。

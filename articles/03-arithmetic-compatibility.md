@@ -126,4 +126,4 @@ This suite runs the grouped and multiplication controls. To obtain a new <!-- cl
 
 If a future runtime fixes these behaviors, record the correct outputs as new observations. Existing errors are not results the suite must preserve in future runs. Freeze reference semantics before obtaining new device outputs; if those semantics change, register a new version and validation input while preserving the original failure. This distinguishes changes to device output, reference interpretation and the model itself.
 
-The later [G2 service study](04-w4a16-service-tradeoffs.md) measures W4A16 component speed, thermal response and GPU coexistence as a separate experiment.
+The later [W4A16 service study](04-w4a16-service-tradeoffs.md) measures W4A16 component speed, thermal response and GPU coexistence as a separate experiment.

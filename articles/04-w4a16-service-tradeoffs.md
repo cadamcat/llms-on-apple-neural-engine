@@ -2,17 +2,17 @@
 
 English | [中文](zh/04-W4A16留在ANE上值得吗.md)
 
-Complete-model prefill, decode and component energy are measured separately in [article 05: Qwen3-4B FP16](05-qwen3-4b-prefill-decode-energy.md). This article covers the G2 W4A16 component run.
+Complete-model prefill, decode and component energy are measured separately in [article 05: Qwen3-4B FP16](05-qwen3-4b-prefill-decode-energy.md). This article covers the W4A16 component run.
 
 2026-09-11 · [Series index](README.md)
 
 ## Abstract
 
-ANE can be useful even when it is slower than the GPU, if the service still meets demand while reducing sustained heat or leaving room for foreground GPU work. G2 measures a complete first-layer MLP with Q4_0 weights from the same source at seven sizes, equal arrival rates, full load and alongside foreground GPU tasks. On M5 Pro, ANE runs at about a quarter of GPU speed. At equal load both engines leave the fans at idle, while the GPU sensor reads a few degrees warmer under GPU inference; fans rise only in saturated GPU blocks. Native hosts show no per-call memory growth over finite runs, and matrix foreground work shows a smaller tail-latency penalty alongside ANE. Energy is undetermined because power capture failed integrity and clock rules. A screensaver and partially unmatched thermal starts limit attribution. The results describe component services; full-LLM benefits remain unestablished.
+ANE can be useful even when it is slower than the GPU, if the service still meets demand while reducing sustained heat or leaving room for foreground GPU work. This run measures a complete first-layer MLP with Q4_0 weights from the same source at seven sizes, equal arrival rates, full load and alongside foreground GPU tasks. On M5 Pro, ANE runs at about a quarter of GPU speed. At equal load both engines leave the fans at idle, while the GPU sensor reads a few degrees warmer under GPU inference; fans rise only in saturated GPU blocks. Native hosts show no per-call memory growth over finite runs, and matrix foreground work shows a smaller tail-latency penalty alongside ANE. Energy is undetermined because power capture failed integrity and clock rules. A screensaver and partially unmatched thermal starts limit attribution. The results describe component services; full-LLM benefits remain unestablished.
 
 ## 1. Speed, heat and foreground responsiveness are separate questions
 
-The first three articles examine accelerated quantized graphs and the constraints imposed by representation, splitting and arithmetic compatibility. G2 moves to sustained service: how much work can the current W4A16 implementation handle, how does the machine heat up, and what happens to foreground GPU tasks?
+The first three articles examine accelerated quantized graphs and the constraints imposed by representation, splitting and arithmetic compatibility. This one moves to sustained service: how much work can the current W4A16 implementation handle, how does the machine heat up, and what happens to foreground GPU tasks?
 
 Those answers need not agree. Lower instantaneous power does not guarantee lower total energy. A slower service with a modest sustained thermal load could still suit a personal computer, but lower temperatures could also reflect less completed work. The experiment therefore compares both engines running at their own capacity and both receiving the same arrival sequence and input work. The coexistence study adds a foreground-only baseline and checks whether inference requests meet their deadlines.
 
@@ -20,7 +20,7 @@ Those answers need not agree. Lower instantaneous power does not guarantee lower
 
 The workload is Gemma 4 12B's complete first-layer MLP: gate, up, GELU_tanh/product branch and down, with H=3840 and I=15360. Both engines use Q4_0 weights from the same source and FP16 inputs and outputs. ANE uses a native Swift Core AI host; GPU uses MLX. N counts MLP positions in one request. ANE uses tile64 below N256 and tile256 otherwise, while GPU processes the whole request at once. Three saved activation inputs rotate, with some larger shapes made by repeating existing activations.
 
-The seven sizes are 64, 128, 256, 512, 1024, 2048 and 4096 positions. Each engine uses three fresh hosts; each cell has five controls, ten warmups and thirty timed calls. Additional same-size tile diagnostics bring the total to 45 cells. Shared source weights do not require bitwise-identical backend outputs: each path passes its own frozen numerical reference before speed is compared. [Methods](../findings/w4a16-service-tradeoffs/METHOD.md#procedure), [measurement scope](../findings/w4a16-service-tradeoffs/METHOD.md#test-conditions-and-limits) and [provenance](../docs/PROVENANCE.md#g2-native-w4a16-service).
+The seven sizes are 64, 128, 256, 512, 1024, 2048 and 4096 positions. Each engine uses three fresh hosts; each cell has five controls, ten warmups and thirty timed calls. Additional same-size tile diagnostics bring the total to 45 cells. Shared source weights do not require bitwise-identical backend outputs: each path passes its own frozen numerical reference before speed is compared. [Methods](../findings/w4a16-service-tradeoffs/METHOD.md#procedure), [measurement scope](../findings/w4a16-service-tradeoffs/METHOD.md#test-conditions-and-limits) and [provenance](../docs/PROVENANCE.md#w4a16-service-run).
 
 ## 3. The speed curve describes the current service implementation
 
@@ -72,17 +72,17 @@ For the memory-access foreground, deadline-violation rates in the two rounds are
 
 A resident ANE component on a personal computer shares the machine with system background work. This run measured that normal background environment.
 
-The Ventura screensaver loaded automatically during the run, and its process appears in all 775 r4 background snapshots. Process presence does not establish rendering in every slot. It could compete directly with GPU inference or affect ANE through unified memory and thermal state, with different effects on the two paths. There was no animation-disabled control, so its overhead was neither estimated nor subtracted. A further N1024 experiment with crossed static and animated display conditions could test whether speed and foreground tails depend on that condition.
+The Ventura screensaver loaded automatically during the run, and its process appears in all 775 background snapshots. Process presence does not establish rendering in every slot. It could compete directly with GPU inference or affect ANE through unified memory and thermal state, with different effects on the two paths. There was no animation-disabled control, so its overhead was neither estimated nor subtracted. A further N1024 experiment with crossed static and animated display conditions could test whether speed and foreground tails depend on that condition.
 
 ## 7. Memory behavior and remaining questions
 
-Four fresh P0 hosts each complete 512 N4096 measurements. Each native ANE host makes **33,728** stage calls and ends with a footprint **60–62 MiB** smaller than at the start. If every gate call had retained one output buffer as in the historical Python path, gate outputs alone would have accumulated approximately **61.8 GiB**. The host, pipeline, tile size and run all differ, so this is not a binding-layer A/B test; it does show that per-call growth is not shared by every entry path.
+Four fresh hosts each complete 512 N4096 measurements. Each native ANE host makes **33,728** stage calls and ends with a footprint **60–62 MiB** smaller than at the start. If every gate call had retained one output buffer as in the historical Python path, gate outputs alone would have accumulated approximately **61.8 GiB**. The host, pipeline, tile size and run all differ, so this is not a binding-layer A/B test; it does show that per-call growth is not shared by every entry path.
 
-Across 23,183 resource samples in the r4 device phase, peak component footprint is **2.928 GiB**, peak RSS across all experiment processes is **2.419 GiB**, and no swap growth is observed. The repeated RSS rises and resets during coexistence belong to the memory-access foreground, not the inference host. The component peak occurs in P2. In P0 at the same N4096, MLX hosts end at 1.55–2.32 GiB and native ANE hosts at 536 MiB. These finite runs do not establish full-model or indefinite residency, and the historical Python path remains unfixed.
+Across 23,183 resource samples in the device phase, peak component footprint is **2.928 GiB**, peak RSS across all experiment processes is **2.419 GiB**, and no swap growth is observed. The repeated RSS rises and resets during coexistence belong to the memory-access foreground, not the inference host. The component peak occurs in the seven-size phase. In the memory phase at the same N4096, MLX hosts end at 1.55–2.32 GiB and native ANE hosts at 536 MiB. These finite runs do not establish full-model or indefinite residency, and the historical Python path remains unfixed.
 
 Energy is undetermined. The power receiver reaches its 1 GiB capacity limit, and the complete stream also has a truncated tail and fails the original clock rules. All six equal-work energy comparisons remain undetermined. **Correction (2026-09-11):** earlier text attributed implausible system-power readings to SMC. The sampler mixes SMC and component-power estimates in this column; it cannot identify an SMC fault or substitute for the failed energy measurement. [Power measurement scope](../findings/w4a16-service-tradeoffs/METHOD.md#test-conditions-and-limits).
 
-G2 records service throughput, thermal response and foreground interference against defined work. It supports further investigation of W4A16 services, without extending this MLP result to whole models, iPhone or other Apple chips. A8W4 remains a paused open question; this run changes neither its numerical issues nor the conditions for reopening it.
+The run records service throughput, thermal response and foreground interference against defined work. It supports further investigation of W4A16 services, without extending this MLP result to whole models, iPhone or other Apple chips. A8W4 remains a paused open question; this run changes neither its numerical issues nor the conditions for reopening it.
 
 ## 8. What readers can check
 
@@ -92,4 +92,4 @@ python scripts/summarize.py
 python scripts/render_figures.py --check
 ```
 
-The [public evidence bundle](../results/historical/g2-w4a16-night/) contains the necessary request-event scalars, sensor and memory samples, natural checkpoints and source identity. Offline checks recompute the article's tables and curves. They do not repeat the original workspace's complete device and asset audits. Full original-data review and device replay still require assets and the G2 controller that are not distributed with the repository. The [reproduction guide](../findings/w4a16-service-tradeoffs/METHOD.md#rebuild-the-records) distinguishes these three levels of reproduction.
+The [public evidence bundle](../results/historical/g2-w4a16-night/) contains the necessary request-event scalars, sensor and memory samples, natural checkpoints and source identity. Offline checks recompute the article's tables and curves. They do not repeat the original workspace's complete device and asset audits. Full original-data review and device replay still require assets and the controller that are not distributed with the repository. The [reproduction guide](../findings/w4a16-service-tradeoffs/METHOD.md#rebuild-the-records) distinguishes these three levels of reproduction.

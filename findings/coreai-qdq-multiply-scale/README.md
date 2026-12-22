@@ -57,7 +57,7 @@ The first MLP of [Gemma 4 E4B mobile QAT](https://huggingface.co/google/gemma-4-
 | A8W4 as exported | <!-- claim:g1w.e4b.1.native.l2@g1w-003 -->339%<!-- /claim --> | <!-- claim:g1w.e4b.8.native.l2@g1w-004 -->509%<!-- /claim --> |
 | A8W4 with the product clamp | <!-- claim:g1w.e4b.1.clip-product.l2@g1w-005 -->6.31%<!-- /claim --> | <!-- claim:g1w.e4b.8.clip-product.l2@g1w-006 -->21.6%<!-- /claim --> |
 
-G7 rebuilt this MLP from the same codes and scales, without the RMS norm, in both Core ML and Core AI at 64 and 1024 positions. All eight W8A8 and A8W4 graphs miss the reference by <!-- claim:g7.mlp.a8.l2@g7-052 -->338–339%<!-- /claim --> on ordinary rows, and the W8A8 outputs are byte-identical between the two runtimes. The same product clamp was tested in <!-- claim:g7.mlp.clamp.configs@g7-110 -->4<!-- /claim --> configurations at <!-- claim:g7.mlp.clamp.positions@g7-111 -->64<!-- /claim --> positions, covering both A8 formats in both runtimes; <!-- claim:g7.mlp.clamp.l2@g7-053 -->5.6–5.8%<!-- /claim --> remains. [G7](../coreml-coreai-same-codes/#a8-graphs-of-the-full-mlp-fail-in-both-runtimes)
+A later comparison rebuilt this MLP from the same codes and scales, without the RMS norm, in both Core ML and Core AI at 64 and 1024 positions. All eight W8A8 and A8W4 graphs miss the reference by <!-- claim:g7.mlp.a8.l2@g7-052 -->338–339%<!-- /claim --> on ordinary rows, and the W8A8 outputs are byte-identical between the two runtimes. The same product clamp was tested in <!-- claim:g7.mlp.clamp.configs@g7-110 -->4<!-- /claim --> configurations at <!-- claim:g7.mlp.clamp.positions@g7-111 -->64<!-- /claim --> positions, covering both A8 formats in both runtimes; <!-- claim:g7.mlp.clamp.l2@g7-053 -->5.6–5.8%<!-- /claim --> remains. [That comparison](../coreml-coreai-same-codes/#a8-graphs-of-the-full-mlp-fail-in-both-runtimes)
 
 The clamp removes the gross error but does not make the A8 graph match; its single-layer residual is still above the 5% screen these tests used. The eight-layer stack repeats the first MLP behind a shared RMS norm, so it is not eight real layers, and none of these values is a model-quality measurement. The clamp adds no measurable time: across eight repeated MLPs the exported A8W4 graph runs at **<!-- claim:g1w.e4b.native.speed@g1w-007 -->0.977×<!-- /claim -->** W4A16 speed and the clamped graph at **<!-- claim:g1w.e4b.clip-product.speed@g1w-008 -->0.976×<!-- /claim -->**. Neither accelerates; [the speed conditions](../quantized-speedup-conditions/) cover why.
 
@@ -101,7 +101,7 @@ The substitution rule is fitted to the outputs of the two Core AI probes and pre
 
 - [repro/recorded/](repro/recorded/) — the Core AI probe's raw outputs, graphs and per-call ANE request counts
 - [repro/coreml/recorded/](repro/coreml/recorded/) — the Core ML probe's outputs, graphs, compute-plan devices and ANE request counts
-- [g7-coreml-coreai](../../results/historical/g7-coreml-coreai/) — the G7 MLP admissions and output hashes in both runtimes
+- [g7-coreml-coreai](../../results/historical/g7-coreml-coreai/) — the two-runtime MLP admissions and output hashes in both runtimes
 - [g1w-e4b-mobile-qat/evidence.json](../../results/historical/g1w-e4b-mobile-qat/evidence.json) — E4B relative L2, the fallback cases and log lines, and the GELU control
 - [smoke.json](../../results/fresh/smoke.json) — `coreai-qdq-*`, the exact-grid probe
-- [PROVENANCE.md](../../docs/PROVENANCE.md#g1-w-and-g5-imports) — sources and transformations
+- [PROVENANCE.md](../../docs/PROVENANCE.md#e4b-qat-and-attention-runs) — sources and transformations

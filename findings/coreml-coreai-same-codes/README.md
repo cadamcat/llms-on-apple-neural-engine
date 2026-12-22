@@ -1,6 +1,6 @@
 # Core ML and Core AI run the same codes at similar speeds, except as a four-bit palette
 
-G7 tested whether the runtime explains the missing A8W4 speed-ups in earlier rounds, which all went through Core AI. The first gate projection (2560 → 10240) and the first MLP of [Gemma 4 E4B mobile QAT](https://huggingface.co/google/gemma-4-E4B-it-qat-mobile-ct) (revision `3624117c`) were built twice from the checkpoint's four-bit codes and per-channel scales, once with coremltools and once with coreai-torch, in four representations. Both runtimes ran them on the Neural Engine at <!-- claim:g7.gate.positions-64@g7-001 -->64<!-- /claim --> and <!-- claim:g7.gate.positions-1024@g7-002 -->1024<!-- /claim --> positions per call, with seeded RMS-normalized activations rather than text. Each real-weight configuration that passed admission ran in <!-- claim:g7.rounds@g7-003 -->3<!-- /claim --> new host processes for 120 s each.
+This comparison tested whether the runtime explains the missing A8W4 speed-ups in earlier rounds, which all went through Core AI. The first gate projection (2560 → 10240) and the first MLP of [Gemma 4 E4B mobile QAT](https://huggingface.co/google/gemma-4-E4B-it-qat-mobile-ct) (revision `3624117c`) were built twice from the checkpoint's four-bit codes and per-channel scales, once with coremltools and once with coreai-torch, in four representations. Both runtimes ran them on the Neural Engine at <!-- claim:g7.gate.positions-64@g7-001 -->64<!-- /claim --> and <!-- claim:g7.gate.positions-1024@g7-002 -->1024<!-- /claim --> positions per call, with seeded RMS-normalized activations rather than text. Each real-weight configuration that passed admission ran in <!-- claim:g7.rounds@g7-003 -->3<!-- /claim --> new host processes for 120 s each.
 
 ## Similar speeds for FP16 and W8A8
 
@@ -50,7 +50,7 @@ This re-applies each admission rule to the recorded controls, recomputes every b
 ## What this does not show
 
 - **One Core ML four-bit representation.** Direct signed INT4 with a blockwise scale and other palettization forms were not tested; another may run at Core AI's speed.
-  **Updated 2026-09-16.** G8 stored the same codes as direct INT4 and as a pre-scaled FP16 palette: [direct INT4 runs at <!-- claim:g8.int4-over-coreai.same-phase.speed@g8-056 -->0.952–0.985×<!-- /claim --> Core AI's four-bit speed, and the FP16 palette is as slow as the INT8 palette](../coreml-direct-int4/).
+  **Updated 2026-09-16.** A later comparison stored the same codes as direct INT4 and as a pre-scaled FP16 palette: [direct INT4 runs at <!-- claim:g8.int4-over-coreai.same-phase.speed@g8-056 -->0.952–0.985×<!-- /claim --> Core AI's four-bit speed, and the FP16 palette is as slow as the INT8 palette](../coreml-direct-int4/).
 - **Not a model.** A gate and an MLP with synthetic activations; no attention, KV cache, text or quality evaluation.
 - **Not exclusive device time.** Speed is completed positions over each block's wall clock, with synchronous `prediction` or awaited `run`. Placement comes from the compute plan and ANE request counts, not per-operation traces; physical INT8 execution is not shown.
 - **One machine and toolchain.** M5 Pro, macOS 27.0 (26A428), coremltools 9.0, coreai-torch 0.4.1, coreai-core 1.0.0b2.
@@ -58,4 +58,4 @@ This re-applies each admission rule to the recorded controls, recomputes every b
 ## Evidence
 
 - [g7-coreml-coreai](../../results/historical/g7-coreml-coreai/) — every prepared configuration with its admission, <!-- claim:g7.blocks@g7-033 -->78<!-- /claim --> blocks, <!-- claim:g7.calls@g7-034 -->9,237,033<!-- /claim --> calls, <!-- claim:g7.power-samples@g7-035 -->12,353<!-- /claim --> power samples in <!-- claim:g7.captures@g7-036 -->17<!-- /claim --> captures
-- [verify_g7.py](../../scripts/verify_g7.py) · [the importer](../../results/historical/import_g7.py) · [PROVENANCE.md](../../docs/PROVENANCE.md#g7-and-the-core-ml-qdq-probe)
+- [verify_g7.py](../../scripts/verify_g7.py) · [the importer](../../results/historical/import_g7.py) · [PROVENANCE.md](../../docs/PROVENANCE.md#two-runtime-comparison-and-the-core-ml-qdq-probe)

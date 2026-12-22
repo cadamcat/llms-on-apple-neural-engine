@@ -271,8 +271,8 @@ def derive(bundle=None, repo=None):
 
 def measurements(data):
     lines = ['## Repeat and query width', '',
-        'One night on the G4 A inputs and energy rules. FP16 decode runs with query 8 and query 4 in one ANE host per input; '
-        'the upstream iOS 4-bit palettized preset runs at 1K and 4K; every G4 A arm is repeated in a new host with the arm order reversed. '
+        'One night on the matched-graph inputs and energy rules. FP16 decode runs with query 8 and query 4 in one ANE host per input; '
+        'the upstream iOS 4-bit palettized preset runs at 1K and 4K; every matched-graph arm is repeated in a new host with the arm order reversed. '
         '[Conditions and limits](METHOD.md#repeat-and-query-width-conditions-and-limits) · [Source bundle](../../' + BASE + '/).', '',
         '### FP16 decode, query 8 and query 4', '',
         '| Input N | ANE capacity | First query | Q8 token/s | Q4 token/s | Q4 / Q8 speed | Q8 ANE J/token | Q4 ANE J/token | Q8 GPU J/token | Q4 GPU J/token | Q4 / Q8 components J/token |',
@@ -292,14 +292,14 @@ def measurements(data):
             b = r['w4'][key]
             lines.append(f"| {r['input_N']:,} | {stage} | {b['rate']:.3f} | {fast:.3f} | {fast / b['rate']:.2f}× | "
                          f"{b['J_per_token']['cpu']:.4f} | {b['J_per_token']['gpu']:.4f} | {b['J_per_token']['ane']:.4f} |")
-    lines += ['', '### G4 A repeat', '',
-        'Same assets, hosts and protocol as G4 A in new host sessions, arm order reversed at every input. Ratios are repeat / G4 A.', '',
-        '| Stage | Input N | Arm | Repeat token/s | Speed vs G4 A | Repeat J/token | Energy vs G4 A |',
+    lines += ['', '### Matched-graph repeat', '',
+        'Same assets, hosts and protocol as the first run in new host sessions, arm order reversed at every input. Ratios are repeat / first run.', '',
+        '| Stage | Input N | Arm | Repeat token/s | Speed vs first run | Repeat J/token | Energy vs first run |',
         '|---|---:|---|---:|---:|---:|---:|']
     for b in sorted(data['repeat_blocks'], key=lambda b: (b['mode'], b['input_N'], b['arm'])):
         lines.append(f"| {b['mode']} | {b['input_N']:,} | {b['arm']} | {b['rate']:.3f} | {b['speed_vs_g4a']:.3f} | "
                      f"{b['J_per_token']['components']:.6f} | {b['energy_vs_g4a']:.3f} |")
-    lines += ['', '| Stage | Input N | GPU / ANE speed, G4 A | GPU / ANE speed, repeat | ANE / GPU J/token, G4 A | ANE / GPU J/token, repeat |',
+    lines += ['', '| Stage | Input N | GPU / ANE speed, first run | GPU / ANE speed, repeat | ANE / GPU J/token, first run | ANE / GPU J/token, repeat |',
               '|---|---:|---:|---:|---:|---:|']
     for p in data['repeat_pairs']:
         lines.append(f"| {p['mode']} | {p['context']:,} | {p['g4a_gpu_speedup']:.2f}× | {p['gpu_speedup']:.2f}× | "

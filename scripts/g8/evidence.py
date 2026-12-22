@@ -318,7 +318,7 @@ NAMES = {'fp16': 'Core ML FP16', 'int8_lut': 'Core ML INT8 palette', 'int4': 'Co
 
 def measurements(data, g7):
     lines = ['## Four storage forms of the same E4B codes', '',
-             'The G7 gate projection and MLP from the same four-bit codes and scales, stored four ways in Core ML with Core AI\'s palette as a '
+             'The [two-runtime comparison](../coreml-coreai-same-codes/)\'s gate projection and MLP from the same four-bit codes and scales, stored four ways in Core ML with Core AI\'s palette as a '
              'control; 64 and 1024 positions, FP16 activations, three independent host rounds of 120 s each. Medians across rounds; ranges are '
              'the three paired rounds. Phase O is the original run; phase F is the follow-up that timed the nine blocks the original rejected '
              'before timing. Software component energy (CPU + GPU + ANE counters, no idle subtraction). '
@@ -345,8 +345,8 @@ def measurements(data, g7):
         require(len(variants) == 1, f'g8_output_classes_vary:{w}-{n}')
         groups = json.loads(next(iter(variants)))
         lines.append(f"| {w} | {n:,} | " + ' · '.join('{' + ', '.join(NAMES[x] for x in g) + '}' for g in groups) + ' |')
-    lines += ['', '### Agreement with G7', '', 'Median speed of the configurations G7 also measured.', '',
-              '| Work | Positions | Representation | G8 phase | G7 positions/s | G8 positions/s | G8 / G7 |', '|---|---:|---|---|---:|---:|---:|']
+    lines += ['', '### Agreement with the two-runtime comparison', '', 'Median speed of the configurations both measured.', '',
+              '| Work | Positions | Representation | Phase | Earlier positions/s | This run positions/s | This run / earlier |', '|---|---:|---|---|---:|---:|---:|']
     for r in g7_agreement(data, g7):
         lines.append(f"| {r['workload']} | {r['positions']:,} | {NAMES[r['representation']]} | {'O' if r['phase'] == 'original' else 'F'} | "
                      f"{r['g7_rate']:,.0f} | {r['g8_rate']:,.0f} | {r['ratio']:.3f} |")

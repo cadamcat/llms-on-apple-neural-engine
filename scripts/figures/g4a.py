@@ -1,4 +1,4 @@
-"""G4 A figures: matched ANE graphs against the GPU and against the G3 graph ladder."""
+"""Matched ANE graphs against the GPU and against the earlier graph ladder."""
 import math
 
 from .canvas import Canvas, T_SMALL, num
@@ -48,11 +48,11 @@ def speed(data):
                'Prefill and decode speed at six inputs: GPU, ANE with a graph sized to each input, and ANE on the earlier 256 / 2K / 32K graphs.', 480)
     c.header('Qwen3-4B: one ANE graph per input size',
              'Complete FP16 model · M5 Pro · Core AI on both paths · GPU on its 32K asset',
-             'G4 A gives each input an ANE graph of capacity N + 256 rounded up; G3 used graphs of 256 / 2K / 32K.')
-    c.legend(40, 100, [('line', 'blue', 'GPU'), ('line', 'teal', 'ANE, matched graph (G4 A)')])
+             'Each input has an ANE graph of capacity N + 256 rounded up; the earlier run used graphs of 256 / 2K / 32K.')
+    c.legend(40, 100, [('line', 'blue', 'GPU'), ('line', 'teal', 'ANE, matched graph')])
     c.line(430, 96, 442, 96, 'teal', 2, '4 3')
     hollow(c, 436, 96, 'teal')
-    c.text(450, 100, 'ANE, 256 / 2K / 32K graphs (G3)', T_SMALL, 'muted')
+    c.text(450, 100, 'ANE, 256 / 2K / 32K graphs (earlier run)', T_SMALL, 'muted')
     lengths = data['protocol']['inputs_N']
     xticks = [(i / 5, label(n)) for i, n in enumerate(lengths)]
     points = []
@@ -78,8 +78,8 @@ def speed(data):
     for i, v in enumerate(old):
         hollow(c, x(i / 5), y(v), 'teal')
     points += [{'mode': 'decode', 'context': n, 'series': 'g3_ane', 'rate': v} for n, v in zip(lengths, old)]
-    footnotes(c, 420, 'Decode: G4 A uses teacher-forced requests; G3 uses the first 256 steps of one decode block.',
-              'Prefill: warmed one-token request blocks. G3 selects its 32K graph from 2K decode / 4K prefill.',
+    footnotes(c, 420, 'Decode: matched graphs use teacher-forced requests; the ladder uses the first 256 steps of one decode block.',
+              'Prefill: warmed one-token request blocks. The ladder selects its 32K graph from 2K decode / 4K prefill.',
               'Rates include host work; they are not hardware ceilings.')
     return c, points
 
@@ -88,7 +88,7 @@ def implied(data, reference):
     c = Canvas('Qwen3-4B: implied compute and memory reads',
                'Model-based prefill FLOP/s and decode read GB/s from the measured rates at six inputs on both paths.', 700)
     c.header('Qwen3-4B: implied compute and memory reads',
-             'Measured token rates × model work · matched ANE graphs (G4 A) · GPU on its 32K asset',
+             'Measured token rates × model work · matched ANE graphs · GPU on its 32K asset',
              'Solid: projection FLOPs (prefill) and FP16 weight reads (decode). Lighter: causal attention and existing-KV reads.')
     c.legend(40, 100, [('dot', 'blue', 'GPU'), ('dot', 'teal', 'ANE')])
     c.line(170, 96, 186, 96, 'slate', 1.2, '5 4')
@@ -128,7 +128,7 @@ def energy(data):
     c = Canvas('Qwen3-4B: component energy per token by domain',
                'CPU, GPU and ANE software energy per token at six inputs, GPU path and ANE path side by side, with timing bounds.', 740)
     c.header('Qwen3-4B: where the energy per token goes',
-             'CPU + GPU + ANE software counters · matched ANE graphs (G4 A) · 2-second lag · per-block admission',
+             'CPU + GPU + ANE software counters · matched ANE graphs · 2-second lag · per-block admission',
              'Left bar of each pair: GPU path. Right bar: ANE path. Whiskers: timing bounds on the component total.')
     c.legend(40, 100, [('square', color, name + ' counter') for _, color, name in DOMAINS])
     lengths = data['protocol']['inputs_N']
@@ -175,9 +175,9 @@ def energy(data):
 
 
 def disk(data, observed):
-    c = Canvas('G4 A: free disk space during the run',
+    c = Canvas('Free disk space during the matched-graph run',
                'Free space on the data volume through the twelve host sessions, with the drop left by each ANE host and the release when ANECompilerService exited.', 490)
-    c.header('Free disk space during G4 A',
+    c.header('Free disk space during the matched-graph run',
              f"macOS {observed['macos']['version']} ({observed['macos']['build']}) · statfs free space sampled by the run observer",
              'Shaded: host sessions (teal ANE, blue GPU). The service kept each ANE host\'s deleted compile input open.')
     rows = data['disk']['observer']
@@ -221,5 +221,5 @@ def generate(repo, out):
         filename = name + '.svg'
         (out / filename).write_text(canvas.finish())
         yield {'filename': filename, 'sources': sources + extra, 'points_or_scope': points,
-               'generation': 'Shared standard-library Canvas; G4 A request, power and disk recomputation.',
-               'scope': 'Qwen3-4B FP16 on one M5 Pro; matched ANE graphs against the GPU and the G3 ladder; software component energy.'}
+               'generation': 'Shared standard-library Canvas; request, power and disk recomputation.',
+               'scope': 'Qwen3-4B FP16 on one M5 Pro; matched ANE graphs against the GPU and the earlier graph ladder; software component energy.'}

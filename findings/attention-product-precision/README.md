@@ -70,10 +70,10 @@ This recomputes every timing above from <!-- claim:g5.timed-operations@g5-035 --
 
 ## What this does not show
 
-The inputs are synthetic: uniform and random attention, and constant values chosen to be small. Real attention is often more concentrated, and no real Q, K or V, model layer or generated text was tested. The complete-model runs in G3 were not re-evaluated against this. No per-operator placement or internal accumulation width was observed, so hardware underflow, product rounding and a compiler rewrite remain candidates. coreai-torch 0.4.2, Torch 2.9.0.
+The inputs are synthetic: uniform and random attention, and constant values chosen to be small. Real attention is often more concentrated, and no real Q, K or V, model layer or generated text was tested. The complete-model runs were not re-evaluated against this. No per-operator placement or internal accumulation width was observed, so hardware underflow, product rounding and a compiler rewrite remain candidates. coreai-torch 0.4.2, Torch 2.9.0.
 
 ## Evidence
 
 - [g5-attention/evidence.json](../../results/historical/g5-attention/evidence.json) — every relative L2 above; sources are listed in `provenance.json`
 - [g5-attention/timings.json.gz](../../results/historical/g5-attention/) — per-operation timings
-- [PROVENANCE.md](../../docs/PROVENANCE.md#g1-w-and-g5-imports) — sources and transformations
+- [PROVENANCE.md](../../docs/PROVENANCE.md#e4b-qat-and-attention-runs) — sources and transformations

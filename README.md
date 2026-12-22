@@ -23,9 +23,9 @@ Sizing the graph to the input is what keeps ANE usable on long inputs: against t
 
 ![Qwen3-4B prefill and decode speed at six inputs: GPU, ANE with a graph sized to each input, and ANE on the earlier 256 / 2K / 32K graphs.](docs/figures/g4a-speed.svg)
 
-Each path runs each input in its own host session: a warmup, <!-- claim:g4a.repetitions@g4a-048 -->3<!-- /claim --> teacher-forced requests of <!-- claim:g4a.decode-steps@g4a-049 -->256<!-- /claim --> decode steps, then a block of one-token prefill requests. Model loading, warmup and quiet periods are excluded. Speeds come from per-token clocks. The G3 comparison uses an equally long initial decode window for speed and energy.
+Each path runs each input in its own host session: a warmup, <!-- claim:g4a.repetitions@g4a-048 -->3<!-- /claim --> teacher-forced requests of <!-- claim:g4a.decode-steps@g4a-049 -->256<!-- /claim --> decode steps, then a block of one-token prefill requests. Model loading, warmup and quiet periods are excluded. Speeds come from per-token clocks. The graph-ladder comparison uses an equally long initial decode window for speed and energy.
 
-At <!-- claim:g4a.n.1024@g4a-022 -->1K<!-- /claim --> input, prefill runs at <strong><!-- claim:g4a.prefill.1024.ane-rate@g4a-023 -->887.7 token/s<!-- /claim --> on ANE</strong> and <strong><!-- claim:g4a.prefill.1024.gpu-rate@g4a-024 -->3,177.1 token/s<!-- /claim --> on GPU</strong>: the GPU is <!-- claim:g4a.prefill.1024.gpu-faster@g4a-025 -->3.58×<!-- /claim --> faster. ANE slows more as the input grows, so at <!-- claim:g4a.n.16384@g4a-026 -->16K<!-- /claim --> the GPU is <!-- claim:g4a.prefill.16384.gpu-faster@g4a-027 -->15.94×<!-- /claim --> faster in prefill and <!-- claim:g4a.decode.16384.gpu-faster@g4a-028 -->3.87×<!-- /claim --> in decode. The dashed line is the earlier run, whose ANE path chose among 256 / 2K / 32K graphs: decode from <!-- claim:g4a.n.2048@g4a-029 -->2K<!-- /claim --> ran at <!-- claim:g4a.g3.decode.2048.ane-rate@g4a-030 -->3.11 token/s<!-- /claim --> there and <!-- claim:g4a.decode.2048.ane-rate@g4a-031 -->13.70 token/s<!-- /claim --> here. Both runs used the same weights and inputs; G4 A adapted the G3 host for fixed capacities. Their GPU rates agree within <!-- claim:g4a.vs-g3.gpu-speed@g4a-032 -->0.97–1.02×<!-- /claim -->. Timing includes the host and framework; it measures these implementations, not the hardware ceiling.
+At <!-- claim:g4a.n.1024@g4a-022 -->1K<!-- /claim --> input, prefill runs at <strong><!-- claim:g4a.prefill.1024.ane-rate@g4a-023 -->887.7 token/s<!-- /claim --> on ANE</strong> and <strong><!-- claim:g4a.prefill.1024.gpu-rate@g4a-024 -->3,177.1 token/s<!-- /claim --> on GPU</strong>: the GPU is <!-- claim:g4a.prefill.1024.gpu-faster@g4a-025 -->3.58×<!-- /claim --> faster. ANE slows more as the input grows, so at <!-- claim:g4a.n.16384@g4a-026 -->16K<!-- /claim --> the GPU is <!-- claim:g4a.prefill.16384.gpu-faster@g4a-027 -->15.94×<!-- /claim --> faster in prefill and <!-- claim:g4a.decode.16384.gpu-faster@g4a-028 -->3.87×<!-- /claim --> in decode. The dashed line is the earlier run, whose ANE path chose among 256 / 2K / 32K graphs: decode from <!-- claim:g4a.n.2048@g4a-029 -->2K<!-- /claim --> ran at <!-- claim:g4a.g3.decode.2048.ane-rate@g4a-030 -->3.11 token/s<!-- /claim --> there and <!-- claim:g4a.decode.2048.ane-rate@g4a-031 -->13.70 token/s<!-- /claim --> here. Both runs used the same weights and inputs; the matched-graph run adapted the earlier host for fixed capacities. Their GPU rates agree within <!-- claim:g4a.vs-g3.gpu-speed@g4a-032 -->0.97–1.02×<!-- /claim -->. Timing includes the host and framework; it measures these implementations, not the hardware ceiling.
 
 ![Implied prefill TFLOP/s and modelled decode read GB/s at six inputs on both paths, split into projection and attention work, and weight and KV reads.](docs/figures/g4a-implied.svg)
 
@@ -33,9 +33,9 @@ The token rates can be expressed as model work. Each prefill token passes <!-- c
 
 ![Component energy per token by CPU, GPU and ANE counter at six inputs, GPU path and ANE path side by side.](docs/figures/g4a-energy.svg)
 
-Across G4 A and G6, <!-- claim:g6.short-contexts@g6-005 -->500–2K<!-- /claim --> prefill on ANE uses <!-- claim:g6.two-run.short-prefill-energy-x@g6-006 -->0.68–0.81×<!-- /claim --> the GPU's component energy per input token; <!-- claim:g6.long-contexts@g6-007 -->4K–16K<!-- /claim --> prefill spans <!-- claim:g6.two-run.long-prefill-energy-x@g6-008 -->0.90–1.33×<!-- /claim --> and decode <!-- claim:g6.two-run.decode-energy-x@g6-009 -->0.86–1.18×<!-- /claim -->. These ranges combine the tested input lengths and two runs; the chart shows G4 A. [Paired results](findings/qwen3-4b-graph-capacity/#repeat-and-decode-query-width) show the change at each input.
+Across this run and its repeat, <!-- claim:g6.short-contexts@g6-005 -->500–2K<!-- /claim --> prefill on ANE uses <!-- claim:g6.two-run.short-prefill-energy-x@g6-006 -->0.68–0.81×<!-- /claim --> the GPU's component energy per input token; <!-- claim:g6.long-contexts@g6-007 -->4K–16K<!-- /claim --> prefill spans <!-- claim:g6.two-run.long-prefill-energy-x@g6-008 -->0.90–1.33×<!-- /claim --> and decode <!-- claim:g6.two-run.decode-energy-x@g6-009 -->0.86–1.18×<!-- /claim -->. These ranges combine the tested input lengths and two runs; the chart shows the first. [Paired results](findings/qwen3-4b-graph-capacity/#repeat-and-decode-query-width) show the change at each input.
 
-In the plotted G4 A run, during ANE-path decode, <!-- claim:g4a.ane-arm-gpu-decode-share@g4a-046 -->32–58%<!-- /claim --> of the component energy is recorded by the system GPU counter; its process and operation sources are unassigned. These are CPU + GPU + ANE software energy estimates, without idle subtraction, and each block passed its own energy checks. The CPU counter was raised by other activity during the ANE <!-- claim:g4a.n.4096@g4a-047 -->4K<!-- /claim --> blocks. The † marks elevated CPU power relative to neighbouring inputs. Whiskers describe sample-timing bounds, not sensor accuracy; these are not wall-power measurements.
+In the plotted run, during ANE-path decode, <!-- claim:g4a.ane-arm-gpu-decode-share@g4a-046 -->32–58%<!-- /claim --> of the component energy is recorded by the system GPU counter; its process and operation sources are unassigned. These are CPU + GPU + ANE software energy estimates, without idle subtraction, and each block passed its own energy checks. The CPU counter was raised by other activity during the ANE <!-- claim:g4a.n.4096@g4a-047 -->4K<!-- /claim --> blocks. The † marks elevated CPU power relative to neighbouring inputs. Whiskers describe sample-timing bounds, not sensor accuracy; these are not wall-power measurements.
 
 [Method and scope](findings/qwen3-4b-graph-capacity/METHOD.md#matched-graphs-conditions-and-limits) · [Repeat and query width](findings/qwen3-4b-graph-capacity/#repeat-and-decode-query-width) · [Detailed article](articles/06-qwen3-4b-matched-graphs.md) · [The earlier 256 / 2K / 32K results](findings/qwen3-4b-prefill-decode/)
 
@@ -59,7 +59,7 @@ Every round records the versions it ran with; [SCOPE.md](docs/SCOPE.md) lists th
 | **K32 decomposition** into per-output-channel scales | Core AI passes the small compatibility probe. A separate synthetic ablation is [about 4× slower](findings/split-decomposition-cost/); that is not a universal cost |
 | **Grouped 4-bit through Core AI's native LUT path** | Accepted, shows real ANE activity, and [returns the wrong answer](findings/coreai-flattened-scale/) — 1921 of 4096 values, predictably |
 | **W4A16 served from the native ANE host** | [About a quarter of the GPU's speed](findings/w4a16-service-tradeoffs/). At equal load the fans stay at idle on both engines; a matrix foreground shows a smaller tail penalty beside ANE inference. Energy undetermined |
-| **Resident execution** | The historical Python gate retained 1,966,080 bytes per call. Two native G2 hosts ran 33,728 stage calls each and ended 60–62 MiB smaller; [indefinite residency is untested](findings/iosurface-per-call-growth/) |
+| **Resident execution** | The historical Python gate retained 1,966,080 bytes per call. Two native W4A16 service hosts ran 33,728 stage calls each and ended 60–62 MiB smaller; [indefinite residency is untested](findings/iosurface-per-call-growth/) |
 | **W4A16 versus A8W4** | Depends on positions per call. One real E4B gate through Core AI runs A8W4 at <!-- claim:g7.coreai.gate.64.a8w4-over-w4a16.speed@g7-101 -->0.976–0.990×<!-- /claim --> W4A16 speed at 64 positions and [<!-- claim:g7.coreai.gate.1024.a8w4-over-w4a16.speed@g7-102 -->1.359–1.360×<!-- /claim --> at 1024](findings/quantized-speedup-conditions/#positions-per-call-on-a-real-projection). The historical 4K pair, looped over 64-position calls, [ran at 1.013×](findings/ane-vs-gpu-prefill/) |
 | **The tested W8A8 synthetic control** | Accelerates — Core AI is **1.86–1.87×** over its FP16 baseline on the controlled 128-layer chain. [The gain depends on work per call and on the weights](findings/quantized-speedup-conditions/): A8W4 runs at <!-- claim:g1w.depth.both-1.speed@g1w-001 -->0.86×<!-- /claim --> W4A16 speed as one layer and <!-- claim:g1w.depth.both-128.speed@g1w-002 -->1.33×<!-- /claim --> as 128; exact zero weights make FP16 itself <!-- claim:g1w.density.old.speed@g1w-003 -->1.88×<!-- /claim --> faster |
 | **Gemma 4 E4B mobile QAT A8W4**, first MLP | [Wrong, and not faster](findings/quantized-speedup-conditions/#a-released-qat-checkpoint). A QDQ multiply on the Neural Engine [uses another QDQ's scale](findings/coreai-qdq-multiply-scale/), through Core ML as well as Core AI: <!-- claim:g1w.e4b.1.native.l2@g1w-004 -->339%<!-- /claim --> off in one MLP. With a product clamp, eight repeated MLPs are <!-- claim:g1w.e4b.8.clip-product.l2@g1w-005 -->21.6%<!-- /claim --> off and run at <!-- claim:g1w.e4b.clip-product.speed@g1w-006 -->0.976×<!-- /claim --> W4A16 speed |
@@ -67,7 +67,7 @@ Every round records the versions it ran with; [SCOPE.md](docs/SCOPE.md) lists th
 
 Earlier rounds stay separate records. The historical Python MLP measured the GPU **2.87×**
 faster at 64 positions, **5.09×** at 1024 and **4.41×** at 4096, with one timed process per
-path and an early stop; native C256 later measured 582.19 ms against the GPU's 152.25 ms at
+path and an early stop; a native host with 256-position tiles later measured 582.19 ms against the GPU's 152.25 ms at
 4096 positions, a native `run` time that still includes runtime and synchronization.
 [Python round](findings/ane-vs-gpu-prefill/) ·
 [native follow-up](results/historical/native-mlp-followup.json). Limits for each number
@@ -80,8 +80,8 @@ The complete-model comparison and the component experiments have separate eviden
 | Part | What it is |
 |---|---|
 | 🔧 **Four things that do work** | The rewrite that gets grouped 4-bit onto the accelerator at all, the graph expressions that fix a QDQ multiply, the quantization scheme that accelerates on a deep enough chain, and reclaiming disk space the ANE compiler service keeps — each with its price and its boundary written down. [workarounds/](workarounds/) |
-| 📊 **Complete-model measurements** | [G4 A](findings/qwen3-4b-graph-capacity/) measures Qwen3-4B FP16 prefill, decode and component energy with an ANE graph sized to each of six inputs, and G6 repeats every arm and halves the decode query width; [G3](findings/qwen3-4b-prefill-decode/) measures the same model on a 256 / 2K / 32K graph ladder. |
-| 📊 **Component comparisons** | [G2](findings/w4a16-service-tradeoffs/) measures seven-size native W4A16 speed, native host memory, equal-rate and saturated temperature and fan response, and GPU foreground tails. The [earlier A8W4/W4A16/GPU comparison](findings/ane-vs-gpu-prefill/) retains its numerical controls, per-PID evidence and early stop. [G7](findings/coreml-coreai-same-codes/) runs the same E4B codes through Core ML and Core AI, and [G8](findings/coreml-direct-int4/) stores them four ways in Core ML. Separate rounds, not pooled estimates. |
+| 📊 **Complete-model measurements** | The [matched-graph run](findings/qwen3-4b-graph-capacity/) measures Qwen3-4B FP16 prefill, decode and component energy with an ANE graph sized to each of six inputs, and a repeat covers every arm and halves the decode query width; the earlier [graph-ladder run](findings/qwen3-4b-prefill-decode/) measures the same model on a 256 / 2K / 32K graph ladder. |
+| 📊 **Component comparisons** | The [W4A16 service run](findings/w4a16-service-tradeoffs/) measures seven-size native W4A16 speed, native host memory, equal-rate and saturated temperature and fan response, and GPU foreground tails. The [earlier A8W4/W4A16/GPU comparison](findings/ane-vs-gpu-prefill/) retains its numerical controls, per-PID evidence and early stop. One comparison [runs the same E4B codes through Core ML and Core AI](findings/coreml-coreai-same-codes/), and another [stores them four ways in Core ML](findings/coreml-direct-int4/). Separate rounds, not pooled estimates. |
 | 🐛 **Reproducible defects** | Three toolchain failures with minimal reproductions, expected wrong outputs and matched negative controls, including a QDQ multiply that takes another QDQ's scale on the Neural Engine in both Core AI and Core ML; a compile failure that silently moves a whole graph to the GPU; one memory leak with four failed mitigations and an external corroboration; a system compiler service that keeps deleted compile inputs open; a decode query shape that ANE rejects at one and two positions; a palettized 4-bit preset whose ANE compile fails without an error to the host; one structural cost measured in three paired process rounds. [findings/](findings/) |
 | 🔬 **An arithmetic model** | A candidate arithmetic model checked against 7,163,904 final Q8 gate outputs from two real models, with 13 Q8 mismatches — and one localized 32-term dot product it cannot explain, checkable from published scalars with no Apple hardware. [The model](findings/execution-model/) · [the residual](findings/fp16-dot-residual/) |
 
@@ -110,14 +110,14 @@ The complete-model comparison and the component experiments have separate eviden
   array replay still needs the original assets.
 
 **Status.** A research artifact, not a supported product. No external replication
-yet; G6 repeated every G4 A arm in new host sessions on the same machine. G3, G4 A and G6 add complete-model speed and software component energy; broad model-quality evaluation remains open. Three conditions qualify G2: an animated
+yet; every matched-graph arm was repeated in new host sessions on the same machine. The complete-model runs add speed and software component energy; broad model-quality evaluation remains open. Three conditions qualify the W4A16 service run: an animated
 screensaver was running, found after the run; five of six coexistence groups had unmatched
 thermal starts; and the power capture failed, so energy is undetermined.
-[G2 scope](findings/w4a16-service-tradeoffs/METHOD.md#test-conditions-and-limits) · [RESEARCH.md](docs/RESEARCH.md)
+[Conditions of that run](findings/w4a16-service-tradeoffs/METHOD.md#test-conditions-and-limits) · [RESEARCH.md](docs/RESEARCH.md)
 
-## Earlier component measurements (G2)
+## Earlier component measurements: W4A16 service
 
-G2 measures one native W4A16 MLP, with MLX as its GPU baseline. Its figures below use component positions, not model tokens.
+This run measures one native W4A16 MLP, with MLX as its GPU baseline. Its figures below use component positions, not model tokens.
 
 <table>
 <tr>
@@ -128,7 +128,7 @@ G2 measures one native W4A16 MLP, with MLX as its GPU baseline. Its figures belo
 </tr>
 </table>
 
-![G2 first-layer MLP: all three independent host curves at seven position counts, with per-engine medians. The ANE stays near 6,760 positions per second; the GPU runs between about 18,500 and 31,600.](docs/figures/g2-throughput.svg)
+![First-layer MLP: all three independent host curves at seven position counts, with per-engine medians. The ANE stays near 6,760 positions per second; the GPU runs between about 18,500 and 31,600.](docs/figures/g2-throughput.svg)
 
 At 1024 positions the ANE path processes about **<!-- claim:g2.ane-rate@ane-rate -->6,760 positions/s<!-- /claim -->** and MLX on the GPU
 about **<!-- claim:g2.gpu-rate@gpu-rate -->27,300 positions/s<!-- /claim -->**, the median of three independent hosts per engine. Above 256 positions the
@@ -174,8 +174,8 @@ has **not** been isolated:
 ## Quick start
 
 Choose the result to reproduce: the `ane-scope run` commands below execute synthetic
-device suites. Recompute the complete-model results with `python scripts/verify_g4a.py`, `python scripts/verify_g6.py` and `python scripts/verify_g3.py`, and G2 speed, memory, temperature and fan observations with
-`python scripts/verify_g2.py`; G2 device replay still needs the research workspace and
+device suites. Recompute the complete-model results with `python scripts/verify_g4a.py`, `python scripts/verify_g6.py` and `python scripts/verify_g3.py`, and W4A16 service speed, memory, temperature and fan observations with
+`python scripts/verify_g2.py`; device replay of the service run still needs the research workspace and
 model assets. [Commands by result](docs/REPRODUCING.md#run) ·
 [current-source device validation](docs/REPRODUCING.md#current-checkout-versus-the-measured-source).
 
@@ -207,15 +207,15 @@ python results/historical/tests/verify_prefill.py     # the ANE/GPU ratios and t
 python results/historical/tests/verify_native_followup.py  # native follow-up records
 python results/historical/tests/verify_arithmetic.py  # the execution model and the dot product
 python results/historical/tests/verify_historical.py  # imported timing records
-python scripts/verify_g4a.py                         # G4 A matched-graph speed and component energy
-python scripts/verify_g6.py                          # G6 decode query width, W4 and the G4 A repeat
-python scripts/verify_g7.py                          # G7 Core ML and Core AI on the same E4B codes
-python scripts/verify_g8.py                          # G8 four-bit representations of the same E4B codes
+python scripts/verify_g4a.py                         # complete model, matched graphs: speed and component energy
+python scripts/verify_g6.py                          # complete model: repeat, decode query width and W4
+python scripts/verify_g7.py                          # Core ML and Core AI on the same E4B codes
+python scripts/verify_g8.py                          # four-bit representations of the same E4B codes
 python scripts/verify_ane_compiler_disk.py           # disk space held by the ANE compiler service
 python findings/ane-short-decode-query/repro/verify.py  # one- and two-position decode queries
 python findings/coreai-palettized-weights-gpu/repro/verify.py  # palettized preset placement
-python scripts/verify_g3.py                          # G3 complete-model speed and component energy
-python scripts/verify_g2.py                          # G2 event, thermal and resource accounting
+python scripts/verify_g3.py                          # complete model, graph ladder: speed and component energy
+python scripts/verify_g2.py                          # W4A16 service: event, thermal and resource accounting
 python scripts/verify_g1w.py                         # quantized speed conditions and the E4B QAT MLP
 python scripts/verify_g5.py                          # attention precision and chunking timings
 python findings/coreai-qdq-multiply-scale/repro/verify.py  # the QDQ multiply outputs
@@ -236,8 +236,8 @@ and CI runs all of them.
 | Path | Responsibility |
 |---|---|
 | `workarounds/` | The four things that do work, with their price and their boundary |
-| `findings/` | One directory per finding: symptom, repro, evidence, and what is still a hypothesis |
-| `results/historical/` | Imported records — historical comparisons, arithmetic evidence and separate G2 service / G3, G4 A and G6 complete-model / G7 and G8 runtime bundles |
+| `findings/` | One directory per finding: symptom, repro, evidence, and what is still a hypothesis; imported experiments add `METHOD.md` and `MEASUREMENTS.md` |
+| `results/historical/` | Imported records — historical comparisons, arithmetic evidence and separate W4A16 service, complete-model and two-runtime bundles |
 | `results/fresh/` | Every measured call from the three device suites in this package |
 | `src/ane_scope/_coreml.py`, `_coreai.py` | Export adapters and persisted graph/weight audits |
 | `src/ane_scope/references/` | Deterministic fixtures and explicit arithmetic references |
@@ -258,12 +258,12 @@ and CI runs all of them.
   quantized speed-up finding said so from a 512-channel synthetic chain and named depth in its
   title. A real E4B gate at 1024 positions gains; the [finding](findings/quantized-speedup-conditions/)
   now names work per call.
-- **(2026-09-11) The first G2 write-up said the ANE ran with lower fan speeds.**
+- **(2026-09-11) The first W4A16 service write-up said the ANE ran with lower fan speeds.**
   That held only at full load, where the GPU completed about 3.7 times the work. At equal
   load, the fans stayed at idle on both engines.
-- **The G2 power capture failed.** The receiver hit its 1 GiB limit and the stream failed
+- **The W4A16 service power capture failed.** The receiver hit its 1 GiB limit and the stream failed
   its clock-alignment rules, so all six equal-work energy comparisons are undetermined.
-- **An animated screensaver ran during G2.** The Ventura dynamic screensaver loaded
+- **An animated screensaver ran during the W4A16 service run.** The Ventura dynamic screensaver loaded
   automatically and was noticed only after the run; all 775 background snapshots contain its
   process. There is no animation-off control, so its effect on either engine is unknown.
 - **The prefill comparison is incomplete.** Three of nine planned timed processes finished
@@ -290,7 +290,7 @@ and CI runs all of them.
 
 ## What would change the answer
 
-G4 A answered the question G3 left open: a graph sized to the input removes most of ANE's long-input penalty, but not the GPU's lead. G6 then changed one thing at a time on the same graphs. A four-position decode query instead of eight ran at <!-- claim:g6.q4-q8-speed@g6-010 -->1.001–1.008×<!-- /claim --> the speed, so narrowing the logical query brought little speed benefit on these graphs; the cost of compiled padding and the benefit of narrower queries remain unmeasured; a one- or two-position query [does not execute](findings/ane-short-decode-query/). The upstream iOS 4-bit palettized preset ran entirely on the GPU, at <!-- claim:g6.w4.decode.1024.rate@g6-011 -->2.87 token/s<!-- /claim --> for <!-- claim:g6.n.1024@g6-012 -->1K<!-- /claim --> decode, so decode with 4-bit weights on ANE is still unmeasured; on one E4B projection and MLP, Core AI's four-bit palette weights on ANE ran [<!-- claim:g7.coreai.w4a16-over-fp16@g7-107 -->1.465–3.175×<!-- /claim --> faster than FP16](findings/coreml-coreai-same-codes/). The GPU energy on the ANE path stays at <!-- claim:g6.decode-gpu-energy@g6-013 -->0.257–0.265 J/token<!-- /claim --> with either query width; its source is open. Replication on a second Apple chip, hours of residency in one host and a broader quality evaluation would test whether the result transfers and lasts.
+Matched graphs answered the question the graph ladder left open: a graph sized to the input removes most of ANE's long-input penalty, but not the GPU's lead. The repeat then changed one thing at a time on the same graphs. A four-position decode query instead of eight ran at <!-- claim:g6.q4-q8-speed@g6-010 -->1.001–1.008×<!-- /claim --> the speed, so narrowing the logical query brought little speed benefit on these graphs; the cost of compiled padding and the benefit of narrower queries remain unmeasured; a one- or two-position query [does not execute](findings/ane-short-decode-query/). The upstream iOS 4-bit palettized preset ran entirely on the GPU, at <!-- claim:g6.w4.decode.1024.rate@g6-011 -->2.87 token/s<!-- /claim --> for <!-- claim:g6.n.1024@g6-012 -->1K<!-- /claim --> decode, so decode with 4-bit weights on ANE is still unmeasured; on one E4B projection and MLP, Core AI's four-bit palette weights on ANE ran [<!-- claim:g7.coreai.w4a16-over-fp16@g7-107 -->1.465–3.175×<!-- /claim --> faster than FP16](findings/coreml-coreai-same-codes/). The GPU energy on the ANE path stays at <!-- claim:g6.decode-gpu-energy@g6-013 -->0.257–0.265 J/token<!-- /claim --> with either query width; its source is open. Replication on a second Apple chip, hours of residency in one host and a broader quality evaluation would test whether the result transfers and lasts.
 
 Further service experiments can test where the GPU's fans start rising between 4.9 and
 23.7 requests/s, first covering 4.9 to about 6.4 requests/s, and whether the matrix-foreground

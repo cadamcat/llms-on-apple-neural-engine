@@ -173,5 +173,5 @@ def generate(repo, out):
         yield {'filename':filename,
                'sources':sources + (['results/fresh/throughput.json'] if name == 'implied' else []),
                'points_or_scope':points,
-               'generation':'Shared standard-library Canvas; raw G3 request and power-field recomputation.',
+               'generation':'Shared standard-library Canvas; raw request and power-field recomputation.',
                'scope':'Qwen3-4B FP16 on one M5 Pro. Two Core AI implementations; software component energy.'}

@@ -1804,7 +1804,7 @@
           "value": 3.1182393065717524
         }
       ],
-      "generation": "Shared standard-library Canvas; raw G3 request and power-field recomputation.",
+      "generation": "Shared standard-library Canvas; raw request and power-field recomputation.",
       "scope": "Qwen3-4B FP16 on one M5 Pro. Two Core AI implementations; software component energy."
     },
     {
@@ -1891,7 +1891,7 @@
           "giga_bytes_per_second": 115.17097376731358
         }
       ],
-      "generation": "Shared standard-library Canvas; raw G3 request and power-field recomputation.",
+      "generation": "Shared standard-library Canvas; raw request and power-field recomputation.",
       "scope": "Qwen3-4B FP16 on one M5 Pro. Two Core AI implementations; software component energy."
     },
     {
@@ -2057,7 +2057,7 @@
           "value": 3.791485224536459
         }
       ],
-      "generation": "Shared standard-library Canvas; raw G3 request and power-field recomputation.",
+      "generation": "Shared standard-library Canvas; raw request and power-field recomputation.",
       "scope": "Qwen3-4B FP16 on one M5 Pro. Two Core AI implementations; software component energy."
     },
     {
@@ -2271,7 +2271,7 @@
           "upper": 1.2183232421875017
         }
       ],
-      "generation": "Shared standard-library Canvas; raw G3 request and power-field recomputation.",
+      "generation": "Shared standard-library Canvas; raw request and power-field recomputation.",
       "scope": "Qwen3-4B FP16 on one M5 Pro. Two Core AI implementations; software component energy."
     },
     {
@@ -2437,7 +2437,7 @@
           "value": 3.1217505090377746
         }
       ],
-      "generation": "Shared standard-library Canvas; raw G3 request and power-field recomputation.",
+      "generation": "Shared standard-library Canvas; raw request and power-field recomputation.",
       "scope": "Qwen3-4B FP16 on one M5 Pro. Two Core AI implementations; software component energy."
     },
     {
@@ -2771,7 +2771,7 @@
           ]
         }
       ],
-      "generation": "Shared standard-library Canvas; raw G3 request and power-field recomputation.",
+      "generation": "Shared standard-library Canvas; raw request and power-field recomputation.",
       "scope": "Qwen3-4B FP16 on one M5 Pro. Two Core AI implementations; software component energy."
     },
     {
@@ -3020,8 +3020,8 @@
           "rate": 3.1110037852936583
         }
       ],
-      "generation": "Shared standard-library Canvas; G4 A request, power and disk recomputation.",
-      "scope": "Qwen3-4B FP16 on one M5 Pro; matched ANE graphs against the GPU and the G3 ladder; software component energy."
+      "generation": "Shared standard-library Canvas; request, power and disk recomputation.",
+      "scope": "Qwen3-4B FP16 on one M5 Pro; matched ANE graphs against the GPU and the earlier graph ladder; software component energy."
     },
     {
       "filename": "g4a-implied.svg",
@@ -3226,8 +3226,8 @@
           "kv_GB_per_second": 13.66316294079732
         }
       ],
-      "generation": "Shared standard-library Canvas; G4 A request, power and disk recomputation.",
-      "scope": "Qwen3-4B FP16 on one M5 Pro; matched ANE graphs against the GPU and the G3 ladder; software component energy."
+      "generation": "Shared standard-library Canvas; request, power and disk recomputation.",
+      "scope": "Qwen3-4B FP16 on one M5 Pro; matched ANE graphs against the GPU and the earlier graph ladder; software component energy."
     },
     {
       "filename": "g4a-energy.svg",
@@ -3547,8 +3547,8 @@
           "cpu_flag": false
         }
       ],
-      "generation": "Shared standard-library Canvas; G4 A request, power and disk recomputation.",
-      "scope": "Qwen3-4B FP16 on one M5 Pro; matched ANE graphs against the GPU and the G3 ladder; software component energy."
+      "generation": "Shared standard-library Canvas; request, power and disk recomputation.",
+      "scope": "Qwen3-4B FP16 on one M5 Pro; matched ANE graphs against the GPU and the earlier graph ladder; software component energy."
     },
     {
       "filename": "ane-compiler-disk.svg",
@@ -3658,8 +3658,8 @@
         ],
         "released_GiB": 189.0960464477539
       },
-      "generation": "Shared standard-library Canvas; G4 A request, power and disk recomputation.",
-      "scope": "Qwen3-4B FP16 on one M5 Pro; matched ANE graphs against the GPU and the G3 ladder; software component energy."
+      "generation": "Shared standard-library Canvas; request, power and disk recomputation.",
+      "scope": "Qwen3-4B FP16 on one M5 Pro; matched ANE graphs against the GPU and the earlier graph ladder; software component energy."
     }
   ]
 }

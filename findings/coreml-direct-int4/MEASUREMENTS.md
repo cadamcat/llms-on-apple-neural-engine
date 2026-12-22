@@ -4,7 +4,7 @@
 
 ## Four storage forms of the same E4B codes
 
-The G7 gate projection and MLP from the same four-bit codes and scales, stored four ways in Core ML with Core AI's palette as a control; 64 and 1024 positions, FP16 activations, three independent host rounds of 120 s each. Medians across rounds; ranges are the three paired rounds. Phase O is the original run; phase F is the follow-up that timed the nine blocks the original rejected before timing. Software component energy (CPU + GPU + ANE counters, no idle subtraction). [Conditions and limits](METHOD.md#test-conditions-and-limits) · [Source bundle](../../results/historical/g8-coreml-four-bit/).
+The [two-runtime comparison](../coreml-coreai-same-codes/)'s gate projection and MLP from the same four-bit codes and scales, stored four ways in Core ML with Core AI's palette as a control; 64 and 1024 positions, FP16 activations, three independent host rounds of 120 s each. Medians across rounds; ranges are the three paired rounds. Phase O is the original run; phase F is the follow-up that timed the nine blocks the original rejected before timing. Software component energy (CPU + GPU + ANE counters, no idle subtraction). [Conditions and limits](METHOD.md#test-conditions-and-limits) · [Source bundle](../../results/historical/g8-coreml-four-bit/).
 
 ### Speed and component energy
 
@@ -89,11 +89,11 @@ Labels whose outputs are byte-identical for every control input of a workload an
 | mlp | 64 | {Core AI INT8 palette, Core ML direct INT4} · {Core ML FP16, Core ML FP16 palette, Core ML INT8 palette} |
 | mlp | 1,024 | {Core AI INT8 palette, Core ML direct INT4} · {Core ML FP16, Core ML FP16 palette, Core ML INT8 palette} |
 
-### Agreement with G7
+### Agreement with the two-runtime comparison
 
-Median speed of the configurations G7 also measured.
+Median speed of the configurations both measured.
 
-| Work | Positions | Representation | G8 phase | G7 positions/s | G8 positions/s | G8 / G7 |
+| Work | Positions | Representation | Phase | Earlier positions/s | This run positions/s | This run / earlier |
 |---|---:|---|---|---:|---:|---:|
 | gate | 64 | Core AI INT8 palette | O | 216,303 | 216,296 | 1.000 |
 | gate | 64 | Core ML FP16 | O | 135,464 | 135,086 | 0.997 |

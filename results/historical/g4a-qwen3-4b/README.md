@@ -1,4 +1,4 @@
-# G4 A: complete Qwen3-4B FP16 with matched ANE graphs
+# Matched-graph run: complete Qwen3-4B FP16
 
 This imported bundle supports offline recomputation of one run: prefill and decode speed and software component energy on one M5 Pro, with an ANE graph sized to each of six inputs and the GPU on its 32K asset. Both paths use Core AI. It contains no model weights, compiled models or logits.
 
@@ -10,12 +10,12 @@ This imported bundle supports offline recomputation of one run: prefill and deco
 | `power.jsonl.gz` | Selected original plist fields, receipt anchors and recorded decoding |
 | `summary-recorded.json` | The summary the runner wrote, for comparison with the recomputation |
 | `asset-identity.json` | Tier graph inventories, compile receipts, short ANE and GPU flow checks, GPU export record, model source configuration |
-| `runtime-implementation.json` | Host engine selection, host binary hashes and the Swift changes from the G3 host |
+| `runtime-implementation.json` | Host engine selection, host binary hashes and the Swift changes from the graph-ladder host |
 | `capture-status.json`, `closures.json` | Capture audit, run, terminal and per-host closure |
 | `disk.json` | Load-gate and observer free-space readings with host session times |
 | `provenance.json` | Sources and transformations |
 
-Input token IDs and the model structure are read from the [G3 bundle](../g3-qwen3-4b/); the recomputation requires the input file among the G3 sources.
+Input token IDs and the model structure are read from the [graph-ladder bundle](../g3-qwen3-4b/); the recomputation requires the input file among the graph-ladder sources.
 
 ```sh
 python scripts/verify_g4a.py

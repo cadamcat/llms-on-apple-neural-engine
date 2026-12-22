@@ -1,6 +1,25 @@
 # Provenance ledger
 
-All entries below are marked `historical_import: true`. Paths are workspace-relative and omit any user-specific absolute prefix. What these records show, and how they were extracted, is in [HISTORICAL.md](PROVENANCE.md).
+All entries below are marked `historical_import: true`. Paths are workspace-relative and omit any user-specific absolute prefix.
+
+## Names
+
+The bundles, scripts and claim markers keep short identifiers from when the experiments ran. The pages use these names:
+
+| Identifier | Name in the pages | Finding |
+|---|---|---|
+| `g1w` | E4B QAT runs | [Quantized speed-up conditions](../findings/quantized-speedup-conditions/), [QDQ multiply](../findings/coreai-qdq-multiply-scale/) |
+| `g2` | W4A16 service run | [W4A16 service](../findings/w4a16-service-tradeoffs/) |
+| `g3` | graph-ladder run | [Prefill, decode and energy](../findings/qwen3-4b-prefill-decode/) |
+| `g4a` | matched-graph run | [A graph sized to each input](../findings/qwen3-4b-graph-capacity/) |
+| `g5` | attention runs | [Attention precision](../findings/attention-product-precision/) |
+| `g6` | repeat run | [Repeat and decode query width](../findings/qwen3-4b-graph-capacity/#repeat-and-decode-query-width) |
+| `g7` | two-runtime comparison | [Same codes in two runtimes](../findings/coreml-coreai-same-codes/) |
+| `g8` | storage-form comparison | [Direct INT4](../findings/coreml-direct-int4/) |
+
+In records, engine `C` is W4A16 on ANE, `A` is A8W4 on ANE and `G` is the GPU; a following number is the tile size in positions.
+
+## The first imported records
 
 | Evidence | Original source | Content | Record |
 |---|---|---|---|
@@ -13,7 +32,7 @@ All entries below are marked `historical_import: true`. Paths are workspace-rela
 | Wide K512 A8W4 | `results/g1-w4-bridge-20260910/runs/a8w4-2-bench/result.json` plus paired `run.json` | 30 measured rows, p50 0.399729ms | Path in `selected-evidence.json` |
 | Split K32 A8W4 | `results/g1-w4-bridge-20260910/runs/split32-2-bench/result.json` plus paired `run.json` | 30 measured rows, p50 1.773229ms | Path in `selected-evidence.json` |
 
-Context sources retained for interpretation include `results/g1-int8-control-20260910/REPORT.md`, `results/g1-w4-bridge-20260910/REPORT.md`, the G1 V repro package, and the G1 group Core ML report/review. The reports cite the ANEMLL public benchmark gist as external context: https://gist.github.com/Anemll/49e219448ad350ef67ff4bfdcb9ebd8c. That citation is attribution/context, not an independent validation of these imported rows.
+Context sources retained for interpretation include `results/g1-int8-control-20260910/REPORT.md`, `results/g1-w4-bridge-20260910/REPORT.md`, an earlier reproduction package, and the group Core ML report and review. The reports cite the ANEMLL public benchmark gist as external context: https://gist.github.com/Anemll/49e219448ad350ef67ff4bfdcb9ebd8c. That citation is attribution/context, not an independent validation of these imported rows.
 
 Hardware and software version claims must be taken from each original run/prepared metadata; this ledger does not infer a machine model from a headline. No absolute paths, full system logs, model weights, or compile caches are included.
 
@@ -145,12 +164,12 @@ is in [findings/ane-vs-gpu-prefill](../findings/ane-vs-gpu-prefill/) and
 the timing and memory scalars of the native tiled-asset round (named G1-TILE in the
 record's scope field) with their source identities. The earlier native host and
 persistent-pipeline development contributes no timing rounds to this selection. The
-tiled-asset round used that native persistent host: C64/C256
-passed bounded memory checks, and C256 4K measured 582.19 ms against its
-same-round GPU 152.25 ms. For the natural 16→32 C256 memory window,
+tiled-asset round used that native persistent host: 64- and 256-position tiles
+passed bounded memory checks, and the 256-position tile at 4K measured 582.19 ms against its
+same-round GPU 152.25 ms. For the natural 16→32 memory window of that tile,
 Swift grew by 16,384 bytes and the Python controller by 114,688 bytes. Long-term
-stability, energy and coexistence remain unmeasured; A256's failed memory gate
-is not covered by the C256 pass.
+stability, energy and coexistence remain unmeasured; A8W4's failed 256-position memory gate
+is not covered by the W4A16 pass.
 
 The Python MLP SDK probe used Xcode 26.6 / macOS SDK 26.5. The fresh synthetic
 suites use Xcode/SDK 27.0. Follow-up runtime and binary identities are retained
@@ -167,11 +186,11 @@ process counts must be read within each round; no old/new measurements are poole
 
 ## Documentation figure sources
 
-[figures/manifest.json](figures/manifest.json) records each SVG's source paths and its plotted values or semantic scope; `render_figures.py --check` regenerates every figure and compares the bytes. The plots use the fresh or historical source identified for each figure; distinct experiments are never pooled, and the diagrams describe documented method. Generation and checking use the Python standard library alone, execute no device experiment, and are byte-reproducible. See [FIGURES.md](../scripts/figures/README.md) for the regeneration commands and what the checks do not cover.
+[figures/manifest.json](figures/manifest.json) records each SVG's source paths and its plotted values or semantic scope; `render_figures.py --check` regenerates every figure and compares the bytes. The plots use the fresh or historical source identified for each figure; distinct experiments are never pooled, and the diagrams describe documented method. Generation and checking use the Python standard library alone, execute no device experiment, and are byte-reproducible. See the [figure catalog](../scripts/figures/README.md) for the regeneration commands and what the checks do not cover.
 
-## G2 native W4A16 service
+## W4A16 service run
 
-[G2](../results/historical/g2-w4a16-night/) is marked `historical_import: true`:
+The [W4A16 service bundle](../results/historical/g2-w4a16-night/) is marked `historical_import: true`:
 its source is the separate closed-workspace r4 run on 2026-09-11, not one of the
 public package's `fresh` suites. The r4 device phase reused only the original
 completed baseline; earlier stopped device attempts are not pooled.
@@ -206,19 +225,19 @@ undetermined after the complete strict power parse failed. Detailed limits and
 reproduction levels live in [SCOPE](../findings/w4a16-service-tradeoffs/METHOD.md#test-conditions-and-limits) and
 [REPRODUCING](../findings/w4a16-service-tradeoffs/METHOD.md#rebuild-the-records).
 
-## G3 complete-model import
+## Graph-ladder run
 
 [import_g3.py](../results/historical/import_g3.py) extracts closed r4, r5 and r6 records into [g3-qwen3-4b](../results/historical/g3-qwen3-4b/). r4 contributes single-request coverage and recorded output controls; r5 contributes the stage matrix and complete shared capture; r6 contributes the longer short-prefill pair. Request IDs are qualified by run, and r6 points to the same r5 power stream.
 
 The importer reads source request results and commands, not the analysis report. It re-serializes an explicit whitelist of original plist fields for elapsed time, timestamp, thermal state, invalid flags and component power/energy. Original frame byte ranges link the extracts to the archived capture; receipt clocks and recorded decoded values allow an independent parser check of the public fields. Unselected hardware/process fields are omitted. The public extract cannot reproduce an audit of every original telemetry channel; the all-channel audit and process closure are imported records.
 
-Inputs are token IDs from a frozen snapshot of this repository's own documentation. Token counts and source-document paths are bundled; the original text snapshots, model weights, compiled assets and logits arrays are not. The model revision, asset preparation and host source identity are research-run metadata, not evidence of a new public-suite device run. Both G3 arms use Core AI; G2's MLX version does not describe G3.
+Inputs are token IDs from a frozen snapshot of this repository's own documentation. Token counts and source-document paths are bundled; the original text snapshots, model weights, compiled assets and logits arrays are not. The model revision, asset preparation and host source identity are research-run metadata, not evidence of a new public-suite device run. Both arms use Core AI; the W4A16 service run's MLX version does not describe them.
 
 The [provenance manifest](../results/historical/g3-qwen3-4b/provenance.json) lists every read source and the transformations. The portable energy and token-contract code adapts the recorded research checks; origins are listed in [code-origins.json](code-origins.json). Bundle regeneration and document maintenance do not execute a device.
 
-## G1-W and G5 imports
+## E4B QAT and attention runs
 
-[import_g1w.py](../results/historical/import_g1w.py) reads the closed G1-W rounds and writes [g1w-e4b-mobile-qat](../results/historical/g1w-e4b-mobile-qat/) plus the QDQ probe records in [the finding's reproduction](../findings/coreai-qdq-multiply-scale/repro/recorded/). Timings keep every measured call's duration for the zero-weight, depth, codebook, scale and E4B rounds; warmup, control and output hashes are dropped. Numerical results are copied as scalar fields: E4B relative L2 per graph, compile-fallback cases, the GELU zero control and the unit-scale QDQ rounding counts. Unified-log messages are reduced to the compile-error and fallback lines, without source-file prefixes or temporary paths. The summaries recorded when each round closed travel alongside, so the verifier checks its recomputation against them.
+[import_g1w.py](../results/historical/import_g1w.py) reads the closed E4B QAT rounds and writes [g1w-e4b-mobile-qat](../results/historical/g1w-e4b-mobile-qat/) plus the QDQ probe records in [the finding's reproduction](../findings/coreai-qdq-multiply-scale/repro/recorded/). Timings keep every measured call's duration for the zero-weight, depth, codebook, scale and E4B rounds; warmup, control and output hashes are dropped. Numerical results are copied as scalar fields: E4B relative L2 per graph, compile-fallback cases, the GELU zero control and the unit-scale QDQ rounding counts. Unified-log messages are reduced to the compile-error and fallback lines, without source-file prefixes or temporary paths. The summaries recorded when each round closed travel alongside, so the verifier checks its recomputation against them.
 
 The probe records are the raw FP16 outputs, saved graph text and per-call ANE request counts of the executed package. `host.swift` is byte-identical to that package; `export.py` and `run.py` were reformatted, with parsed syntax trees identical to the executed files.
 
@@ -226,35 +245,35 @@ The probe records are the raw FP16 outputs, saved graph text and per-call ANE re
 
 Both importers refuse an existing output directory and regenerate byte-identical bundles from the same sources. Each `provenance.json` lists every source read.
 
-## G4 A import
+## Matched-graph run
 
-[import_g4a.py](../results/historical/import_g4a.py) reads one closed run and writes [g4a-qwen3-4b](../results/historical/g4a-qwen3-4b/). It refuses a run that did not close in one attempt, a host that did not exit cleanly, a capture whose audit failed, and mismatches in the selected identity files frozen at launch: ANE metadata and main.hash, the GPU export record, and the host sources and binaries. Launch-frozen files are checked against their launch hashes at import; those hashes are not published. Compiled bytecode sizes and graph inventories are retained. Request results and commands are kept for every boundary, full and prefill request; the boundary request's input IDs are checked against the recorded inputs and dropped, and no logits are kept. Inputs are the same token IDs as G3; the recomputation requires the input file to be among the G3 bundle's sources.
+[import_g4a.py](../results/historical/import_g4a.py) reads one closed run and writes [g4a-qwen3-4b](../results/historical/g4a-qwen3-4b/). It refuses a run that did not close in one attempt, a host that did not exit cleanly, a capture whose audit failed, and mismatches in the selected identity files frozen at launch: ANE metadata and main.hash, the GPU export record, and the host sources and binaries. Launch-frozen files are checked against their launch hashes at import; those hashes are not published. Compiled bytecode sizes and graph inventories are retained. Request results and commands are kept for every boundary, full and prefill request; the boundary request's input IDs are checked against the recorded inputs and dropped, and no logits are kept. Inputs are the same token IDs as the graph-ladder run; the recomputation requires the input file to be among the graph-ladder bundle's sources.
 
-Asset identity keeps each ANE tier's graph inventory, compile receipt and short flow check, and the GPU asset's export record. Runtime identity keeps the host's engine-selection excerpt, the launch hashes of the host binaries, which G6 compares, and the diff of the three Swift sources from the G3 host. Power frames are reduced to the same whitelist as G3. The run's recorded summary travels with the bundle so the verifier can compare. Disk fields from the load gate and the observer are kept with host start and end times; process IDs and command lines are dropped.
+Asset identity keeps each ANE tier's graph inventory, compile receipt and short flow check, and the GPU asset's export record. Runtime identity keeps the host's engine-selection excerpt, the launch hashes of the host binaries, which the repeat run compares, and the diff of the three Swift sources from the graph-ladder host. Power frames are reduced to the same whitelist as the graph-ladder run. The run's recorded summary travels with the bundle so the verifier can compare. Disk fields from the load gate and the observer are kept with host start and end times; process IDs and command lines are dropped.
 
 With `--leak-output` the importer also writes the [disk observations](../findings/ane-compiler-service-disk/evidence/) from saved terminal output: lsof rows are parsed and the per-user temporary directory is rewritten as `$TMPDIR`; the prompt, inode numbers and session user name are removed, and the importer refuses output that still contains that name or a personal path. `provenance.json` lists every source in both outputs.
 
-## G6 import
+## Repeat run
 
-[import_g6.py](../results/historical/import_g6.py) reads one closed night and writes [g6-qwen3-4b](../results/historical/g6-qwen3-4b/). It refuses a run whose controller did not close without failed segments, a terminal with more than one attempt, a run configuration or launch record that differs from the frozen preparation, a host that did not exit cleanly, a capture whose audit failed and mismatches in identity files frozen at launch: tier metadata and main.hash, the W4 code inventory, the W4 reference summary, both host sources and binaries. Request results and commands are kept for every request of every query session and repeat arm; input IDs are checked and dropped, and no logits are kept. W4 codes are reduced to per-projection shapes, group size and maximum index; the admission logs are reduced to counts of direct ANE requests, request failures and Metal shader compilations. Power frames of all four captures use the G4 A whitelist, tagged by capture. Load-gate, observer and reclaim-wait disk fields are kept; process IDs and command lines are dropped.
+[import_g6.py](../results/historical/import_g6.py) reads one closed night and writes [g6-qwen3-4b](../results/historical/g6-qwen3-4b/). It refuses a run whose controller did not close without failed segments, a terminal with more than one attempt, a run configuration or launch record that differs from the frozen preparation, a host that did not exit cleanly, a capture whose audit failed and mismatches in identity files frozen at launch: tier metadata and main.hash, the W4 code inventory, the W4 reference summary, both host sources and binaries. Request results and commands are kept for every request of every query session and repeat arm; input IDs are checked and dropped, and no logits are kept. W4 codes are reduced to per-projection shapes, group size and maximum index; the admission logs are reduced to counts of direct ANE requests, request failures and Metal shader compilations. Power frames of all four captures use the matched-graph whitelist, tagged by capture. Load-gate, observer and reclaim-wait disk fields are kept; process IDs and command lines are dropped.
 
-## G7 and the Core ML QDQ probe
+## Two-runtime comparison and the Core ML QDQ probe
 
-[import_g7.py](../results/historical/import_g7.py) reads one closed run and writes [g7-coreml-coreai](../results/historical/g7-coreml-coreai/). It refuses a run with cancelled or unrun blocks, a launch record whose hash differs from the run's, a frozen workspace launch file whose bytes changed, a block that did not close, pass its controls or keep its final output, a preparation record that disagrees with its admission file, a mismatch between a recorded and a recounted ANE request count, out-of-order call clocks and a capture whose audit failed. It keeps every prepared configuration's asset audit, numeric comparisons, placement result and control-output hashes, which stand in for the unbundled outputs in the zero, repeat and cross-runtime comparisons, with Core ML compute plans reduced to operator, first output and preferred device class; one configuration's first placement check missed the `ios18.conv` prefix, and its offline recheck of the same log is kept as the admission of record. Per-call clocks are reduced to p50, p90, maximum and busy fraction. Power frames of all seventeen captures use the G4 A whitelist, tagged by capture. Launch sources from this repository are named `ane-scope/<path>`. Their current working copies may have changed since the run and are not checked against the launch hashes; workspace launch files still must match. Process IDs, command lines, logs, models and output tensors are dropped.
+[import_g7.py](../results/historical/import_g7.py) reads one closed run and writes [g7-coreml-coreai](../results/historical/g7-coreml-coreai/). It refuses a run with cancelled or unrun blocks, a launch record whose hash differs from the run's, a frozen workspace launch file whose bytes changed, a block that did not close, pass its controls or keep its final output, a preparation record that disagrees with its admission file, a mismatch between a recorded and a recounted ANE request count, out-of-order call clocks and a capture whose audit failed. It keeps every prepared configuration's asset audit, numeric comparisons, placement result and control-output hashes, which stand in for the unbundled outputs in the zero, repeat and cross-runtime comparisons, with Core ML compute plans reduced to operator, first output and preferred device class; one configuration's first placement check missed the `ios18.conv` prefix, and its offline recheck of the same log is kept as the admission of record. Per-call clocks are reduced to p50, p90, maximum and busy fraction. Power frames of all seventeen captures use the matched-graph whitelist, tagged by capture. Launch sources from this repository are named `ane-scope/<path>`. Their current working copies may have changed since the run and are not checked against the launch hashes; workspace launch files still must match. Process IDs, command lines, logs, models and output tensors are dropped.
 
-[import_qdq_coreml.py](../results/historical/import_qdq_coreml.py) writes the [Core ML probe records](../findings/coreai-qdq-multiply-scale/repro/coreml/recorded/): the eight persisted graph texts, the six outputs of each of the sixteen 1,024 × 1,024 runs gzip-compressed with a zero mtime, each run's preferred devices and ANE request counts, and the recorded results of the 32 × 64 runs. The three probe sources in `coreml/` are the workspace files, unchanged. The portable verifier follows the saved QDQ connections and checks both quantize and dequantize scales, zero points and product-clamp bounds. The G7 verifier requires all six control-request counts before checking ANE participation. These checks validate the archived records; the recorded measurements and admission thresholds are unchanged.
+[import_qdq_coreml.py](../results/historical/import_qdq_coreml.py) writes the [Core ML probe records](../findings/coreai-qdq-multiply-scale/repro/coreml/recorded/): the eight persisted graph texts, the six outputs of each of the sixteen 1,024 × 1,024 runs gzip-compressed with a zero mtime, each run's preferred devices and ANE request counts, and the recorded results of the 32 × 64 runs. The three probe sources in `coreml/` are the workspace files, unchanged. The portable verifier follows the saved QDQ connections and checks both quantize and dequantize scales, zero points and product-clamp bounds. The two-runtime verifier requires all six control-request counts before checking ANE participation. These checks validate the archived records; the recorded measurements and admission thresholds are unchanged.
 
-## G8 four-bit representations
+## Storage-form comparison
 
 [import_g8.py](../results/historical/import_g8.py) reads the closed original run and its follow-up and writes [g8-coreml-four-bit](../results/historical/g8-coreml-four-bit/). It refuses a phase that did not close or left jobs unrun, a launch record whose hash differs from the phase's, a frozen workspace launch file whose bytes changed, an original inventory other than completed, rejected and cancelled jobs, cancellations that do not match the rejections, a follow-up whose jobs are not exactly the rejected and cancelled ones with their original fields and order, a rejection other than a numerically passing admission refused only for a missing ANE control request, a block that did not close, pass its controls or keep its final output, a preparation record that disagrees with its admission file, an ANE request recount under the phase's clock mapping that differs from the record, out-of-order call clocks, a block inventory that differs from the final audit's and a capture whose audit failed.
 
-Asset audits keep operator counts and, per projection, the codes and decoded-FP16 hashes, which the verifier compares across representations and with the reference inputs' codes; scale hashes are dropped. Each admission keeps its numeric comparisons, its placement result with the clock mapping it used, the ANE request counts under both mappings and the control-output hashes, which stand in for the unbundled outputs; Core ML compute plans are reduced to operator, first output and preferred device class. Per-call clocks are reduced to p50, p90, maximum and busy fraction. Power frames of all nineteen captures use the G4 A whitelist, tagged by phase and capture. Idle windows keep the recorded idle means, and the process closures keep their counts. Capture audits retain sampler exit and reaping status but omit sampler PIDs. The second phase's records are named `recovery` at the source and `follow-up` in the bundle. The model revision and weight shapes come from G7's records, whose inputs G8 reused. Launch sources from this repository are not checked against the launch hashes. Process IDs, command lines, logs, models and output tensors are dropped.
+Asset audits keep operator counts and, per projection, the codes and decoded-FP16 hashes, which the verifier compares across representations and with the reference inputs' codes; scale hashes are dropped. Each admission keeps its numeric comparisons, its placement result with the clock mapping it used, the ANE request counts under both mappings and the control-output hashes, which stand in for the unbundled outputs; Core ML compute plans are reduced to operator, first output and preferred device class. Per-call clocks are reduced to p50, p90, maximum and busy fraction. Power frames of all nineteen captures use the matched-graph whitelist, tagged by phase and capture. Idle windows keep the recorded idle means, and the process closures keep their counts. Capture audits retain sampler exit and reaping status but omit sampler PIDs. The second phase's records are named `recovery` at the source and `follow-up` in the bundle. The model revision and weight shapes come from the two-runtime comparison's records, whose inputs this one reused. Launch sources from this repository are not checked against the launch hashes. Process IDs, command lines, logs, models and output tensors are dropped.
 
 ## Hash reduction — 2026-09-15
 
-Published records keep a hash only where a check or statement compares it and the hashed bytes are not in the repository: G2 per-request input and output hashes (repeated outputs, equal work), the G2 slot comparisons now made on the inputs and arrival offsets themselves, the native follow-up call output hashes, the G7 control-output hashes (zero, repeat and cross-runtime identity), the G6 W4 code-inventory hashes (reference built from the exported codes), the G4 A host launch hashes that G6 compares, the fresh device-suite records and their source identity, and the grouped-LUT reproduction, which is anchored to the fresh smoke record.
+Published records keep a hash only where a check or statement compares it and the hashed bytes are not in the repository: the W4A16 service run's per-request input and output hashes (repeated outputs, equal work), the W4A16 service slot comparisons now made on the inputs and arrival offsets themselves, the native follow-up call output hashes, the two-runtime control-output hashes (zero, repeat and cross-runtime identity), the repeat run's W4 code-inventory hashes (reference built from the exported codes), the matched-graph host launch hashes that the repeat run compares, the fresh device-suite records and their source identity, and the grouped-LUT reproduction, which is anchored to the fresh smoke record.
 
-Removed without changing any value: every `products` map and its product-identity check; source hash maps in `provenance.json` and the older historical records, now lists of source paths; launch and runtime source hash maps; power-frame hashes; model, tier, metadata, header, export and asset-file hashes; G7 clock, block-output and weight-code hashes; hashes of bundled outputs and archived scripts in the finding reproductions; `docs/code-origins.json` hashes; and the figure manifest's source, generator and SVG hashes, replaced by regeneration and byte comparison. The same pass removed the workspace's Chinese status sentence from `g2-w4a16-night/expected-summary.json` and three pre-registration excerpts from `arithmetic-reference-evidence.json`.
+Removed without changing any value: every `products` map and its product-identity check; source hash maps in `provenance.json` and the older historical records, now lists of source paths; launch and runtime source hash maps; power-frame hashes; model, tier, metadata, header, export and asset-file hashes; the two-runtime comparison's clock, block-output and weight-code hashes; hashes of bundled outputs and archived scripts in the finding reproductions; `docs/code-origins.json` hashes; and the figure manifest's source, generator and SVG hashes, replaced by regeneration and byte comparison. The same pass removed the workspace's Chinese status sentence from `g2-w4a16-night/expected-summary.json` and three pre-registration excerpts from `arithmetic-reference-evidence.json`.
 
 The importers were changed to write the reduced records and rerun against the closed workspace; their output matched the reduced files except for transformation text and the sources no longer read. `arithmetic-reference-evidence.json`, `coreml-native-k64-rejection.json` and `quantization-provenance.json` have no importer and were edited directly.
 
@@ -269,3 +288,7 @@ The importers were changed to write the reduced records and rerun against the cl
 ## Palettized placement import
 
 [import_palettized_placement.py](../results/historical/import_palettized_placement.py) writes the [recorded pair](../findings/coreai-palettized-weights-gpu/repro/recorded/) from two one-layer bundles. It keeps each export record and probe result; each process-name log stream is reduced to direct ANE request and Metal shader-compile counts plus its validation, compile, load, compile-failure and delegate-option lines, with pointer values and build paths removed.
+
+## Documentation layout — 2026-12-22
+
+Each imported experiment's conditions, procedure and tables moved from the shared documents to `METHOD.md` and `MEASUREMENTS.md` beside its finding, and the experiments are named by what they tested instead of by [short identifiers](#names). No recorded value, criterion or published quantity changed; table headers and figure labels were reworded. The former `VALIDATION.md` was a dated log of import checks and was removed, except for the source comparison and resource peaks now in [REPRODUCING](REPRODUCING.md#current-checkout-versus-the-measured-source) and the record counts now in each `METHOD.md`. The former `HISTORICAL.md` is the section on the first imported records above. The earlier versions remain in the git history.

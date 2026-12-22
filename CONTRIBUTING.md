@@ -8,6 +8,9 @@ Before a change, read [docs/SCOPE.md](docs/SCOPE.md) and
 and runtime the change affects. A new result about the accelerator belongs in
 [findings/](findings/) as its own directory, with the symptom, a way to
 reproduce it, and any mechanism clearly marked as established or hypothesised.
+Keep an experiment's conditions, procedure and full tables beside its finding, in
+`METHOD.md` and `MEASUREMENTS.md`; the shared documents hold only what applies to
+several of them. Name an experiment by what it tested.
 Something that *works* belongs in [workarounds/](workarounds/) instead — with its
 price and its boundary stated as plainly as the benefit.
 Do not modify a historical result in place. A new result must identify itself as

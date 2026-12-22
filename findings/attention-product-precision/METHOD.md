@@ -4,11 +4,11 @@
 
 ## Test conditions and limits
 
-G5 measures a weight-free attention graph. It runs no complete model and measures no energy.
+These runs measure a weight-free attention graph. They run no complete model and measure no energy.
 
-G5 times resident operations, including host output handling and, for the streamed path, K/V and mask copies between calls. The rounds use two or three fresh processes per arm; ranges are process medians, not confidence intervals. ANE request logs show participation per call, not per-operation placement. Relative L2 compares a device output with its own FP64 reference: it is implementation error, not model quality.
+They time resident operations, including host output handling and, for the streamed path, K/V and mask copies between calls. The rounds use two or three fresh processes per arm; ranges are process medians, not confidence intervals. ANE request logs show participation per call, not per-operation placement. Relative L2 compares a device output with its own FP64 reference: it is implementation error, not model quality.
 
-The inputs are synthetic uniform, random and small-constant attention; the complete-model G3 path was not re-evaluated against it. Relative L2 values are imported scalars, while the timings are recomputed from per-call records. The FP16 attention arrays are not distributed.
+The inputs are synthetic uniform, random and small-constant attention; the complete model was not re-evaluated against it. Relative L2 values are imported scalars, while the timings are recomputed from per-call records. The FP16 attention arrays are not distributed.
 
 ## Rebuild the records
 

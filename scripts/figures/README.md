@@ -3,7 +3,7 @@
 Standalone SVGs cover the fresh suites, imported component and complete-model
 measurements, and diagrams of the documented methods. Drawing them runs no
 device experiment. Boundaries that apply to every number are in [SCOPE.md](../../docs/SCOPE.md);
-full tables are in [MEASUREMENTS.md](../../docs/MEASUREMENTS.md) and the reasoning is in
+full tables are in [MEASUREMENTS.md](../../docs/MEASUREMENTS.md) and beside each finding, and the reasoning is in
 the [articles](../../articles/README.md).
 
 Every figure carries a title, a description and an accessible label; none
@@ -122,12 +122,12 @@ files. Generation imports no plotting stack, no benchmark runtime
 module and no device API, reads only the small bundled evidence bundles, and
 performs no installation or network access.
 
-## G2 service plots
+## W4A16 service plots
 
-The seven G2 plots use the same 900-pixel canvas, font stack, type scale and
+These seven plots use the same 900-pixel canvas, font stack, type scale and
 light/dark colour tokens as the existing figures. Their data come from the
-separate [imported G2 bundle](../../results/historical/g2-w4a16-night/), recomputed
-by `scripts/g2/evidence.py` before rendering. [G2 scope](../../findings/w4a16-service-tradeoffs/METHOD.md#test-conditions-and-limits) applies to all seven.
+separate [imported W4A16 service bundle](../../results/historical/g2-w4a16-night/), recomputed
+by `scripts/g2/evidence.py` before rendering. [The run's conditions](../../findings/w4a16-service-tradeoffs/METHOD.md#test-conditions-and-limits) applies to all seven.
 
 | Figure | Display rule |
 |---|---|
@@ -144,9 +144,9 @@ two seconds. Rendering does not downsample the data. The seven figures expose
 observations under the reported display condition; none converts CPU process
 percentages to GPU overhead or temperature to energy.
 
-## G3 complete-model figures
+## Graph-ladder figures
 
-The G3 figures use the same Canvas, ANE teal and GPU blue as the component plots. Each point is rebuilt from the [portable G3 request and power fields](../../results/historical/g3-qwen3-4b/); the manifest lists the exact sources and plotted values.
+These figures use the same Canvas, ANE teal and GPU blue as the component plots. Each point is rebuilt from the [portable graph-ladder request and power fields](../../results/historical/g3-qwen3-4b/); the manifest lists the exact sources and plotted values.
 
 | Figure | What it shows |
 |---|---|
@@ -159,16 +159,16 @@ The G3 figures use the same Canvas, ANE teal and GPU blue as the component plots
 
 Context ticks are the measured sizes; lines connect observations without claiming measurements between them. All rate and energy axes start at zero. Model loading, separate warmup and recovery are outside the main blocks. Whiskers are sample-timing bounds, not confidence intervals or calibrated sensor accuracy. The implied rates assume two FLOPs per projection weight per token and one full weight and existing-KV read per decode step, including cache growth; they exclude current-token writes and fixed-graph padding and measure no device counter. [Full scope](../../findings/qwen3-4b-prefill-decode/METHOD.md#test-conditions-and-limits).
 
-## G4 A figures
+## Matched-graph figures
 
-The G4 A figures reuse the Canvas and colours. Their footnotes use larger type and short lines; adjacent page text carries the timing, energy and attribution limits. Every point is rebuilt from the [G4 A bundle](../../results/historical/g4a-qwen3-4b/), the G3 bundle for the comparison and, for the disk figure, the [redacted disk observations](../../findings/ane-compiler-service-disk/evidence/).
+These figures reuse the Canvas and colours. Their footnotes use larger type and short lines; adjacent page text carries the timing, energy and attribution limits. Every point is rebuilt from the [matched-graph bundle](../../results/historical/g4a-qwen3-4b/), the graph-ladder bundle for the comparison and, for the disk figure, the [redacted disk observations](../../findings/ane-compiler-service-disk/evidence/).
 
 | Figure | What it shows |
 |---|---|
-| [g4a-speed.svg](../../docs/figures/g4a-speed.svg) | Prefill (log scale) and decode speed at six inputs: GPU, ANE with matched graphs, and G3's ANE on the 256 / 2K / 32K ladder (dashed; decode over its first 256 steps) |
+| [g4a-speed.svg](../../docs/figures/g4a-speed.svg) | Prefill (log scale) and decode speed at six inputs: GPU, ANE with matched graphs, and the earlier run's ANE on the 256 / 2K / 32K ladder (dashed; decode over its first 256 steps) |
 | [g4a-implied.svg](../../docs/figures/g4a-implied.svg) | Prefill TFLOP/s split into projection and causal attention, and decode read GB/s split into weights and existing KV, for both paths at every input; dashed line is the ANE synthetic FP16 chain |
 | [g4a-energy.svg](../../docs/figures/g4a-energy.svg) | Component energy per token stacked by CPU, GPU and ANE counter for both paths, with timing bounds on the total; † marks a block whose CPU median power exceeds 1.35× both neighbouring inputs |
-| [ane-compiler-disk.svg](../../docs/figures/ane-compiler-disk.svg) | Free space through the G4 A run with host sessions shaded, and the release when the compiler service ended |
+| [ane-compiler-disk.svg](../../docs/figures/ane-compiler-disk.svg) | Free space through the matched-graph run with host sessions shaded, and the release when the compiler service ended |
 
 Ticks are the measured inputs; lines connect observations without claiming values between them. Rate axes start at zero except the prefill panel of g4a-speed, which is logarithmic so the ANE curves remain readable. The implied rates exclude fixed-graph padding and current-token writes and measure no device counter. [Full scope](../../findings/qwen3-4b-graph-capacity/METHOD.md#matched-graphs-conditions-and-limits).
 

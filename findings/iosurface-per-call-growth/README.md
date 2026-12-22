@@ -1,6 +1,6 @@
 # Historical Python calls retain an output-sized IOSurface increment
 
-The historical Python path could not safely support a long run. Two native G2 hosts
+The historical Python path could not safely support a long run. Two native W4A16 service hosts
 later ran 33,728 stage calls each and ended 60–62 MiB smaller; indefinite residency is
 still untested.
 
@@ -63,17 +63,17 @@ FB24322437.
 has not been established. The original SDK blocker is historical: later native
 work introduced a persistent Swift pipeline and bounded its growth. [Follow-up evidence](../../results/historical/native-mlp-followup.json).
 
-In the native tiled-asset round, C64 and C256 passed their short memory gates. For C256, the natural
+In the native tiled-asset round, W4A16 with 64- and 256-position tiles passed its short memory gates. For the 256-position tile, the natural
 16→32 window of 4K requests grew by **16,384 bytes** in Swift and **114,688 bytes**
-in the Python controller. A256 failed its separate gate. These are new observations,
+in the Python controller. A8W4 with 256-position tiles failed its separate gate. These are new observations,
 not a repair of the old Python measurements and not proof of indefinite stability.
 
 ## The native path, measured
 
-G2 later drove the same kind of component through a native Swift host. Its four P0 hosts
+The W4A16 service run later drove the same kind of component through a native Swift host. Its four memory-phase hosts
 each served 512 measured N4096 requests, and the two ANE hosts made 33,728 stage calls each:
 
-| P0 host | Stage calls | Footprint at start | At 512 requests |
+| Host | Stage calls | Footprint at start | At 512 requests |
 |---|---:|---:|---:|
 | ANE 1 | 33,728 | 597.8 MiB | 536.0 MiB |
 | MLX 1 | — | 2,401.4 MiB | 1,591.6 MiB |
@@ -104,7 +104,7 @@ supports bounding temporaries in long loops; here it did not remove the growth.
 A resident inference component is the ANE's plausible niche: pay the load cost
 once, then answer repeatedly at low power. The observed growth blocked that historical
 entry point, and that round's sustained-energy and GPU-coexistence runs were skipped.
-Native G2 later ran the thermal and coexistence measurements on a host without the
+The native service run later added the thermal and coexistence measurements on a host without the
 growth; its energy capture failed, so energy remains undetermined.
 [That separate result](../w4a16-service-tradeoffs/) does not repair the historical Python path.
 

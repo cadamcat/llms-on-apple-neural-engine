@@ -4,13 +4,13 @@
 
 **What holds the space.** These Core AI ANE loads wrote an ANE-region file, `…ANE_region_0_0.bc.mlir`, under `$TMPDIR/com.apple.MetalPerformanceShadersGraph/mpsgraph-<pid>-…/`; for these assets each is <!-- claim:g4a.disk.file-size@g4a-002 -->6.77–6.79 GiB<!-- /claim -->. The system service `ANECompilerService` (root) opens it. When the loading process exits, its directory is removed, but the service keeps the file open, so the blocks stay allocated until the service itself exits.
 
-![Free disk space through the G4 A run: a step down after each ANE host, none after GPU hosts, and a jump when the service ended.](../../docs/figures/ane-compiler-disk.svg)
+![Free disk space through the matched-graph run: a step down after each ANE host, none after GPU hosts, and a jump when the service ended.](../../docs/figures/ane-compiler-disk.svg)
 
 The curve shows total free space on this machine. Changes beyond the identified held inputs remain unattributed.
 
 ## Evidence
 
-- **What the service held.** A `sudo lsof +L1` listing taken during the [G4 A run](../qwen3-4b-graph-capacity/) shows one `ANECompilerService` process holding <!-- claim:g4a.disk.held-files@g4a-003 -->29<!-- /claim --> deleted `.mlir` files, <!-- claim:g4a.disk.held@g4a-004 -->178.4 GiB<!-- /claim --> in total; <!-- claim:g4a.disk.large-files@g4a-005 -->26<!-- /claim --> of them are <!-- claim:g4a.disk.file-size@g4a-006 -->6.77–6.79 GiB<!-- /claim --> each. The oldest came from a process that ran on <!-- claim:g4a.disk.oldest@g4a-007 -->2026-09-11<!-- /claim -->, two days earlier. Every owning process named in the paths had exited.
+- **What the service held.** A `sudo lsof +L1` listing taken during the [matched-graph run](../qwen3-4b-graph-capacity/) shows one `ANECompilerService` process holding <!-- claim:g4a.disk.held-files@g4a-003 -->29<!-- /claim --> deleted `.mlir` files, <!-- claim:g4a.disk.held@g4a-004 -->178.4 GiB<!-- /claim --> in total; <!-- claim:g4a.disk.large-files@g4a-005 -->26<!-- /claim --> of them are <!-- claim:g4a.disk.file-size@g4a-006 -->6.77–6.79 GiB<!-- /claim --> each. The oldest came from a process that ran on <!-- claim:g4a.disk.oldest@g4a-007 -->2026-09-11<!-- /claim -->, two days earlier. Every owning process named in the paths had exited.
 - **Ending the service releases it.** Free space was <!-- claim:g4a.disk.free-before@g4a-008 -->20.7 GiB<!-- /claim --> before the service was ended and <!-- claim:g4a.disk.free-after@g4a-009 -->209.8 GiB<!-- /claim --> after: <!-- claim:g4a.disk.released@g4a-010 -->189.1 GiB<!-- /claim --> released. That is more than the listing's total, which only includes files above 100 MB; the rest was not identified.
 - **Each ANE host added one.** Before the service ended, free space at the next load was <!-- claim:g4a.disk.per-ane-host@g4a-011 -->6.8–7.0 GiB<!-- /claim --> lower after each ANE host and unchanged after each GPU host. The GPU 4K load then waited <!-- claim:g4a.disk.gate-waits@g4a-012 -->15<!-- /claim --> polls at its <!-- claim:g4a.disk.gate@g4a-013 -->30 GiB<!-- /claim --> load gate with <!-- claim:g4a.disk.gate-usable@g4a-014 -->28.9 GiB<!-- /claim --> usable, until the service was ended.
 - **A restarted service does the same.** The service relaunched on the next ANE load. A second listing showed it holding one deleted input per later ANE host. Each of those hosts lowered free space by about <!-- claim:g4a.disk.after-restart@g4a-015 -->14.5 GiB<!-- /claim -->; the held input accounts for about half. The rest was not held open by any process; the load gate later counted that part as purgeable space. It was not located.
@@ -36,4 +36,4 @@ A minimal reproduction with a small model, run outside a measurement, is still t
 python scripts/verify_ane_compiler_disk.py
 ```
 
-Reads the redacted observations and the G4 A load-gate records; no device execution. [Workaround](../../workarounds/#4-reclaim-disk-space-held-by-the-ane-compiler-service) · [G4 A bundle](../../results/historical/g4a-qwen3-4b/)
+Reads the redacted observations and the matched-graph load-gate records; no device execution. [Workaround](../../workarounds/#4-reclaim-disk-space-held-by-the-ane-compiler-service) · [Matched-graph bundle](../../results/historical/g4a-qwen3-4b/)

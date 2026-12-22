@@ -1,4 +1,4 @@
-"""G2 plots reuse the documentation canvas and portable scalar recomputation."""
+"""W4A16 service plots reuse the documentation canvas and portable scalar recomputation."""
 import statistics
 from .canvas import Canvas, T_SMALL, num
 from g2.evidence import derive, FIELDS
@@ -38,7 +38,7 @@ def series(c, points, color, width=1.5, dash='', dots=False, gap=None):
 
 
 def throughput(d):
-    c=Canvas('G2: native W4A16 throughput','Seven MLP position counts, all three hosts per engine and their medians.',470)
+    c=Canvas('W4A16 service: native throughput','Seven MLP position counts, all three hosts per engine and their medians.',470)
     c.header('W4A16: seven sizes, three hosts per engine',
              'Gemma-derived first-layer MLP · same-source Q4_0 · M5 Pro',
              'Thin lines: individual hosts. Thick lines: median host rate. No confidence interval.')
@@ -56,7 +56,7 @@ def throughput(d):
 
 
 def matched(d):
-    c=Canvas('G2: matched-rate temperature observations','GPU minus ANE mean sensor temperature across three equal arrival rates and two orders.',430)
+    c=Canvas('W4A16 service: matched-rate temperature observations','GPU minus ANE mean sensor temperature across three equal arrival rates and two orders.',430)
     c.header('Equal arrival rates: observed temperature differences',
              'Six-minute observation means · positive values mean the GPU-inference block read warmer',
              'All six starting groups matched; most blocks did not reach an approximate thermal platform.')
@@ -72,7 +72,7 @@ def matched(d):
 
 
 def saturated(d):
-    c=Canvas('G2: sustained temperature and fans','Four saturated blocks, each with sixteen minutes of service, shown separately for both temperatures and both fans.',670)
+    c=Canvas('W4A16 service: sustained temperature and fans','Four saturated blocks, each with sixteen minutes of service, shown separately for both temperatures and both fans.',670)
     c.header('Saturated service: temperatures and fan speeds',
              'Four separate blocks · each engine completes as much work as it can',
              'All four final five-minute windows met the recorded platform rule; starting pairs matched.')
@@ -98,7 +98,7 @@ def saturated(d):
 
 
 def coexist(d):
-    c=Canvas('G2: GPU foreground tail latency','All eighteen coexistence slots: p95 and p99 for matrix and memory-access foregrounds, with thermal-start labels.',690)
+    c=Canvas('W4A16 service: GPU foreground tail latency','All eighteen coexistence slots: p95 and p99 for matrix and memory-access foregrounds, with thermal-start labels.',690)
     c.header('GPU foreground tails: all eighteen slots',
              'Foreground alone, with ANE inference, and with GPU inference · lower is better',
              'Each panel uses its own latency axis. Tails include completed jobs; all-arrival violations are tabulated separately.')
@@ -129,7 +129,7 @@ def coexist(d):
 
 
 def memory(d):
-    c=Canvas('G2: sampled process memory','All audited r4 samples: total owned RSS and component footprint, with P0 checkpoints in the evidence bundle.',470)
+    c=Canvas('W4A16 service: sampled process memory','All audited r4 samples: total owned RSS and component footprint, with P0 checkpoints in the evidence bundle.',470)
     c.header('Memory stayed inside the sampled run limits',
              'All r4 resource samples · process sums, not model weight size or whole-machine memory',
              'Multiple fresh hosts across phases; this is not one model held resident for eight hours.')
@@ -173,7 +173,7 @@ def load_fans(d):
     cpu=[r['cpu_mean_G_minus_C'] for r in d['expected']['P3_pairs']]
     fan1_equal=[b['fan1_rpm'] for b in equal_rate]
     fan1_sat=[b['fan1_rpm'] for b in blocks if b['slot'].startswith('SAT-') and b['engine']=='G']
-    c=Canvas('G2: load against temperature and fan speed',
+    c=Canvas('W4A16 service: load against temperature and fan speed',
              'Completed requests per second against GPU sensor temperature and fan 0 speed, for all six equal-rate pairs and all four saturated blocks; fan 1 values are given in the caption.',500)
     c.header('At equal load, fans stayed at idle on both engines',
              'Temperature readings differed by a few degrees; fan speed rose only in the saturated GPU blocks',
@@ -209,7 +209,7 @@ def load_fans(d):
 
 
 def tile(d):
-    c=Canvas('G2: paired tile diagnostic','At 1024 positions, tile 64 and tile 256 run in the same native host in each of three rounds.',360)
+    c=Canvas('W4A16 service: paired tile diagnostic','At 1024 positions, tile 64 and tile 256 run in the same native host in each of three rounds.',360)
     c.header('A larger ANE tile helps within the same host',
              'N1024 diagnostic · tile 64 versus tile 256 · three separate hosts',
              'Pairs overlap at this scale; individual ratios are shown. The main tile policy remains fixed.')

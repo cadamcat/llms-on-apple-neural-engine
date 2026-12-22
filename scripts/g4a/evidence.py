@@ -292,10 +292,10 @@ def measurements(data):
         e, lo = b['J_per_token'], b['bounds_J_per_token']['components']
         lines.append(f"| {b['mode']} | {b['input_N']:,} | {b['arm']} | {b['tokens']:,} | {b['seconds']:.3f} | {e['cpu']:.6f} | "
                      f"{e['gpu']:.6f} | {e['ane']:.6f} | {e['components']:.6f} [{lo[0]:.6f}, {lo[1]:.6f}] | {b['cpu_median_W']:.3f} |")
-    lines += ['', '### Against G3 (256 / 2K / 32K ANE graphs)', '',
-        'G3 decode uses the first 256 steps of each 1024-step decode block, with energy over those steps. '
-        'G3 prefill uses its warmed prefill blocks.', '',
-        '| Input N | G3 ANE decode token/s | G4 A / G3 ANE decode speed | ANE decode J/token G4 A / G3 | G3 ANE prefill token/s | G4 A / G3 ANE prefill speed | ANE prefill J/token G4 A / G3 | G4 A / G3 GPU decode, prefill speed |',
+    lines += ['', '### Against the 256 / 2K / 32K graph ladder', '',
+        'Ladder decode uses the first 256 steps of each 1024-step decode block, with energy over those steps. '
+        'Ladder prefill uses its warmed prefill blocks.', '',
+        '| Input N | Ladder ANE decode token/s | Matched / ladder ANE decode speed | ANE decode J/token, matched / ladder | Ladder ANE prefill token/s | Matched / ladder ANE prefill speed | ANE prefill J/token, matched / ladder | GPU decode, prefill speed, this run / ladder run |',
         '|---:|---:|---:|---:|---:|---:|---:|---:|']
     for c in data['comparison']:
         lines.append(f"| {c['context']:,} | {c['g3_ane']['decode_rate_256']:.3f} | {c['ane_decode_speed']:.2f}× | "

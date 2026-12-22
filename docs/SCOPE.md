@@ -26,8 +26,8 @@ comparison** is a third thing again: an imported first observation from one
 timed process per path, on a Python, 64-position chunked implementation, whose
 1024- and 4096-position cases loop saved activations rather than running an
 end-to-end prefill. A later [native MLP follow-up](../results/historical/native-mlp-followup.json)
-adds separate native-host and tiled-asset observations, including bounded C64/C256 memory
-passes. Historical Python and native timing rounds are not pooled. None of these
+adds separate native-host and tiled-asset observations, including bounded memory checks at 64- and
+256-position tiles. Historical Python and native timing rounds are not pooled. None of these
 experiments validates the others.
 
 ## The throughput unit
@@ -76,27 +76,27 @@ These limits distinguish the evidence sets rather than assigning one protocol to
    format: at the same shapes, <!-- claim:g1w.weights.zero-fraction@g1w-001 -->73.63%<!-- /claim --> exact-zero weights make FP16 <!-- claim:g1w.density.old.speed@g1w-002 -->1.88×<!-- /claim --> faster
    and cut the A8W4 gain over FP16 to <!-- claim:g1w.codebook.full.a8-over-fp16@g1w-003 -->1.36×<!-- /claim -->, and a single layer runs slower.
    [Quantized speed-up conditions](../findings/quantized-speedup-conditions/).
-5. **G2 has no accepted energy result.** G2 adds finite component thermal and
+5. **The W4A16 service run has no accepted energy result.** It adds finite component thermal and
    coexistence observations, with the conditions below. Its failed power capture
-   does not support joules or an energy-efficiency ranking. G3 and G4 A have separate software component energy estimates, described below.
+   does not support joules or an energy-efficiency ranking. The complete-model runs have separate software component energy estimates, described with their findings.
 6. **One host, distinct run identities.** Apple M5 Pro, 48 GiB, macOS 27.0. Each
    round ran with its own versions:
 
    | Round | macOS build | Xcode | Other |
    |---|---|---|---|
-   | G4 A matched graphs | 26A428 (same-day system record) | not recorded | Core AI on both paths; ANE tiers written by coreai-core 1.0.0b2 |
-   | G3 complete model | 26A428 | 27.0 (27A266a) | Core AI on both paths; coreai-torch 0.4.2 for the export |
-   | G2 component service | 26A428 | 27.0 | MLX 0.32.2 on the GPU host |
+   | Matched graphs and their repeat | 26A428 (same-day system record) | not recorded | Core AI on both paths; ANE tiers written by coreai-core 1.0.0b2 |
+   | Graph ladder | 26A428 | 27.0 (27A266a) | Core AI on both paths; coreai-torch 0.4.2 for the export |
+   | W4A16 service | 26A428 | 27.0 | MLX 0.32.2 on the GPU host |
    | Fresh synthetic suites | 26A428 | 27.0 / SDK 27.0 | coremltools 9.0, coreai-torch 0.4.1, coreai-core 1.0.0b2 |
    | Native MLP follow-up | 26A428 | 27.0 (Swift 6.4) | — |
    | Historical Python MLP | — | 26.6 / SDK 26.5 | MLX 0.32.2; its SDK blocker is not the native follow-up's status |
    | Historical quantization matrix | 26A5425a | — | coreai-torch 0.4.1 and 0.4.2 |
-   | G1-W quantized speed and QDQ probes | 26A428 | 27.0 (27A266a) | coreai-torch 0.4.1, Torch 2.11.0 |
-   | G5 weight-free attention | not recorded | not recorded | coreai-torch 0.4.2, Torch 2.9.0 |
-   | G7 Core ML / Core AI same codes and the Core ML QDQ probe | 26A428 | 27.0 | coremltools 9.0, coreai-torch 0.4.1, coreai-core 1.0.0b2, Torch 2.11.0 |
-   | G8 Core ML four-bit representations | 26A428 | 27.0 | coremltools 9.0, coreai-torch 0.4.1, coreai-core 1.0.0b2, Torch 2.11.0 |
+   | E4B QAT speed conditions and QDQ probes | 26A428 | 27.0 (27A266a) | coreai-torch 0.4.1, Torch 2.11.0 |
+   | Weight-free attention | not recorded | not recorded | coreai-torch 0.4.2, Torch 2.9.0 |
+   | Core ML / Core AI same codes and the Core ML QDQ probe | 26A428 | 27.0 | coremltools 9.0, coreai-torch 0.4.1, coreai-core 1.0.0b2, Torch 2.11.0 |
+   | Core ML four-bit storage forms | 26A428 | 27.0 | coremltools 9.0, coreai-torch 0.4.1, coreai-core 1.0.0b2, Torch 2.11.0 |
 
-   G2's versions come from same-day preflight records and a post-run statement
+   The W4A16 service versions come from same-day preflight records and a post-run statement
    that no software changed that day. Version and source identities belong to
    each run, not to a shared headline. No independent host replication is
    included.
@@ -115,7 +115,7 @@ Two more apply to the arithmetic findings specifically:
 And two to the historical Python ANE-versus-GPU comparison:
 
 9. **Implementations, not a ceiling.** The initial latencies describe the Python
-   path. A native host subsequently ran, and C64/C256 passed short memory gates.
+   path. A native host subsequently ran, and its 64- and 256-position tiles passed short memory gates.
    Native `run` includes framework, scheduling and synchronization, so it still
    does not isolate pure device cost. Long-term stability remains unmeasured.
 10. **A first observation, not a benchmark.** Three of nine planned timed
@@ -135,12 +135,12 @@ are not fully controlled.
 
 | Question | Where to look |
 |---|---|
-| What was measured, and how | [METHODS.md](METHODS.md) |
-| The current numbers | [MEASUREMENTS.md](MEASUREMENTS.md) |
+| How one experiment was run, its conditions and its full tables | `METHOD.md` and `MEASUREMENTS.md` beside each finding |
+| Methods and energy rules shared by several experiments | [METHODS.md](METHODS.md) |
+| The synthetic suites' numbers | [MEASUREMENTS.md](MEASUREMENTS.md) |
 | Which cases fail, and how they fail | [findings/](../findings/) |
 | How to reproduce or recompute | [REPRODUCING.md](REPRODUCING.md) |
-| Where imported records came from | [PROVENANCE.md](PROVENANCE.md) · [HISTORICAL.md](PROVENANCE.md) |
-| What was actually run locally | [VALIDATION.md](REPRODUCING.md) |
+| Where imported records came from | [PROVENANCE.md](PROVENANCE.md) |
 | What is still open | [RESEARCH.md](RESEARCH.md) |
 
 Incorrect outputs, CPU-selected cases and incomplete evidence are recorded as

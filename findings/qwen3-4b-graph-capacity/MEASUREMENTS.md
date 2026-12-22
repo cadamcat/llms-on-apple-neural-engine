@@ -50,11 +50,11 @@ Six inputs, each with an ANE graph of capacity N + 256 rounded up; the GPU uses 
 | decode | 16,384 | gpu | 768 | 35.392 | 0.132667 | 0.654891 | 0.000000 | 0.787558 [0.482540, 1.410984] | 2.770 |
 | prefill | 16,384 | gpu | 114,688 | 51.198 | 0.000924 | 0.019837 | 0.000000 | 0.020762 [0.019229, 0.021044] | 1.801 |
 
-### Against G3 (256 / 2K / 32K ANE graphs)
+### Against the 256 / 2K / 32K graph ladder
 
-G3 decode uses the first 256 steps of each 1024-step decode block, with energy over those steps. G3 prefill uses its warmed prefill blocks.
+Ladder decode uses the first 256 steps of each 1024-step decode block, with energy over those steps. Ladder prefill uses its warmed prefill blocks.
 
-| Input N | G3 ANE decode token/s | G4 A / G3 ANE decode speed | ANE decode J/token G4 A / G3 | G3 ANE prefill token/s | G4 A / G3 ANE prefill speed | ANE prefill J/token G4 A / G3 | G4 A / G3 GPU decode, prefill speed |
+| Input N | Ladder ANE decode token/s | Matched / ladder ANE decode speed | ANE decode J/token, matched / ladder | Ladder ANE prefill token/s | Matched / ladder ANE prefill speed | ANE prefill J/token, matched / ladder | GPU decode, prefill speed, this run / ladder run |
 |---:|---:|---:|---:|---:|---:|---:|---:|
 | 500 | 13.784 | 1.09× | 0.956 | 877.852 | 1.07× | 0.981 | 1.008, 1.004 |
 | 1,024 | 13.782 | 1.06× | 1.072 | 832.381 | 1.07× | 1.007 | 1.013, 0.982 |
@@ -103,7 +103,7 @@ Recorded by the load gate before each host started, in run order. The change is 
 
 ## Repeat and query width
 
-One night on the G4 A inputs and energy rules. FP16 decode runs with query 8 and query 4 in one ANE host per input; the upstream iOS 4-bit palettized preset runs at 1K and 4K; every G4 A arm is repeated in a new host with the arm order reversed. [Conditions and limits](METHOD.md#repeat-and-query-width-conditions-and-limits) · [Source bundle](../../results/historical/g6-qwen3-4b/).
+One night on the matched-graph inputs and energy rules. FP16 decode runs with query 8 and query 4 in one ANE host per input; the upstream iOS 4-bit palettized preset runs at 1K and 4K; every matched-graph arm is repeated in a new host with the arm order reversed. [Conditions and limits](METHOD.md#repeat-and-query-width-conditions-and-limits) · [Source bundle](../../results/historical/g6-qwen3-4b/).
 
 ### FP16 decode, query 8 and query 4
 
@@ -129,11 +129,11 @@ No ANE direct request at admission and no ANE counter energy in any block; energ
 | 4,096 | decode Q4 | 1.310 | 10.571 | 8.07× | 1.9473 | 11.5074 | 0.0000 |
 | 4,096 | prefill | 78.675 | 547.627 | 6.96× | 0.0333 | 0.1973 | 0.0000 |
 
-### G4 A repeat
+### Matched-graph repeat
 
-Same assets, hosts and protocol as G4 A in new host sessions, arm order reversed at every input. Ratios are repeat / G4 A.
+Same assets, hosts and protocol as the first run in new host sessions, arm order reversed at every input. Ratios are repeat / first run.
 
-| Stage | Input N | Arm | Repeat token/s | Speed vs G4 A | Repeat J/token | Energy vs G4 A |
+| Stage | Input N | Arm | Repeat token/s | Speed vs first run | Repeat J/token | Energy vs first run |
 |---|---:|---|---:|---:|---:|---:|
 | decode | 500 | ane | 15.018 | 0.999 | 0.443778 | 0.981 |
 | decode | 500 | gpu | 30.249 | 1.013 | 0.478843 | 1.014 |
@@ -160,7 +160,7 @@ Same assets, hosts and protocol as G4 A in new host sessions, arm order reversed
 | prefill | 16,384 | ane | 140.585 | 1.000 | 0.026037 | 1.012 |
 | prefill | 16,384 | gpu | 2213.865 | 0.988 | 0.019519 | 0.940 |
 
-| Stage | Input N | GPU / ANE speed, G4 A | GPU / ANE speed, repeat | ANE / GPU J/token, G4 A | ANE / GPU J/token, repeat |
+| Stage | Input N | GPU / ANE speed, first run | GPU / ANE speed, repeat | ANE / GPU J/token, first run | ANE / GPU J/token, repeat |
 |---|---:|---:|---:|---:|---:|
 | prefill | 500 | 2.94× | 2.92× | 0.688 | 0.681 |
 | decode | 500 | 1.99× | 2.01× | 0.958 | 0.927 |

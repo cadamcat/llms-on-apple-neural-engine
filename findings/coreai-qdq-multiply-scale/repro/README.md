@@ -28,7 +28,7 @@ python verify.py --outputs /tmp/qdq-mul-result/host-output
 
 ## Core ML
 
-`coreml/` runs the same graph through Core ML. `export_coreml.py` builds the eight arms with the coremltools MIL builder; `--half 512 --positions 1024` gives the recorded 1,024 × 1,024 size, at which Core ML places the graph on the Neural Engine (at the default 32 × 64 it selects the CPU). `run_probe.py` runs each arm with `cpuAndNeuralEngine` and with `cpuOnly`, one host per run: the original, zero, sign-flipped, repeated, `b` = 0.5 and repeated `b` = 0.5 inputs, with the compute plan and the host-PID unified log. `host.swift` is the G7 same-code host with a `compute_units` field added.
+`coreml/` runs the same graph through Core ML. `export_coreml.py` builds the eight arms with the coremltools MIL builder; `--half 512 --positions 1024` gives the recorded 1,024 × 1,024 size, at which Core ML places the graph on the Neural Engine (at the default 32 × 64 it selects the CPU). `run_probe.py` runs each arm with `cpuAndNeuralEngine` and with `cpuOnly`, one host per run: the original, zero, sign-flipped, repeated, `b` = 0.5 and repeated `b` = 0.5 inputs, with the compute plan and the host-PID unified log. `host.swift` is the two-runtime comparison's host with a `compute_units` field added.
 
 Recorded environment: Apple M5 Pro, macOS 27.0 (26A428), Xcode 27.0, coremltools 9.0, NumPy 2.3.5. From `coreml/`:
 

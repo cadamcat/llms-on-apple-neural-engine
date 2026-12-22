@@ -2,7 +2,7 @@
 
 English | [中文](zh/05-Qwen3-4B的Prefill、Decode与能耗.md)
 
-The earlier W4A16 experiment measured one MLP component. G3 moves the comparison to complete Qwen3-4B FP16 inference: attention, KV updates, layer transitions and token sampling are inside the path. Both arms use Core AI through the same Swift host, with a static-shape engine for ANE and a sequential engine for GPU. The GPU baseline here is different from G2's MLX host.
+The earlier W4A16 experiment measured one MLP component. This run moves the comparison to complete Qwen3-4B FP16 inference: attention, KV updates, layer transitions and token sampling are inside the path. Both arms use Core AI through the same Swift host, with a static-shape engine for ANE and a sequential engine for GPU. The GPU baseline here is different from that experiment's MLX host.
 
 The question is how quickly each path completes the work and how much energy it takes. Each engine runs at its own speed. Matching a low request arrival rate would answer a different question about background service.
 
@@ -10,7 +10,7 @@ The question is how quickly each path completes the work and how much energy it 
 
 The inputs contain <!-- claim:g3.contexts@g3-001 -->500 / 1,024 / 2,048 / 4,096 / 8,192 / 16,384<!-- /claim --> tokens, drawn from a fixed snapshot of this repository's research documents. Both paths use the same initial token IDs, source weights, FP16 precision and <!-- claim:g3.capacity@g3-002 -->32,768<!-- /claim -->-position KV capacity. This is one input family on one M5 Pro.
 
-G3 first completed one request per context and path, with prefill followed by <!-- claim:g3.coverage-steps@g3-003 -->256<!-- /claim --> decode forwards. A second run measured warmed prefill-only and decode-only blocks. The main figures use this second set: completed input or output tokens divided by the whole block's elapsed time. Request dispatch, reset and recording gaps inside the block remain included. Model loading, the separate warmup and recovery are excluded.
+The run first completed one request per context and path, with prefill followed by <!-- claim:g3.coverage-steps@g3-003 -->256<!-- /claim --> decode forwards. A second run measured warmed prefill-only and decode-only blocks. The main figures use this second set: completed input or output tokens divided by the whole block's elapsed time. Request dispatch, reset and recording gaps inside the block remain included. Model loading, the separate warmup and recovery are excluded.
 
 Prefill resets the cache and includes sampling the first token. Decode starts from the prepared cache and performs <!-- claim:g3.decode-steps@g3-004 -->1,024<!-- /claim --> sequential forwards. It continues through EOS to keep the work count fixed. Continuations are freely generated, so equal forward counts do not mean identical output text or equal task quality. The recorded controls compare first-output logits against an independent CPU FP16 reference and check short answers and cache state; they are not a distributional quality evaluation.
 
@@ -60,4 +60,4 @@ The next useful comparison changes the ANE context ladder while keeping weights,
 
 **(2026-09-13)** [Article 06](06-qwen3-4b-matched-graphs.md) reports that comparison: with an ANE graph sized to each input, most of the long-context slowdown and extra energy went away, and the GPU stayed faster.
 
-G3 leaves the existing quantization results as separate experiments. It uses FP16, so it does not establish an A8W4 benefit. G2's component coexistence and fan results answer other questions. [Scope](../findings/qwen3-4b-prefill-decode/METHOD.md#test-conditions-and-limits) · [Portable evidence](../results/historical/g3-qwen3-4b/) · [Recompute](../findings/qwen3-4b-prefill-decode/METHOD.md#rebuild-the-records).
+It leaves the existing quantization results as separate experiments. It uses FP16, so it does not establish an A8W4 benefit. The W4A16 service run's component coexistence and fan results answer other questions. [Scope](../findings/qwen3-4b-prefill-decode/METHOD.md#test-conditions-and-limits) · [Portable evidence](../results/historical/g3-qwen3-4b/) · [Recompute](../findings/qwen3-4b-prefill-decode/METHOD.md#rebuild-the-records).

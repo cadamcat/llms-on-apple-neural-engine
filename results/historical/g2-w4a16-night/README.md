@@ -1,4 +1,4 @@
-# G2 imported service evidence
+# W4A16 service: imported evidence
 
 A separate native W4A16 component experiment on 2026-09-11, imported from the
 closed workspace by [import_g2.py](../import_g2.py). It is not a fresh run of the
