@@ -73,7 +73,7 @@ These limits distinguish the evidence sets rather than assigning one protocol to
    vectors are repeated across 4096 positions. That keeps a reference tractable
    and is deliberately unlike a real activation distribution. The measured rate
    and the paired quantized ratio belong to this fixture as much as to its
-   format: at the same shapes, <!-- claim:g1w.weights.zero-fraction@g1w-001 -->73.63%<!-- /claim --> exact-zero weights make FP16 <!-- claim:g1w.density.old.speed@g1w-002 -->1.88×<!-- /claim --> faster
+   format: at the same shapes, <!-- claim:g1w.weights.zero-fraction@g1w-001 -->73.63%<!-- /claim --> exact-zero weights make FP16 run at <!-- claim:g1w.density.old.speed@g1w-002 -->1.88×<!-- /claim --> the speed
    and cut the A8W4 gain over FP16 to <!-- claim:g1w.codebook.full.a8-over-fp16@g1w-003 -->1.36×<!-- /claim -->, and a single layer runs slower.
    [Quantized speed-up conditions](../findings/quantized-speedup-conditions/).
 5. **The W4A16 service run has no accepted energy result.** It adds finite component thermal and

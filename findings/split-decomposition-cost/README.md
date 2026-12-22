@@ -2,45 +2,30 @@
 
 Weights with several scales per output channel did not work on ANE directly, so [one workaround](../../workarounds/#1-split-grouped-weights-into-per-output-channel-scales) is to split a convolution into smaller ones and add up the results. The answer is right, but in a synthetic test on Core AI the split version took about four times as long.
 
-## Symptom
+## What happens
 
-A tested workaround for [Core ML's direct grouped-scale constraint](../coreml-grouped-scale-cpu/)
-is decomposition. Here a separate Core AI synthetic ablation rewrites one K512 convolution as
-sixteen contiguous K32 convolutions, each with a single per-output-channel
-scale, and adds the partials back with a balanced FP16 tree.
+We took one convolution with 512 inputs, split it into sixteen with 32 inputs each, and gave each one scale per output channel. Their results are then added in pairs in FP16. This is a synthetic test on Core AI, separate from [the Core ML case](../coreml-grouped-scale-cpu/) that makes splitting necessary.
 
-In exact real arithmetic that is the same function. On the device it runs at
-about a quarter of the speed.
+With exact arithmetic, both versions compute the same thing. On ANE, the split one runs at about a quarter of the speed:
 
-| Case | Independent processes | p50 (ms) |
+| Case | Processes | Median time per call (ms) |
 |---|---:|---:|
-| `coreai-a8w4-2` (wide K512) | 3 | 0.432–0.446 |
-| `coreai-a8w4-split32-2` (16 × K32 plus reduction) | 3 | 1.764–1.772 |
+| `coreai-a8w4-2` (one convolution, 512 inputs) | 3 | 0.432–0.446 |
+| `coreai-a8w4-split32-2` (16 × 32 inputs, then added) | 3 | 1.764–1.772 |
 
-Paired by round, the wide path is **3.96–4.10× faster** than the split one:
-4.10×, 4.05× and 3.96× across the three rounds. A historical single-process pair
-recorded 4.44× — a different run, not pooled with these.
+The unsplit version ran at **3.96–4.10×** the speed of the split one: 4.10×, 4.05× and 3.96× in three pairs. An earlier single pair gave 4.44×; it is a separate test and not part of this range.
 
-![Three paired rounds joining wide and split latency, the split about four times as long.](../../docs/figures/split-latency.svg)
+![Time per call of the unsplit and split versions in three pairs; the split one takes about four times as long.](../../docs/figures/split-latency.svg)
 
-Both arms pass their own frozen numerical reference and both show ANE
-participation in every control window. This is a cost, not a correctness
-failure.
+Both versions gave the correct output and made ANE requests in every checked call. Splitting costs time, not accuracy.
 
-## Why the two arms need different references
+## Why each version has its own reference
 
-Graph equivalence is not floating-point equivalence. The split path introduces
-an FP16 boundary at every partial result and at every level of the reduction
-tree; the wide path has one boundary at the layer output. Holding both to a
-single reference would be wrong, so each has its own frozen one, with midpoint
-ties away from zero at the partial and reduction boundaries. The change in
-rounding boundaries is part of what is being measured.
+The same formula written as another graph rounds in other places. The split version rounds to FP16 after every part and every addition, while the unsplit one rounds once, at the layer's output. Checking both against one reference would be wrong, so each has its own, fixed in advance, with ties rounded away from zero after each part and addition. This extra rounding is part of what splitting changes.
 
 ![Two-layer wide and split graphs use the same K512 weights but different partial-sum and reduction boundaries.](../../docs/figures/split-structure.svg)
 
-Per layer: 16 K32 convolutions and 15 FP16 adds, against 1 convolution. Over two
-layers: 32 convolutions and 30 adds, against 2. One inter-layer A8 QDQ, no final
-QDQ, and one host prediction executes the whole graph either way.
+Per layer, that is 16 convolutions and 15 additions instead of 1 convolution. The test has two layers with one 8-bit QDQ between them and none at the end, and one call runs the whole graph.
 
 ## Reproduce
 
@@ -49,9 +34,7 @@ QDQ, and one host prediction executes the whole graph either way.
 .venv/bin/ane-scope verify runs/my-split
 ```
 
-Three paired process rounds in forward, reverse, forward order, 10 warmups and
-30 measured synchronous calls each. Without a device, recompute the ratios from
-the stored per-call rows:
+This runs three pairs of processes, in forward, reverse and forward order, each with 10 warmup calls and 30 timed ones. Without a device, recompute the ratios from the recorded calls:
 
 ```sh
 python scripts/summarize.py
@@ -59,23 +42,14 @@ python scripts/summarize.py
 
 ## What this does not show
 
-**No single cause is isolated.** Partition, partial-sum boundaries, the
-reduction tree, kernel selection for narrow K, fusion and scheduling all change
-together between the two arms. What the data support is that the complete split
-graph is about four times slower on this host — not that slicing, or narrow-K
-kernels, or the addition tree, is responsible.
+**Why it is slower.** The number of convolutions, the extra rounding, the additions, the compiler's choice of code for small convolutions and the scheduling all change together. The data show that the whole split graph is about four times slower on this Mac, not which part is responsible.
 
-Isolating them needs a preregistered single-variable ablation over K, reduction
-depth, output-channel count and representation, with effects that survive order
-reversal. That is listed in [RESEARCH.md](../../docs/RESEARCH.md) and has not
-been done.
+Finding out would take a planned experiment that changes one thing at a time and repeats in reverse order. It is listed in [RESEARCH.md](../../docs/RESEARCH.md) and has not been done.
 
-The fixture is synthetic: Hadamard weights whose codes are ±1 times a shared
-scale, and 16 distinct spatial vectors repeated across 4096 positions. It gives
-a tractable reference; it is not a real group-scale distribution.
+**Real weights.** The weights are ±1 times one shared scale, and 16 input vectors repeat over 4096 positions. That makes the correct answer easy to compute, but real models have more varied scales.
 
 ## Evidence
 
 - [split.json](../../results/fresh/split.json) — every measured call
 - [MEASUREMENTS.md](../../docs/MEASUREMENTS.md) — the recomputed table
-- [METHODS.md](../../docs/METHODS.md) — the split profile and its reference
+- [METHODS.md](../../docs/METHODS.md) — how the test runs, and its references

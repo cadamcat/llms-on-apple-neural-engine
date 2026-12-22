@@ -18,7 +18,7 @@
 <text x="287.007" y="140" font-size="10.5" class="t-ink sb num">5,236/s</text>
 <rect x="190" y="146" width="89.113" height="13" rx="3" class="f-teal"/>
 <text x="287.113" y="157" font-size="10.5" class="t-ink sb num">5,242/s</text>
-<text x="860" y="133" font-size="11.5" class="t-blue b num" text-anchor="end">GPU 2.87× faster</text>
+<text x="860" y="133" font-size="11.5" class="t-blue b num" text-anchor="end">GPU 2.87× ANE speed</text>
 <text x="178" y="207" font-size="11.5" class="t-ink sb num" text-anchor="end">1,024</text>
 <text x="178" y="223" font-size="10.5" class="t-muted" text-anchor="end">positions</text>
 <rect x="190" y="185" width="469.57" height="13" rx="3" class="f-blue"/>
@@ -27,7 +27,7 @@
 <text x="290.288" y="213" font-size="10.5" class="t-ink sb num">5,429/s</text>
 <rect x="190" y="219" width="89.687" height="13" rx="3" class="f-teal"/>
 <text x="287.687" y="230" font-size="10.5" class="t-ink sb num">5,276/s</text>
-<text x="860" y="206" font-size="11.5" class="t-blue b num" text-anchor="end">GPU 5.09× faster</text>
+<text x="860" y="206" font-size="11.5" class="t-blue b num" text-anchor="end">GPU 5.09× ANE speed</text>
 <text x="178" y="280" font-size="11.5" class="t-ink sb num" text-anchor="end">4,096</text>
 <text x="178" y="296" font-size="10.5" class="t-muted" text-anchor="end">positions</text>
 <rect x="190" y="258" width="402.665" height="13" rx="3" class="f-blue"/>
@@ -36,7 +36,7 @@
 <text x="289.321" y="286" font-size="10.5" class="t-ink sb num">5,372/s</text>
 <rect x="190" y="292" width="90.168" height="13" rx="3" class="f-teal"/>
 <text x="288.168" y="303" font-size="10.5" class="t-ink sb num">5,304/s</text>
-<text x="860" y="279" font-size="11.5" class="t-blue b num" text-anchor="end">GPU 4.41× faster</text>
+<text x="860" y="279" font-size="11.5" class="t-blue b num" text-anchor="end">GPU 4.41× ANE speed</text>
 <path d="M190 312 L700 312" fill="none" class="s-rule" stroke-width="1"/>
 <text x="190" y="328" font-size="10.5" class="t-muted" text-anchor="middle">0</text>
 <text x="360" y="328" font-size="10.5" class="t-muted" text-anchor="middle">10k</text>

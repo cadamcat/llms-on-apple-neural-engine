@@ -10,25 +10,25 @@ The curve shows all free space on the machine, so other programs may have contri
 
 ## Evidence
 
-- **What the service held.** A `sudo lsof +L1` listing taken during the [matched-graph run](../qwen3-4b-graph-capacity/) shows one `ANECompilerService` process holding <!-- claim:g4a.disk.held-files@g4a-003 -->29<!-- /claim --> deleted `.mlir` files, <!-- claim:g4a.disk.held@g4a-004 -->178.4 GiB<!-- /claim --> in total; <!-- claim:g4a.disk.large-files@g4a-005 -->26<!-- /claim --> of them are <!-- claim:g4a.disk.file-size@g4a-006 -->6.77–6.79 GiB<!-- /claim --> each. The oldest came from a process that ran on <!-- claim:g4a.disk.oldest@g4a-007 -->2026-09-11<!-- /claim -->, two days earlier. Every owning process named in the paths had exited.
-- **Ending the service releases it.** Free space was <!-- claim:g4a.disk.free-before@g4a-008 -->20.7 GiB<!-- /claim --> before the service was ended and <!-- claim:g4a.disk.free-after@g4a-009 -->209.8 GiB<!-- /claim --> after: <!-- claim:g4a.disk.released@g4a-010 -->189.1 GiB<!-- /claim --> released. That is more than the listing's total, which only includes files above 100 MB; the rest was not identified.
-- **Each ANE host added one.** Before the service ended, free space at the next load was <!-- claim:g4a.disk.per-ane-host@g4a-011 -->6.8–7.0 GiB<!-- /claim --> lower after each ANE host and unchanged after each GPU host. The GPU 4K load then waited <!-- claim:g4a.disk.gate-waits@g4a-012 -->15<!-- /claim --> polls at its <!-- claim:g4a.disk.gate@g4a-013 -->30 GiB<!-- /claim --> load gate with <!-- claim:g4a.disk.gate-usable@g4a-014 -->28.9 GiB<!-- /claim --> usable, until the service was ended.
-- **A restarted service does the same.** The service relaunched on the next ANE load. A second listing showed it holding one deleted input per later ANE host. Each of those hosts lowered free space by about <!-- claim:g4a.disk.after-restart@g4a-015 -->14.5 GiB<!-- /claim -->; the held input accounts for about half. The rest was not held open by any process; the load gate later counted that part as purgeable space. It was not located.
-- **The reclaim task matches.** After the run, the [reclaim task](../../workarounds/#4-reclaim-disk-space-held-by-the-ane-compiler-service) ended the service while it held <!-- claim:g4a.disk.reclaim-files@g4a-016 -->3<!-- /claim --> deleted inputs (<!-- claim:g4a.disk.reclaim@g4a-017 -->20.3 GiB<!-- /claim -->); free space rose by the same amount. The service did not exit within 10 seconds of SIGTERM and was ended with SIGKILL.
+- **What the service held.** During the [Qwen3-4B runs](../qwen3-4b-graph-capacity/), `sudo lsof +L1` showed one `ANECompilerService` process holding <!-- claim:g4a.disk.held-files@g4a-003 -->29<!-- /claim --> deleted `.mlir` files, <!-- claim:g4a.disk.held@g4a-004 -->178.4 GiB<!-- /claim --> in total. <!-- claim:g4a.disk.large-files@g4a-005 -->26<!-- /claim --> of them were <!-- claim:g4a.disk.file-size@g4a-006 -->6.77–6.79 GiB<!-- /claim --> each. The oldest came from a process that ran on <!-- claim:g4a.disk.oldest@g4a-007 -->2026-09-11<!-- /claim -->, two days earlier. Every process that had created one was gone.
+- **Ending the service gives the space back.** Free space went from <!-- claim:g4a.disk.free-before@g4a-008 -->20.7 GiB<!-- /claim --> to <!-- claim:g4a.disk.free-after@g4a-009 -->209.8 GiB<!-- /claim -->, a gain of <!-- claim:g4a.disk.released@g4a-010 -->189.1 GiB<!-- /claim -->. That is more than the files in the listing, which leaves out files under 100 MB; we did not identify the rest.
+- **Each ANE load added one file.** Until the service was ended, free space was <!-- claim:g4a.disk.per-ane-host@g4a-011 -->6.8–7.0 GiB<!-- /claim --> lower after each program that used ANE, and unchanged after each one that used the GPU. The test needed <!-- claim:g4a.disk.gate@g4a-013 -->30 GiB<!-- /claim --> free before the next load. With <!-- claim:g4a.disk.gate-usable@g4a-014 -->28.9 GiB<!-- /claim --> left, it checked <!-- claim:g4a.disk.gate-waits@g4a-012 -->15<!-- /claim --> times and went on only after the service was ended.
+- **A restarted service does the same.** The service came back with the next ANE load, and a second listing showed one deleted file for each program that had used ANE since. Each of those programs lowered free space by about <!-- claim:g4a.disk.after-restart@g4a-015 -->14.5 GiB<!-- /claim -->, and the file explains about half of that. No process held the rest open; macOS later counted it as space it could free. We did not find where it was.
+- **The cleanup task works.** After the run, the [cleanup task](../../workarounds/#4-reclaim-disk-space-held-by-the-ane-compiler-service) ended the service while it held <!-- claim:g4a.disk.reclaim-files@g4a-016 -->3<!-- /claim --> deleted files (<!-- claim:g4a.disk.reclaim@g4a-017 -->20.3 GiB<!-- /claim -->), and free space rose by the same amount. The service ignored SIGTERM for 10 seconds, so the task used SIGKILL.
 
-The [evidence](evidence/) keeps both listings and the free-space readings with the per-user temporary directory written as `$TMPDIR` and the session user name removed.
+The [evidence](evidence/) has both listings and the free-space readings. The temporary directory is written as `$TMPDIR`, and the user name is removed.
 
 ## What it means
 
-If your assets show the same retention, disk planning must include inputs held from exited processes since the service last started. Removing the `mpsgraph-*` directories does not help, because the files are already unlinked. `sudo lsof -nP -a +L1 -c ANECompiler` lists what the service holds; ending the service releases it, and the service relaunches on demand.
+If you see the same thing, plan disk space for every ANE load since the service last started, not only for the models now running. Removing the `mpsgraph-*` directories does not help, because the files are already deleted. `sudo lsof -nP -a +L1 -c ANECompiler` lists what the service holds. Ending the service frees it, and macOS starts it again when needed.
 
-## Not established
+## What this does not show
 
-- Whether smaller models, Core ML loads or other macOS builds behave the same. Only Qwen3-4B FP16 ANE assets on <!-- claim:g4a.disk.macos@g4a-018 -->27.0 (26A428)<!-- /claim --> were observed.
-- Whether the file stays open inside `ANECompilerService` itself or because of how the compile request hands it over. Both are closed components.
-- Whether the service would eventually exit on its own. It ran for days without doing so.
+- Whether smaller models, Core ML or other macOS builds do the same. We saw this only with Qwen3-4B in FP16 on <!-- claim:g4a.disk.macos@g4a-018 -->27.0 (26A428)<!-- /claim -->.
+- Whether `ANECompilerService` itself keeps the file open, or the way the request hands it over. Both are closed software.
+- Whether the service would ever exit by itself. It ran for days without doing so.
 
-A minimal reproduction with a small model, run outside a measurement, is still to do; this has not been reported upstream.
+There is no small test case yet, and this has not been reported to Apple.
 
 ## Recompute
 
@@ -36,4 +36,4 @@ A minimal reproduction with a small model, run outside a measurement, is still t
 python scripts/verify_ane_compiler_disk.py
 ```
 
-Reads the redacted observations and the matched-graph load-gate records; no device execution. [Workaround](../../workarounds/#4-reclaim-disk-space-held-by-the-ane-compiler-service) · [Matched-graph bundle](../../results/historical/g4a-qwen3-4b/)
+This reads the recorded listings and free-space checks, and needs no device. [Workaround](../../workarounds/#4-reclaim-disk-space-held-by-the-ane-compiler-service) · [Recorded data](../../results/historical/g4a-qwen3-4b/)

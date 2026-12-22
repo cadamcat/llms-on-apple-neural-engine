@@ -228,7 +228,7 @@ def ane_vs_gpu(repo: Path):
                          'positions_per_second': speed,
                          'p50_outer_ms': data['engines'][key]['rows'][label]['p50_outer_ms']})
             y += 17
-        c.text(860, y - 30, f'GPU {gpu / rate("A", label):.2f}× faster', T_BODY, 'blue',
+        c.text(860, y - 30, f'GPU {gpu / rate("A", label):.2f}× ANE speed', T_BODY, 'blue',
                'b', anchor='end', cls='num')
         y += 22
 
