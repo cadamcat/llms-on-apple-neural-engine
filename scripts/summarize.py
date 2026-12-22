@@ -251,8 +251,7 @@ def claims():
             'workarounds/README.md': [span(split_ratios(split), 2, '×'),
                                       ratio('coreai-w8a8-128'), f'{int(leak[0]):,}']}
 
-    for name in ('findings/README.md', 'findings/ane-vs-gpu-prefill/README.md'):
-        registered[name].append(f'{activation_speed:.3f}×')
+    registered['findings/ane-vs-gpu-prefill/README.md'].append(f'{activation_speed:.3f}×')
 
     # Both languages quote the same records. Reuse the numeric-token checks;
     # examples explaining arithmetic are distinct from measured result values.

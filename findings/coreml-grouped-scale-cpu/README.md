@@ -1,4 +1,6 @@
-# Core ML routes K-grouped scales to the CPU, and says why
+# Core ML runs weights with several scales per output channel on the CPU
+
+Many 4-bit checkpoints give each output channel several scales, one per group of inputs. In our tests, Core ML computed such weights correctly but never ran them on ANE. Its compiler says why: on ANE it supports only one scale per output channel or one for the whole tensor.
 
 ## Symptom
 

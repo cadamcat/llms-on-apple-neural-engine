@@ -1,6 +1,8 @@
-# A QDQ multiply on the Neural Engine dequantizes with another QDQ's scale
+# ANE uses the wrong scale in a quantized multiply
 
-**Corrected 2026-09-15.** This page was titled "A Core AI QDQ multiply dequantizes with another QDQ's scale". The same graph built with coremltools returns the same wrong values when Core ML runs it on the Neural Engine and correct values on the CPU ([Core ML](#core-ml-returns-the-same-values)). The defect is not specific to Core AI.
+When a multiply sits between quantize–dequantize (QDQ) steps with different scales, ANE can apply the scale of the wrong step. A tiny graph whose answer is always 1 returns 2, 4 or 8. Core AI and Core ML both do this on ANE; Core ML on the CPU is correct. It also breaks a released model: the first MLP of Gemma 4 E4B's mobile QAT checkpoint comes out <!-- claim:g1w.e4b.1.native.l2@g1w-028 -->339%<!-- /claim --> off. [Clamping the product](../../workarounds/#2-fix-a-qdq-multiply) fixes the tiny graph and cuts the model's error to <!-- claim:g1w.e4b.1.clip-product.l2@g1w-029 -->6.31%<!-- /claim -->.
+
+**Corrected 2026-09-15.** This page first blamed Core AI. The same graph built with coremltools returns the same wrong values when [Core ML runs it on ANE](#core-ml-returns-the-same-values), so the problem is not specific to Core AI.
 
 ## Symptom
 

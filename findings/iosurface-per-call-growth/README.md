@@ -1,8 +1,6 @@
-# Historical Python calls retain an output-sized IOSurface increment
+# Calling ANE from Python uses more memory with every call
 
-The historical Python path could not safely support a long run. Two native W4A16 service hosts
-later ran 33,728 stage calls each and ended 60–62 MiB smaller; indefinite residency is
-still untested.
+Each call to one MLP gate through Core AI's Python bindings left memory 1,966,080 bytes larger, exactly the size of its output. None of the four fixes we tried helped, and a full measurement reached about 20 GiB. Two later Swift programs made 33,728 calls each and ended 60–62 MiB smaller than they began. Longer runs were not tested.
 
 ## Symptom
 

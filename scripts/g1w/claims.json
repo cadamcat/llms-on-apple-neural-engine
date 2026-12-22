@@ -7,9 +7,6 @@
   },
   "findings/README.md": {
     "g1w-001": "g1w.e4b.1.native.l2",
-    "g1w-002": "g1w.depth.both-1.speed",
-    "g1w-003": "g1w.depth.both-128.speed",
-    "g1w-004": "g1w.density.old.speed",
     "g1w-005": "g1w.e4b.native.speed"
   },
   "workarounds/README.md": {
@@ -23,6 +20,8 @@
     "g1w-008": "g1w.e4b.native.speed"
   },
   "findings/coreai-qdq-multiply-scale/README.md": {
+    "g1w-028": "g1w.e4b.1.native.l2",
+    "g1w-029": "g1w.e4b.1.clip-product.l2",
     "g1w-012": "g1w.probe.s16.scale",
     "g1w-013": "g1w.probe.s16.reference",
     "g1w-014": "g1w.probe.s16.observed",
@@ -52,6 +51,9 @@
     "g1w-011": "g1w.gelu.zero-output"
   },
   "findings/quantized-speedup-conditions/README.md": {
+    "g1w-069": "g1w.depth.both-1.speed",
+    "g1w-070": "g1w.depth.both-128.speed",
+    "g1w-071": "g1w.e4b.native.speed",
     "g1w-001": "g1w.weights.zero-fraction",
     "g1w-002": "g1w.depth.bare-1.ms",
     "g1w-003": "g1w.depth.both-1.ms",

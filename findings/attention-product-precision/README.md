@@ -1,4 +1,6 @@
-# Small attention products lose precision on the tested ANE path
+# Attention over 4,096 keys is about 5% off on ANE
+
+In FP16, a plain attention graph over 4,096 keys came out <!-- claim:g5.random.dense-l2@g5-036 -->5.22–5.42%<!-- /claim --> away from an FP64 reference on ANE. The same calculation in FP16 on the CPU was 0.031% off, so FP16 alone is not the reason. The error appears when the attention probabilities are multiplied by the values: that step alone, with probabilities near 0.00024, was <!-- claim:g5.pv.l2@g5-038 -->3.95%<!-- /claim --> off. Multiplying the probabilities by 64 first, then dividing the result by 64, cut that to <!-- claim:g5.pv.scale-64-l2@g5-037 -->0.060%<!-- /claim -->. No model or real text was used.
 
 ## Symptom
 

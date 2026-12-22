@@ -9,15 +9,13 @@
     "g8-102": "g8.int4-over-coreai.same-phase.speed"
   },
   "findings/README.md": {
-    "g8-057": "g8.int4-over-coreai.same-phase.speed",
-    "g8-058": "g8.int4-over-fp16.other.speed",
-    "g8-059": "g8.fp16-lut-over-int8-lut.speed",
-    "g8-060": "g8.palettes-over-fp16.gate.1024.speed"
+    "g8-057": "g8.int4-over-coreai.same-phase.speed"
   },
   "findings/coreml-coreai-same-codes/README.md": {
     "g8-056": "g8.int4-over-coreai.same-phase.speed"
   },
   "findings/coreml-direct-int4/README.md": {
+    "g8-056": "g8.int4-over-coreai.same-phase.speed",
     "g8-001": "g8.positions-64",
     "g8-002": "g8.positions-1024",
     "g8-003": "g8.rounds",

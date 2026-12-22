@@ -1,16 +1,13 @@
-# W4A16 service: a quarter of the GPU's speed, flat memory, idle fans at equal load
+# Running a 4-bit MLP nonstop: ANE is a quarter as fast, and the fans stay idle
 
-The native ANE path now has a completed component experiment behind it. On one M5 Pro it
-ran the MLP at **<!-- claim:g2.ane-share@summary-share -->0.248×<!-- /claim -->** the MLX GPU's speed, and at **<!-- claim:g2.service-share@summary-service-share -->0.270×<!-- /claim -->** under sustained service.
-Two native ANE hosts showed none of the historical Python per-call memory growth. At equal
-load both engines left the fans at idle while the GPU sensor read a few degrees warmer;
-fans rose only when the GPU ran flat out. A matrix foreground showed a smaller tail penalty
-beside ANE inference than beside GPU inference.
+We ran the same 4-bit MLP as a service on ANE and on the GPU (MLX) of one M5 Pro.
 
-Three conditions travel with these observations: an unintended Ventura dynamic screensaver
-ran during the experiment, five of six coexistence groups had unmatched starting
-temperatures, and the power capture failed its acceptance rules, so energy is undetermined.
-[Conditions and limits](METHOD.md#test-conditions-and-limits).
+- **Speed.** ANE ran at **<!-- claim:g2.ane-share@summary-share -->0.248×<!-- /claim -->** the GPU's speed, and at **<!-- claim:g2.service-share@summary-service-share -->0.270×<!-- /claim -->** when both served requests nonstop.
+- **Memory.** It did not grow with each call on ANE, as it had [from Python](../iosurface-per-call-growth/).
+- **Heat.** With the same number of requests, the fans stayed idle on both sides, and the GPU sensor read a few degrees warmer when the GPU did the work. The fans sped up only when the GPU ran flat out.
+- **Sharing the GPU.** A matrix task on the GPU was delayed less when the MLP ran on ANE.
+
+Three things limit these results. A dynamic screensaver started by accident during the run. Five of the six groups that shared the GPU started at different temperatures. And the power recording did not pass its checks, so we cannot compare energy. [Conditions and limits](METHOD.md#test-conditions-and-limits)
 
 ## The comparison
 

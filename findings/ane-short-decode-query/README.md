@@ -1,4 +1,6 @@
-# One- and two-position decode queries fail on ANE
+# Decoding one or two tokens per call crashes on ANE
+
+A Qwen3-4B graph that decodes one or two tokens per call fails on its first ANE request at that width, and the process aborts. Four and eight tokens per call work and give the same output. If you add your own decode width to a coreai-models export, use at least four; three was not tested.
 
 ## Symptom
 

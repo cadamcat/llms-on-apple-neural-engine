@@ -1,4 +1,6 @@
-# A Core AI grouped-scale probe matches a flattened-scale error model
+# Core AI returns wrong values for weights with several scales per output channel
+
+In a small test graph with two scales per output channel, Core AI ran on ANE without an error and got 1921 of 4096 values wrong. The wrong values are exactly what you get by using only the first 64 entries of the scale table, one per output. [Splitting the weights](../../workarounds/#1-split-grouped-weights-into-per-output-channel-scales) so that each part has one scale gives the right answer.
 
 ## Symptom
 

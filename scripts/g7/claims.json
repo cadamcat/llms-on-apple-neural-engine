@@ -42,6 +42,9 @@
     "g7-053": "g7.mlp.clamp.l2"
   },
   "findings/coreml-coreai-same-codes/README.md": {
+    "g7-110": "g7.ml-over-ai.fp16.speed",
+    "g7-111": "g7.ml-over-ai.w8a8.speed",
+    "g7-112": "g7.ml-over-ai.four-bit.speed",
     "g7-001": "g7.gate.positions-64",
     "g7-002": "g7.gate.positions-1024",
     "g7-003": "g7.rounds",
@@ -82,6 +85,8 @@
     "g7-036": "g7.captures"
   },
   "findings/quantized-speedup-conditions/README.md": {
+    "g7-069": "g7.coreai.gate.64.a8w4-over-w4a16.speed",
+    "g7-070": "g7.coreai.gate.1024.a8w4-over-w4a16.speed",
     "g7-054": "g7.rate.gate.64.coreai.fp16",
     "g7-055": "g7.rate.gate.64.coreai.w4a16",
     "g7-056": "g7.rate.gate.64.coreai.w8a8",

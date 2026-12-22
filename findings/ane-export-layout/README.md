@@ -1,8 +1,8 @@
-# The exported form of the same layer changes its ANE speed
+# Exporting the same layer differently can double its speed on ANE
 
-Two parts of a Qwen3-4B-sized layer were exported in several equivalent forms and timed on the Neural Engine of one M5 Pro through Core AI. The MLP runs up to <!-- claim:layout.mlp.w4.64.speed@layout-001 -->2.07×<!-- /claim --> as fast with its tokens on the convolution's width axis instead of its batch axis, and attention over 16,640 keys up to <!-- claim:layout.attention.8.16640.blocked-speed@layout-002 -->2.03×<!-- /claim --> as fast in a blocked form. The [complete-model runs](../qwen3-4b-graph-capacity/) in this repository used the slower MLP layout and the channel-axis attention.
+We exported two parts of a transformer layer, sized like Qwen3-4B's, in several mathematically equivalent forms and timed them on ANE. With 64 tokens per call, moving the tokens from the convolution's batch axis to its width axis ran the 4-bit MLP at <!-- claim:layout.mlp.w4.64.speed@layout-001 -->2.07×<!-- /claim --> its old speed. With 8 tokens per call and 16,640 keys, attention computed in blocks ran at <!-- claim:layout.attention.8.16640.blocked-speed@layout-002 -->2.03×<!-- /claim --> the speed of the usual form. No form was best everywhere.
 
-Weights and inputs are seeded random values, so this measures the forms, not a model.
+This was one M5 Pro, through Core AI, with random weights and inputs: it compares the forms, not models. The [complete Qwen3-4B runs](../qwen3-4b-graph-capacity/) in this repository used the slower MLP layout and the older attention form.
 
 ![Milliseconds per ANE call for two MLP layouts and three attention forms.](../../docs/figures/export-forms.svg)
 

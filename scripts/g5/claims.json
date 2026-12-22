@@ -1,5 +1,8 @@
 {
   "findings/attention-product-precision/README.md": {
+    "g5-036": "g5.random.dense-l2",
+    "g5-038": "g5.pv.l2",
+    "g5-037": "g5.pv.scale-64-l2",
     "g5-001": "g5.random.dense-l2",
     "g5-002": "g5.random.block-l2",
     "g5-003": "g5.random.post-pv-l2",
@@ -38,9 +41,8 @@
   },
   "findings/README.md": {
     "g5-001": "g5.random.dense-l2",
-    "g5-002": "g5.pv.scale-64-l2",
-    "g5-003": "g5.speed.kv-unrolled-vs-dense.resident",
-    "g5-004": "g5.speed.b1024-vs-b4096.resident"
+    "g5-003": "g5.pv.l2",
+    "g5-002": "g5.pv.scale-64-l2"
   },
   "findings/attention-product-precision/METHOD.md": {
     "g5-001": "g5.timed-operations"

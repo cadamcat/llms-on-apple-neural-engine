@@ -1,4 +1,6 @@
-# Core AI runs the iOS 4-bit palettized Qwen3-4B preset on the GPU
+# Coreai-models' 4-bit iOS preset runs on the GPU instead of ANE, without an error
+
+We exported Qwen3-4B with coreai-models' default 4-bit preset for iOS and asked Core AI to prefer ANE. The ANE compile failed, but the host got no error: the model ran on the GPU and its first output was correct, so only the system log shows what happened. It was slow there too. After a <!-- claim:g6.n.1024@g6-014 -->1K<!-- /claim --> prompt it generated <!-- claim:g6.w4.decode.1024.rate@g6-015 -->2.87 token/s<!-- /claim -->; the FP16 model on ANE ran at <!-- claim:g6.w4.fp16-faster-decode@g6-016 -->5.1–8.1×<!-- /claim --> its speed.
 
 ## Symptom
 

@@ -50,11 +50,13 @@
     "g6-002": "g6.decode-gpu-energy"
   },
   "findings/README.md": {
-    "g6-001": "g6.repeat.speed",
-    "g6-002": "g6.two-run.short-prefill-energy-x",
+    "g6-004": "g6.two-run.short-prefill-energy-share",
     "g6-003": "g6.w4.fp16-faster-decode"
   },
   "findings/coreai-palettized-weights-gpu/README.md": {
+    "g6-014": "g6.n.1024",
+    "g6-015": "g6.w4.decode.1024.rate",
+    "g6-016": "g6.w4.fp16-faster-decode",
     "g6-001": "g6.w4.admission-ane-requests",
     "g6-002": "g6.w4.metal-compiles",
     "g6-003": "g6.w4.decode.1024.rate",
@@ -70,6 +72,8 @@
     "g6-013": "g6.n.1024"
   },
   "findings/qwen3-4b-graph-capacity/README.md": {
+    "g6-017": "g6.two-run.short-prefill-energy-share",
+    "g6-018": "g6.two-run.decode-energy-share",
     "g6-001": "g6.repeat.speed",
     "g6-002": "g6.repeat.decode-energy",
     "g6-003": "g6.repeat.prefill-energy",

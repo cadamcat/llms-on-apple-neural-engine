@@ -1,4 +1,6 @@
-# A synthetic K32 decomposition runs about four times slower
+# Splitting grouped weights makes a layer about four times slower
+
+Weights with several scales per output channel did not work on ANE directly, so [one workaround](../../workarounds/#1-split-grouped-weights-into-per-output-channel-scales) is to split a convolution into smaller ones and add up the results. The answer is right, but in a synthetic test on Core AI the split version took about four times as long.
 
 ## Symptom
 

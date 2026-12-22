@@ -194,15 +194,15 @@
   "findings/README.md": {
     "g4a-001": "g4a.decode-gpu-faster",
     "g4a-002": "g4a.prefill-gpu-faster",
-    "g4a-003": "g4a.short-prefill-energy-x",
     "g4a-004": "g4a.short-contexts",
-    "g4a-005": "g4a.vs-g3.long-decode-speed",
     "g4a-006": "g4a.n.2048",
-    "g4a-007": "g4a.disk.held-files",
+    "g4a-005": "g4a.vs-g3.long-decode-speed",
     "g4a-008": "g4a.disk.held",
-    "g4a-009": "g4a.disk.released"
+    "g4a-007": "g4a.disk.held-files"
   },
   "findings/ane-compiler-service-disk/README.md": {
+    "g4a-019": "g4a.disk.held-files",
+    "g4a-020": "g4a.disk.held",
     "g4a-001": "g4a.disk.macos",
     "g4a-002": "g4a.disk.file-size",
     "g4a-003": "g4a.disk.held-files",
@@ -223,6 +223,9 @@
     "g4a-018": "g4a.disk.macos"
   },
   "findings/qwen3-4b-graph-capacity/README.md": {
+    "g4a-175": "g4a.decode-gpu-faster",
+    "g4a-176": "g4a.prefill-gpu-faster",
+    "g4a-177": "g4a.short-contexts",
     "g4a-001": "g4a.capacities",
     "g4a-002": "g4a.contexts",
     "g4a-003": "g4a.gpu-capacity",

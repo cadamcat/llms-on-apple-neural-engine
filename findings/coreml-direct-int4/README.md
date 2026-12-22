@@ -1,15 +1,17 @@
-# Core ML runs direct INT4 near Core AI's four-bit speed; its palette forms stay slow
+# In Core ML, save 4-bit weights as direct INT4, not as a palette
 
-The [two-runtime comparison](../coreml-coreai-same-codes/) found Core ML's four-bit palette graphs far slower than Core AI's on the same E4B codes and left open whether another Core ML form avoids it. This comparison stored the first gate projection (2560 → 10240) and MLP of [Gemma 4 E4B mobile QAT](https://huggingface.co/google/gemma-4-E4B-it-qat-mobile-ct) four ways in Core ML, from the same four-bit codes and per-output-channel scales, and kept the earlier Core AI palette as a control:
+Core ML can store the same 4-bit weights in several ways, and on ANE the choice decides the speed. Saved as direct INT4, they ran at <!-- claim:g8.int4-over-coreai.same-phase.speed@g8-056 -->0.952–0.985×<!-- /claim --> Core AI's speed. Saved as a palette (a lookup table), they ran slower than Core ML's own FP16, and applying the scale to the palette in advance did not help.
 
-| Name | Saved form |
+This follows up on the [Core ML and Core AI comparison](../coreml-coreai-same-codes/), which found the slow palette. We stored the first gate projection (2560 → 10240) and the first MLP of [Gemma 4 E4B mobile QAT](https://huggingface.co/google/gemma-4-E4B-it-qat-mobile-ct) in four ways, from the same 4-bit codes and per-output-channel scales, and ran Core AI's palette again for comparison:
+
+| Name | How it is saved |
 |---|---|
-| FP16 | the codes times the FP16 scale, as FP16 constants |
-| INT8 palette | four-bit indices into a 16-entry palette built from INT8 −8…7 and the scale; the earlier comparison's W4A16 |
+| FP16 | the codes times the scale, as FP16 constants |
+| INT8 palette | 4-bit indices into a 16-entry INT8 palette, −8…7, plus the scale; the earlier comparison's W4A16 |
 | FP16 palette | the same indices into a per-channel FP16 palette with the scale already applied |
-| Direct INT4 | the codes as signed INT4 with the scale, no palette |
+| Direct INT4 | the codes as signed INT4 plus the scale, no palette |
 
-The saved constants of all four decode to bitwise-identical FP16 weights. Activations stay FP16, both runtimes prefer the Neural Engine, and inputs are seeded RMS-normalized tensors at <!-- claim:g8.positions-64@g8-001 -->64<!-- /claim --> and <!-- claim:g8.positions-1024@g8-002 -->1024<!-- /claim --> positions per call, not text. Each configuration ran in <!-- claim:g8.rounds@g8-003 -->3<!-- /claim --> new host processes for 120 s each.
+All four decode to exactly the same FP16 weights. Activations stay FP16, and both runtimes prefer ANE. Each call handled <!-- claim:g8.positions-64@g8-001 -->64<!-- /claim --> or <!-- claim:g8.positions-1024@g8-002 -->1024<!-- /claim --> positions of random, normalized input, not text. Every configuration ran for 120 s in each of <!-- claim:g8.rounds@g8-003 -->3<!-- /claim --> new processes.
 
 ## Direct INT4 narrows the gap
 

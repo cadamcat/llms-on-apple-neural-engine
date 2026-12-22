@@ -232,7 +232,7 @@ def quoted_values(data):
     require(unit['unit_away_mismatches'] == 0, 'g1w_unit_qdq_away')
     fixture = [zero_pct, _x(density['over_sparse']['old']), _x(codebook['full']['a8_over_fp16'])]
     return {
-        'findings/README.md': headline[:4] + [qdq[2]],
+        'findings/README.md': [headline[3], qdq[2]],
         'workarounds/README.md': headline + [qdq[4], qdq[5]],
         'findings/coreai-qdq-multiply-scale/README.md': qdq_page,
         'findings/quantized-speedup-conditions/README.md': conditions,

@@ -1,9 +1,6 @@
-# Historical Python MLP: the GPU is 2.9–5.1× faster
+# A 4-bit MLP ran 2.9–5.1× as fast on the GPU as on ANE
 
-The question most people actually have: *should I move my 4-bit model off the
-GPU and onto the Neural Engine?* On this host, with this implementation, the
-tested component was slower. That leaves energy, GPU coexistence and full-model
-value open. The [findings](../) identify constraints, not a complete causal explanation.
+This was our first test of whether to move a 4-bit model from the GPU to ANE. For one MLP with the same weights, called from Python, the answer was no: the GPU was faster at every size. The test did not cover energy, other work sharing the GPU, or a complete model. The [complete Qwen3-4B runs](../qwen3-4b-graph-capacity/) came later.
 
 ## The measurement
 
@@ -12,7 +9,7 @@ down projection — built from the **same source Q4_0 weights**, with an FP16
 input and output interface, run three ways. Speed, in positions processed per
 second:
 
-| Effective positions | ANE · A8W4 | ANE · W4A16 | GPU · MLX Q4 | GPU faster by |
+| Effective positions | ANE · A8W4 | ANE · W4A16 | GPU · MLX Q4 | GPU speed / ANE |
 |---:|---:|---:|---:|---:|
 | 64 | 5,236/s | 5,242/s | **15,042/s** | 2.87× |
 | 1024 | 5,429/s | 5,276/s | **27,622/s** | 5.09× |

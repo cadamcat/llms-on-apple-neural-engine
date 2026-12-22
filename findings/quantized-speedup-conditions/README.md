@@ -1,8 +1,14 @@
-# A8 speed-ups depend on work per call and on the weights; the E4B QAT MLP gets none
+# When 8-bit activations speed up a 4-bit model on ANE, and when they do not
 
-The [positive control](../../docs/MEASUREMENTS.md#128-layer-positive-controls) shows Core AI W8A8 running 1.86–1.87× faster than FP16 on a 128-layer synthetic chain. The same measurements on shorter chains, other weights and a released QAT checkpoint show how much of that belongs to the format and how much to the fixture.
+Adding 8-bit activations to 4-bit weights (A8W4) can make ANE faster than 4-bit weights alone (W4A16), but it depends on the layer and on how much each call does:
 
-Unless stated otherwise, each synthetic layer is a 512 → 512 1×1 convolution over 4,096 positions. Times are awaited `function.run` calls, so they are API latencies, not continuous throughput.
+- On a synthetic chain, A8W4 ran at <!-- claim:g1w.depth.both-1.speed@g1w-069 -->0.86×<!-- /claim --> W4A16's speed with one layer and <!-- claim:g1w.depth.both-128.speed@g1w-070 -->1.33×<!-- /claim --> with 128.
+- On one real Gemma 4 E4B projection, it changed little at 64 positions per call (<!-- claim:g7.coreai.gate.64.a8w4-over-w4a16.speed@g7-069 -->0.976–0.990×<!-- /claim -->) and helped at 1024 (<!-- claim:g7.coreai.gate.1024.a8w4-over-w4a16.speed@g7-070 -->1.359–1.360×<!-- /claim -->).
+- On eight copies of E4B's first MLP, it gained nothing (<!-- claim:g1w.e4b.native.speed@g1w-071 -->0.977×<!-- /claim -->), and [the output was wrong](../coreai-qdq-multiply-scale/).
+
+These tests started from a [128-layer synthetic chain](../../docs/MEASUREMENTS.md#128-layer-positive-controls) where 8-bit weights and activations (W8A8) ran at 1.86–1.87× FP16's speed. They ask how much of that comes from the format and how much from the test itself.
+
+Unless stated otherwise, each synthetic layer is a 512 → 512 1×1 convolution over 4,096 positions. Times cover the awaited `function.run` call, so they are API latencies, not continuous throughput.
 
 ## Depth
 

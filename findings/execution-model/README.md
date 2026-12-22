@@ -1,7 +1,6 @@
-# A candidate arithmetic model for group-quantized gate outputs
+# A formula that predicts ANE's 4-bit gate outputs almost exactly
 
-A closed accelerator does not document its arithmetic. We derived a candidate execution model, froze it, and then checked it
-against outputs the device had already produced.
+Apple does not document how ANE rounds. We wrote down a formula for a group-quantized gate, fixed it, and then compared it with outputs ANE had already produced for two real models. After the final 8-bit rounding, it was right for all but 13 of 7,163,904 values. Before that rounding it misses more, 1,210 values, so it is a good description rather than proof of what the hardware does.
 
 ## The model
 

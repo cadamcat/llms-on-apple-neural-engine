@@ -1,6 +1,6 @@
-# A dot product that lands outside its own binary16 bracket
+# One ANE dot product that correct rounding cannot explain
 
-This result needs no Apple hardware to check.
+[Our formula for ANE's arithmetic](../execution-model/) misses a few values, and this is one of them, traced to a single dot product of 32 terms. The exact result lies between two neighbouring FP16 numbers, and correct rounding has to pick one of those. ANE returned a third. You can check this from the 32 published numbers, without Apple hardware.
 
 ## Symptom
 

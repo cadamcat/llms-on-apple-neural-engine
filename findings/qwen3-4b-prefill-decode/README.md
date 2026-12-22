@@ -1,8 +1,10 @@
-# Qwen3-4B: prefill, decode and energy
+# Qwen3-4B with only three ANE graph sizes: long prompts cost far more
 
-**Note, 2026-12-22.** The ANE graphs here came from the same coreai-models revision as the [matched graphs](../qwen3-4b-graph-capacity/), whose MLP layout and attention form [run slower than equivalents](../ane-export-layout/) in isolated tests; at the prefill width another MLP layout ran <!-- claim:layout.mlp.fp16.64.speed@layout-001 -->1.59×<!-- /claim --> as fast. The rates below describe that export and have not been remeasured.
+This is our earlier complete-model run, with ANE graphs for 256, 2K and 32K tokens only. The GPU was faster at every prompt length. ANE read prompts of <!-- claim:g3.short-contexts@g3-028 -->500–2K<!-- /claim --> tokens for <!-- claim:g3.short-prefill-energy-x@g3-029 -->0.70–0.75×<!-- /claim --> the GPU's energy, but longer ones needed the 32K graph and took <!-- claim:g3.long-prefill-energy-ratio@g3-030 -->2.08–2.43×<!-- /claim -->. A [later run](../qwen3-4b-graph-capacity/) gave ANE a graph that fits each prompt and removed most of that cost.
 
-A complete Qwen3-4B FP16 model, the same initial token IDs and fixed KV capacity, measured through Core AI on ANE and GPU on one M5 Pro. The GPU is faster throughout the measured range. ANE uses less component energy for short prefill. At long contexts it selects a larger fixed graph and is slower and more energy-intensive per token.
+Both sides ran the complete model in FP16 through Core AI on one M5 Pro, with the same input tokens and a fixed KV capacity.
+
+**Note, 2026-12-22.** These ANE graphs came from the same coreai-models revision as the later run, and [other ways to export two of their parts](../ane-export-layout/) can be faster: at the prefill width, another MLP layout ran at <!-- claim:layout.mlp.fp16.64.speed@layout-001 -->1.59×<!-- /claim --> the speed. The complete model has not been remeasured.
 
 ![Warmed prefill and decode speed.](../../docs/figures/g3-speed.svg)
 

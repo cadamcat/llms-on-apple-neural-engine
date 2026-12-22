@@ -120,8 +120,7 @@ def quoted_values(data):
         f"{speed['b1024_vs_b4096.resident']:.3f}×", f"{speed['b1024_vs_b4096.with_transfer']:.3f}×",
         f'{min(transfer):.1f}–{max(transfer):.1f}', f"{data['timed_operations']:,}",
     ]
-    index = [dense, f"{100 * scale['64']:.3f}%", f"{speed['kv_unrolled_vs_dense.resident']:.3f}×",
-             f"{speed['b1024_vs_b4096.resident']:.3f}×"]
+    index = [dense, f"{100 * scale['64']:.3f}%"]
     return {'findings/attention-product-precision/README.md': page,
             'findings/README.md': index,
             'findings/attention-product-precision/METHOD.md': [f"{data['timed_operations']:,}"]}

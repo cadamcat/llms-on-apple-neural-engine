@@ -1,5 +1,8 @@
 {
   "findings/qwen3-4b-prefill-decode/README.md": {
+    "g3-028": "g3.short-contexts",
+    "g3-029": "g3.short-prefill-energy-x",
+    "g3-030": "g3.long-prefill-energy-ratio",
     "g3-001": "g3.n.1024",
     "g3-002": "g3.prefill.1024.ane-rate",
     "g3-004": "g3.prefill.1024.gpu-rate",
