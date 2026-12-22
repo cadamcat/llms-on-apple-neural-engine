@@ -79,11 +79,12 @@ These limits distinguish the evidence sets rather than assigning one protocol to
 5. **The W4A16 service run has no accepted energy result.** It adds finite component thermal and
    coexistence observations, with the conditions below. Its failed power capture
    does not support joules or an energy-efficiency ranking. The complete-model runs have separate software component energy estimates, described with their findings.
-6. **One host, distinct run identities.** Apple M5 Pro, 48 GiB, macOS 27.0. Each
-   round ran with its own versions:
+6. **One host, distinct run identities.** Apple M5 Pro, 48 GiB, macOS 27.0, and
+   27.2.1 for the export-form timings. Each round ran with its own versions:
 
    | Round | macOS build | Xcode | Other |
    |---|---|---|---|
+   | Export forms | 26B131 (27.2.1) | 27.0 | coreai-core 1.0.0, coreai-torch 0.4.4, Torch 2.9.0 |
    | Matched graphs and their repeat | 26A428 (same-day system record) | not recorded | Core AI on both paths; ANE tiers written by coreai-core 1.0.0b2 |
    | Graph ladder | 26A428 | 27.0 (27A266a) | Core AI on both paths; coreai-torch 0.4.2 for the export |
    | W4A16 service | 26A428 | 27.0 | MLX 0.32.2 on the GPU host |

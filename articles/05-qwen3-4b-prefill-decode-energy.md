@@ -2,6 +2,8 @@
 
 English | [中文](zh/05-Qwen3-4B的Prefill、Decode与能耗.md)
 
+> **Note, 2026-12-22.** The ANE side of this article uses an older export whose MLP and attention forms [run slower than equivalents](../findings/ane-export-layout/) in isolated tests. Its ANE rates describe that export and have not been remeasured.
+
 The earlier W4A16 experiment measured one MLP component. This run moves the comparison to complete Qwen3-4B FP16 inference: attention, KV updates, layer transitions and token sampling are inside the path. Both arms use Core AI through the same Swift host, with a static-shape engine for ANE and a sequential engine for GPU. The GPU baseline here is different from that experiment's MLX host.
 
 The question is how quickly each path completes the work and how much energy it takes. Each engine runs at its own speed. Matching a low request arrival rate would answer a different question about background service.

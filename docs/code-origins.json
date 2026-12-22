@@ -118,5 +118,9 @@
   {
     "origin": "workplans/g8-clock-recovery-20260916/clocks.py",
     "origin_scope": "G8 follow-up Mach-clock placement mapping; bridge bounds and window rule adapted to the importer's recount"
+  },
+  {
+    "origin": "workplans/qwen3-ane-layout-20261222/{export.py,host.swift,run.py}",
+    "origin_scope": "local research workspace, copied with one checkout path and two comments changed; BatchMLP follows apple/coreai-models 7304c47 (BSD-3-Clause)"
   }
 ]

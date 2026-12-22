@@ -26,6 +26,10 @@ The matched-graph repeat loaded the same preset for the full model at 1K and 4K 
 
 These are GPU timings of a graph built for ANE, through the ANE-preferred host. They are not a 4-bit ANE measurement, and not the GPU path's own quantized asset.
 
+## A later check of one part
+
+**(2026-12-22)** On macOS 27.2.1 with coreai-torch 0.4.4, [a single MLP in the same format](../ane-export-layout/) compiles for ANE and makes a request in every call, <!-- claim:layout.mlp.w4.64.width-ms@layout-001 -->0.62 ms<!-- /claim --> per 64 tokens against <!-- claim:layout.mlp.fp16.64.width-ms@layout-002 -->1.11 ms<!-- /claim --> as FP16. A complete layer with attention has not been retested, so this does not show that the preset now runs on ANE.
+
 ## Boundary
 
 One preset, group size 32, on one machine and toolchain: macOS 27.0 (26A428), coreai-models 7304c47, coreai-torch 0.4.2. The `group8` preset, the macOS `4bit` quantization preset and the mixed 4/8-bit YAML were not loaded. The compiler's error text is private in the log, so the rejected operation is unknown. The [grouped-LUT probe](../coreai-flattened-scale/) is a different case: a two-scale-per-row convolution under coreai-torch 0.4.1 that ran on ANE and returned wrong values.

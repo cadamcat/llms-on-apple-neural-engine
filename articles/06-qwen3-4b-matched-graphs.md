@@ -2,6 +2,8 @@
 
 English | [中文](zh/06-按输入匹配的ANE固定图.md)
 
+> **Note, 2026-12-22.** The ANE side of this article uses an older export whose MLP and attention forms [run slower than equivalents](../findings/ane-export-layout/) in isolated tests. Its ANE rates describe that export and have not been remeasured.
+
 [Article 05](05-qwen3-4b-prefill-decode-energy.md) ended with a question. Its ANE path chose among three fixed graphs, 256 / 2K / 32K, and both speed and energy per token fell away once an input needed the 32K graph. Was that the cost of the graph ladder, or of running a long input on ANE at all? The matched-graph run keeps the weights, inputs and GPU baseline, adapts the same host implementation, and gives each input its own ANE graph.
 
 ## 1. The measured work

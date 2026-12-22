@@ -1,0 +1,41 @@
+{
+  "historical_import": true,
+  "date": "2026-12-22",
+  "machine": {
+    "chip": "Apple M5 Pro",
+    "memory_GiB": 48
+  },
+  "software": {
+    "macOS": "27.2.1 (26B131)",
+    "xcode": "27.0",
+    "coreai-core": "1.0.0",
+    "coreai-torch": "0.4.4",
+    "coreai-opt": "0.5.0",
+    "torch": "2.9.0"
+  },
+  "sources": {
+    "coreai-models": "0e529316403111cc940ed376d979a4b72c9c9e0e",
+    "coreai-models with the older MLP": "7304c47e8fea8a2d650b33474c14fc9944bbe8f6",
+    "Anemone": "36b233315a2b9e9cf6fb1baf2b6de09b8d8ea6b3"
+  },
+  "forms": {
+    "mlp batch": "tokens on the convolution batch axis, coreai-models 7304c47",
+    "mlp width": "tokens on the width axis, coreai-models 0e52931",
+    "attention apple": "coreai-models SDPA, softmax on the channel axis; the same forward at both revisions",
+    "attention row": "Anemone RowSDPA, last-axis softmax per key/value group",
+    "attention blocked": "coreai-models BlockedSDPA at 0e52931, blocks of 8,192 keys"
+  },
+  "shapes": {
+    "mlp": {
+      "dim": 2560,
+      "hidden": 9728
+    },
+    "attention": {
+      "heads": 32,
+      "key_value_heads": 8,
+      "head_dim": 128
+    }
+  },
+  "values": "Seeded random weights and inputs. The four-bit weights hold 16 values per 32 output channels, one k-means run shared by both layouts and widths. Attention masks nothing, and keys and values are plain inputs, not a state.",
+  "order": "Within a group the arms run forward, then backward; the next round reverses both the groups and the arms."
+}

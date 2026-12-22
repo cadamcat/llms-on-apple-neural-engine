@@ -2,6 +2,8 @@
 
 [English](../05-qwen3-4b-prefill-decode-energy.md) | 中文
 
+> **说明，2026-12-22。** 本文 ANE 一侧用的是旧版导出，其中 MLP 和 attention 的写法在单独测试中[比等价写法慢](../../findings/ane-export-layout/)。文中的 ANE 速度只代表那次导出，尚未重测。
+
 早期 W4A16 实验测的是一个 MLP 组件。这次运行将对照推进到完整 Qwen3-4B FP16 推理，包含 attention、KV 更新、层间传递与 token 采样。两侧都通过同一个 Swift 宿主使用 Core AI；ANE 使用固定形状引擎，GPU 使用顺序引擎。本轮 GPU 基线与那次实验的 MLX 宿主不同。
 
 问题是每条路径完成工作有多快、需要多少能量。两侧各自以能够达到的速度运行。匹配一个较低的请求到达率，回答的是后台服务的另一个问题。

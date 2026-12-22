@@ -4,7 +4,7 @@ English | [中文](README.zh-CN.md)
 
 **How fast can a complete LLM run on the Apple Neural Engine, and what does it cost in energy?**
 
-On one M5 Pro, Qwen3-4B FP16 runs on both ANE and GPU through Core AI, with an ANE graph sized to each input. The GPU is faster at every tested input from <!-- claim:g4a.all-contexts@g4a-001 -->500–16K<!-- /claim -->: <!-- claim:g4a.decode-gpu-faster@g4a-002 -->2.0–3.9×<!-- /claim --> in decode and <!-- claim:g4a.prefill-gpu-faster@g4a-003 -->2.9–15.9×<!-- /claim --> in prefill.
+On one M5 Pro, Qwen3-4B FP16 runs on both ANE and GPU through Core AI, with an ANE graph sized to each input. The GPU is faster at every tested input from <!-- claim:g4a.all-contexts@g4a-001 -->500–16K<!-- /claim -->: <!-- claim:g4a.decode-gpu-faster@g4a-002 -->2.0–3.9×<!-- /claim --> in decode and <!-- claim:g4a.prefill-gpu-faster@g4a-003 -->2.9–15.9×<!-- /claim --> in prefill. The ANE side uses an export whose MLP and attention forms [run slower than equivalents](findings/ane-export-layout/) in isolated tests, so its short-input prefill and long-input decode may improve; the complete model has not been remeasured.
 
 Energy does not follow speed. For <!-- claim:g4a.short-contexts@g4a-004 -->500–2K<!-- /claim --> prefill, ANE uses <!-- claim:g6.two-run.short-prefill-energy-x@g6-001 -->0.68–0.81×<!-- /claim --> the GPU's component energy per input token across two runs; in decode it uses <!-- claim:g6.two-run.decode-energy-x@g6-002 -->0.86–1.18×<!-- /claim --> as much.
 
@@ -53,6 +53,7 @@ Every round records the versions it ran with; [SCOPE.md](docs/SCOPE.md) lists th
 |---|---|
 | **Complete Qwen3-4B FP16** | [GPU is faster at every tested input](findings/qwen3-4b-graph-capacity/), even with an ANE graph sized to each input. ANE saves component energy on short prefill; decode energy per token is close. On a [graph ladder that jumps to 32K](findings/qwen3-4b-prefill-decode/), long inputs are much slower and costlier on ANE |
 | **The tested Qwen3 static-shape exports with added one- or two-position decode functions** | [The ANE request fails](findings/ane-short-decode-query/) with `0xe00002c2` and the host aborts; four- and eight-position controls run. Four positions instead of eight left Qwen3-4B decode speed at <!-- claim:g6.q4-q8-speed@g6-014 -->1.001–1.008×<!-- /claim --> |
+| **Your own export of a transformer to ANE** | [Try equivalent forms before timing a model](findings/ane-export-layout/). The same MLP ran <!-- claim:layout.mlp.fp16.64.speed@layout-001 -->1.59×<!-- /claim --> (FP16) and <!-- claim:layout.mlp.w4.64.speed@layout-002 -->2.07×<!-- /claim --> (4-bit) as fast with tokens on the width axis at 64 tokens per call, and attention at 8 tokens per call up to <!-- claim:layout.attention.8.16640.blocked-speed@layout-003 -->2.03×<!-- /claim --> as fast in a blocked form |
 | **Several ANE model loads in a row** | [The ANE compiler service can keep each deleted compile input open](findings/ane-compiler-service-disk/): one run held <!-- claim:g4a.disk.held@g4a-050 -->178.4 GiB<!-- /claim --> until the service exited. [Reclaim it](workarounds/#4-reclaim-disk-space-held-by-the-ane-compiler-service) |
 | **Qwen3-4B with the iOS 4-bit palettized preset** through Core AI, ANE preferred | [The ANE compile fails and the model runs on the GPU](findings/coreai-palettized-weights-gpu/), with no error to the host; its checked first output passes the CPU reference built from the exported codes: <!-- claim:g6.w4.decode.1024.rate@g6-015 -->2.87 token/s<!-- /claim --> decode from <!-- claim:g6.n.1024@g6-016 -->1K<!-- /claim -->, while FP16 on ANE is <!-- claim:g6.w4.fp16-faster-decode@g6-017 -->5.1–8.1×<!-- /claim --> faster |
 | **The tested direct signed-INT4 Core ML K64 graph**, with two K32 scales per row | Numerically correct, CPU-selected. A related historical graph reports `ANE only support per-cout/per-tensor quantization`; this is not a test of every Q4 format or representation |
@@ -211,6 +212,7 @@ python scripts/verify_g4a.py                         # complete model, matched g
 python scripts/verify_g6.py                          # complete model: repeat, decode query width and W4
 python scripts/verify_g7.py                          # Core ML and Core AI on the same E4B codes
 python scripts/verify_g8.py                          # four-bit representations of the same E4B codes
+python scripts/verify_export_layout.py               # MLP layouts and attention forms on ANE
 python scripts/verify_ane_compiler_disk.py           # disk space held by the ANE compiler service
 python findings/ane-short-decode-query/repro/verify.py  # one- and two-position decode queries
 python findings/coreai-palettized-weights-gpu/repro/verify.py  # palettized preset placement
@@ -250,6 +252,10 @@ and CI runs all of them.
 
 ## Corrections
 
+- **(2026-12-22) The ANE rates for Qwen3-4B describe an older export.** Its MLP placed the
+  tokens of a call on the batch axis, and its attention form is slower at long contexts than
+  two alternatives. The [export-form finding](findings/ane-export-layout/) measures the parts; the
+  complete-model pages say which numbers it touches. The model has not been remeasured.
 - **(2026-09-15) The QDQ multiply defect was attributed to Core AI.** The finding was titled
   "A Core AI QDQ multiply dequantizes with another QDQ's scale". The same graph built with
   coremltools returns the same wrong values through Core ML on the Neural Engine and correct

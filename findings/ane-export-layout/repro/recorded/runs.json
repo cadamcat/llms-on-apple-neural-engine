@@ -1,0 +1,5055 @@
+[
+  {
+    "name": "attention-1",
+    "macOS_build": "26B131",
+    "load_average_start": [
+      2.7490234375,
+      3.71728515625,
+      4.072265625
+    ],
+    "validation_messages": [
+      "Parsing failed, invalid",
+      "Failed to validate"
+    ],
+    "arms": [
+      {
+        "name": "chain",
+        "input_shapes": [
+          [
+            1,
+            12,
+            64,
+            64
+          ],
+          [
+            1,
+            12,
+            64,
+            64
+          ],
+          [
+            1,
+            12,
+            64,
+            64
+          ]
+        ],
+        "output_shape": [
+          1,
+          12,
+          64,
+          64
+        ],
+        "calls": 20,
+        "ane_requests": 0,
+        "relative_l2": 0.00021789540960200638,
+        "repeat_identical": true,
+        "load_s": 0.175493583
+      },
+      {
+        "name": "sdpa-c256",
+        "input_shapes": [
+          [
+            1,
+            4096,
+            1,
+            8
+          ],
+          [
+            1,
+            1024,
+            1,
+            256
+          ],
+          [
+            1,
+            1024,
+            1,
+            256
+          ],
+          [
+            1,
+            256,
+            1,
+            8
+          ]
+        ],
+        "output_shape": [
+          1,
+          4096,
+          1,
+          8
+        ],
+        "calls": 20,
+        "ane_requests": 20,
+        "relative_l2": 0.0011235998296287412,
+        "repeat_identical": true,
+        "load_s": 0.489185125
+      },
+      {
+        "name": "sdpa-c4096",
+        "input_shapes": [
+          [
+            1,
+            4096,
+            1,
+            8
+          ],
+          [
+            1,
+            1024,
+            1,
+            4096
+          ],
+          [
+            1,
+            1024,
+            1,
+            4096
+          ],
+          [
+            1,
+            4096,
+            1,
+            8
+          ]
+        ],
+        "output_shape": [
+          1,
+          4096,
+          1,
+          8
+        ],
+        "calls": 20,
+        "ane_requests": 20,
+        "relative_l2": 0.013711925346210666,
+        "repeat_identical": true,
+        "load_s": 0.410422916
+      }
+    ],
+    "discard_s": 1,
+    "block_s": 3,
+    "schedule": [],
+    "blocks": []
+  },
+  {
+    "name": "mlp-fp16-1",
+    "macOS_build": "26B131",
+    "load_average_start": [
+      3.17236328125,
+      3.76318359375,
+      4.08203125
+    ],
+    "validation_messages": [],
+    "arms": [
+      {
+        "name": "mlp-fp16-batch-q8",
+        "input_shapes": [
+          [
+            1,
+            8,
+            1,
+            2560
+          ]
+        ],
+        "output_shape": [
+          1,
+          8,
+          1,
+          2560
+        ],
+        "calls": 20,
+        "ane_requests": 20,
+        "relative_l2": 0.008229541171116107,
+        "repeat_identical": true,
+        "load_s": 0.401089625
+      },
+      {
+        "name": "mlp-fp16-width-q8",
+        "input_shapes": [
+          [
+            1,
+            8,
+            1,
+            2560
+          ]
+        ],
+        "output_shape": [
+          1,
+          8,
+          1,
+          2560
+        ],
+        "calls": 20,
+        "ane_requests": 20,
+        "relative_l2": 0.008229542848313069,
+        "repeat_identical": true,
+        "load_s": 0.326818084
+      },
+      {
+        "name": "mlp-fp16-batch-q64",
+        "input_shapes": [
+          [
+            1,
+            64,
+            1,
+            2560
+          ]
+        ],
+        "output_shape": [
+          1,
+          64,
+          1,
+          2560
+        ],
+        "calls": 20,
+        "ane_requests": 20,
+        "relative_l2": 0.008001526994311524,
+        "repeat_identical": true,
+        "load_s": 0.333101125
+      },
+      {
+        "name": "mlp-fp16-width-q64",
+        "input_shapes": [
+          [
+            1,
+            64,
+            1,
+            2560
+          ]
+        ],
+        "output_shape": [
+          1,
+          64,
+          1,
+          2560
+        ],
+        "calls": 20,
+        "ane_requests": 20,
+        "relative_l2": 0.008001522974740102,
+        "repeat_identical": true,
+        "load_s": 0.294674791
+      }
+    ],
+    "discard_s": 1.0,
+    "block_s": 2.0,
+    "schedule": [
+      "mlp-fp16-batch-q8",
+      "mlp-fp16-width-q8",
+      "mlp-fp16-width-q8",
+      "mlp-fp16-batch-q8",
+      "mlp-fp16-batch-q64",
+      "mlp-fp16-width-q64",
+      "mlp-fp16-width-q64",
+      "mlp-fp16-batch-q64",
+      "mlp-fp16-width-q64",
+      "mlp-fp16-batch-q64",
+      "mlp-fp16-batch-q64",
+      "mlp-fp16-width-q64",
+      "mlp-fp16-width-q8",
+      "mlp-fp16-batch-q8",
+      "mlp-fp16-batch-q8",
+      "mlp-fp16-width-q8",
+      "mlp-fp16-batch-q8",
+      "mlp-fp16-width-q8",
+      "mlp-fp16-width-q8",
+      "mlp-fp16-batch-q8",
+      "mlp-fp16-batch-q64",
+      "mlp-fp16-width-q64",
+      "mlp-fp16-width-q64",
+      "mlp-fp16-batch-q64",
+      "mlp-fp16-width-q64",
+      "mlp-fp16-batch-q64",
+      "mlp-fp16-batch-q64",
+      "mlp-fp16-width-q64",
+      "mlp-fp16-width-q8",
+      "mlp-fp16-batch-q8",
+      "mlp-fp16-batch-q8",
+      "mlp-fp16-width-q8",
+      "mlp-fp16-batch-q8",
+      "mlp-fp16-width-q8",
+      "mlp-fp16-width-q8",
+      "mlp-fp16-batch-q8",
+      "mlp-fp16-batch-q64",
+      "mlp-fp16-width-q64",
+      "mlp-fp16-width-q64",
+      "mlp-fp16-batch-q64"
+    ],
+    "blocks": [
+      {
+        "arm": "mlp-fp16-batch-q8",
+        "start_ns": 2666563185206333,
+        "end_ns": 2666565185741458,
+        "calls": 1895,
+        "p50_ns": 1055333,
+        "p95_ns": 1070417
+      },
+      {
+        "arm": "mlp-fp16-width-q8",
+        "start_ns": 2666566186229916,
+        "end_ns": 2666568187076458,
+        "calls": 1870,
+        "p50_ns": 1070584,
+        "p95_ns": 1086166
+      },
+      {
+        "arm": "mlp-fp16-width-q8",
+        "start_ns": 2666569187560375,
+        "end_ns": 2666571188538000,
+        "calls": 1872,
+        "p50_ns": 1070292,
+        "p95_ns": 1085167
+      },
+      {
+        "arm": "mlp-fp16-batch-q8",
+        "start_ns": 2666572188675666,
+        "end_ns": 2666574189185333,
+        "calls": 1863,
+        "p50_ns": 1071000,
+        "p95_ns": 1105000
+      },
+      {
+        "arm": "mlp-fp16-batch-q64",
+        "start_ns": 2666575189441000,
+        "end_ns": 2666577190313000,
+        "calls": 1137,
+        "p50_ns": 1760542,
+        "p95_ns": 1775542
+      },
+      {
+        "arm": "mlp-fp16-width-q64",
+        "start_ns": 2666578191295333,
+        "end_ns": 2666580192119458,
+        "calls": 1802,
+        "p50_ns": 1111542,
+        "p95_ns": 1126042
+      },
+      {
+        "arm": "mlp-fp16-width-q64",
+        "start_ns": 2666581192553583,
+        "end_ns": 2666583193318625,
+        "calls": 1806,
+        "p50_ns": 1107375,
+        "p95_ns": 1129500
+      },
+      {
+        "arm": "mlp-fp16-batch-q64",
+        "start_ns": 2666584193491125,
+        "end_ns": 2666586194038458,
+        "calls": 1141,
+        "p50_ns": 1752875,
+        "p95_ns": 1774958
+      },
+      {
+        "arm": "mlp-fp16-width-q64",
+        "start_ns": 2666587195099625,
+        "end_ns": 2666589195161208,
+        "calls": 1800,
+        "p50_ns": 1112792,
+        "p95_ns": 1127042
+      },
+      {
+        "arm": "mlp-fp16-batch-q64",
+        "start_ns": 2666590196610166,
+        "end_ns": 2666592197953125,
+        "calls": 1146,
+        "p50_ns": 1746042,
+        "p95_ns": 1763167
+      },
+      {
+        "arm": "mlp-fp16-batch-q64",
+        "start_ns": 2666593198236875,
+        "end_ns": 2666595199728291,
+        "calls": 1134,
+        "p50_ns": 1763333,
+        "p95_ns": 1796000
+      },
+      {
+        "arm": "mlp-fp16-width-q64",
+        "start_ns": 2666596200231291,
+        "end_ns": 2666598200711083,
+        "calls": 1783,
+        "p50_ns": 1115750,
+        "p95_ns": 1191166
+      },
+      {
+        "arm": "mlp-fp16-width-q8",
+        "start_ns": 2666599201015958,
+        "end_ns": 2666601201871833,
+        "calls": 1869,
+        "p50_ns": 1071666,
+        "p95_ns": 1085250
+      },
+      {
+        "arm": "mlp-fp16-batch-q8",
+        "start_ns": 2666602202804666,
+        "end_ns": 2666604203379875,
+        "calls": 1871,
+        "p50_ns": 1069917,
+        "p95_ns": 1086708
+      },
+      {
+        "arm": "mlp-fp16-batch-q8",
+        "start_ns": 2666605204279250,
+        "end_ns": 2666607204601541,
+        "calls": 1894,
+        "p50_ns": 1056125,
+        "p95_ns": 1071542
+      },
+      {
+        "arm": "mlp-fp16-width-q8",
+        "start_ns": 2666608205502791,
+        "end_ns": 2666610205596500,
+        "calls": 1872,
+        "p50_ns": 1067750,
+        "p95_ns": 1087084
+      },
+      {
+        "arm": "mlp-fp16-batch-q8",
+        "start_ns": 2666611206296333,
+        "end_ns": 2666613206380083,
+        "calls": 1867,
+        "p50_ns": 1072459,
+        "p95_ns": 1087416
+      },
+      {
+        "arm": "mlp-fp16-width-q8",
+        "start_ns": 2666614207403083,
+        "end_ns": 2666616208425291,
+        "calls": 1862,
+        "p50_ns": 1072333,
+        "p95_ns": 1097625
+      },
+      {
+        "arm": "mlp-fp16-width-q8",
+        "start_ns": 2666617209393833,
+        "end_ns": 2666619209851916,
+        "calls": 1877,
+        "p50_ns": 1065959,
+        "p95_ns": 1078459
+      },
+      {
+        "arm": "mlp-fp16-batch-q8",
+        "start_ns": 2666620210579958,
+        "end_ns": 2666622211117041,
+        "calls": 1869,
+        "p50_ns": 1069417,
+        "p95_ns": 1087833
+      },
+      {
+        "arm": "mlp-fp16-batch-q64",
+        "start_ns": 2666623211908208,
+        "end_ns": 2666625213418250,
+        "calls": 1138,
+        "p50_ns": 1760250,
+        "p95_ns": 1773833
+      },
+      {
+        "arm": "mlp-fp16-width-q64",
+        "start_ns": 2666626214407916,
+        "end_ns": 2666628214740625,
+        "calls": 1803,
+        "p50_ns": 1109625,
+        "p95_ns": 1124833
+      },
+      {
+        "arm": "mlp-fp16-width-q64",
+        "start_ns": 2666629215812541,
+        "end_ns": 2666631216421083,
+        "calls": 1801,
+        "p50_ns": 1111750,
+        "p95_ns": 1127208
+      },
+      {
+        "arm": "mlp-fp16-batch-q64",
+        "start_ns": 2666632217888541,
+        "end_ns": 2666634217937375,
+        "calls": 1143,
+        "p50_ns": 1749375,
+        "p95_ns": 1771333
+      },
+      {
+        "arm": "mlp-fp16-width-q64",
+        "start_ns": 2666635218516291,
+        "end_ns": 2666637219247583,
+        "calls": 1807,
+        "p50_ns": 1108417,
+        "p95_ns": 1125458
+      },
+      {
+        "arm": "mlp-fp16-batch-q64",
+        "start_ns": 2666638220353416,
+        "end_ns": 2666640221743375,
+        "calls": 1140,
+        "p50_ns": 1754209,
+        "p95_ns": 1774917
+      },
+      {
+        "arm": "mlp-fp16-batch-q64",
+        "start_ns": 2666641221832541,
+        "end_ns": 2666643222355291,
+        "calls": 1141,
+        "p50_ns": 1748250,
+        "p95_ns": 1786417
+      },
+      {
+        "arm": "mlp-fp16-width-q64",
+        "start_ns": 2666644223436916,
+        "end_ns": 2666646223443916,
+        "calls": 1804,
+        "p50_ns": 1108042,
+        "p95_ns": 1132333
+      },
+      {
+        "arm": "mlp-fp16-width-q8",
+        "start_ns": 2666647224468666,
+        "end_ns": 2666649224858125,
+        "calls": 1876,
+        "p50_ns": 1066167,
+        "p95_ns": 1079875
+      },
+      {
+        "arm": "mlp-fp16-batch-q8",
+        "start_ns": 2666650224983833,
+        "end_ns": 2666652225128791,
+        "calls": 1890,
+        "p50_ns": 1058125,
+        "p95_ns": 1070000
+      },
+      {
+        "arm": "mlp-fp16-batch-q8",
+        "start_ns": 2666653225520166,
+        "end_ns": 2666655226149458,
+        "calls": 1884,
+        "p50_ns": 1060583,
+        "p95_ns": 1078792
+      },
+      {
+        "arm": "mlp-fp16-width-q8",
+        "start_ns": 2666656227206666,
+        "end_ns": 2666658227650375,
+        "calls": 1869,
+        "p50_ns": 1069916,
+        "p95_ns": 1083500
+      },
+      {
+        "arm": "mlp-fp16-batch-q8",
+        "start_ns": 2666659227849333,
+        "end_ns": 2666661228122250,
+        "calls": 1888,
+        "p50_ns": 1058667,
+        "p95_ns": 1072709
+      },
+      {
+        "arm": "mlp-fp16-width-q8",
+        "start_ns": 2666662228520500,
+        "end_ns": 2666664228712666,
+        "calls": 1884,
+        "p50_ns": 1061250,
+        "p95_ns": 1081666
+      },
+      {
+        "arm": "mlp-fp16-width-q8",
+        "start_ns": 2666665229199250,
+        "end_ns": 2666667229607875,
+        "calls": 1875,
+        "p50_ns": 1067375,
+        "p95_ns": 1080125
+      },
+      {
+        "arm": "mlp-fp16-batch-q8",
+        "start_ns": 2666668230684750,
+        "end_ns": 2666670231186333,
+        "calls": 1883,
+        "p50_ns": 1061084,
+        "p95_ns": 1078167
+      },
+      {
+        "arm": "mlp-fp16-batch-q64",
+        "start_ns": 2666671232381625,
+        "end_ns": 2666673233322291,
+        "calls": 1143,
+        "p50_ns": 1749625,
+        "p95_ns": 1768750
+      },
+      {
+        "arm": "mlp-fp16-width-q64",
+        "start_ns": 2666674234549541,
+        "end_ns": 2666676235171875,
+        "calls": 1810,
+        "p50_ns": 1103541,
+        "p95_ns": 1132083
+      },
+      {
+        "arm": "mlp-fp16-width-q64",
+        "start_ns": 2666677235576583,
+        "end_ns": 2666679235682875,
+        "calls": 1796,
+        "p50_ns": 1111625,
+        "p95_ns": 1132292
+      },
+      {
+        "arm": "mlp-fp16-batch-q64",
+        "start_ns": 2666680236023625,
+        "end_ns": 2666682236602458,
+        "calls": 1144,
+        "p50_ns": 1748750,
+        "p95_ns": 1762584
+      }
+    ]
+  },
+  {
+    "name": "mlp-both-1",
+    "macOS_build": "26B131",
+    "load_average_start": [
+      4.2099609375,
+      3.7119140625,
+      3.94677734375
+    ],
+    "validation_messages": [],
+    "arms": [
+      {
+        "name": "mlp-w4-batch-q64",
+        "input_shapes": [
+          [
+            1,
+            64,
+            1,
+            2560
+          ]
+        ],
+        "output_shape": [
+          1,
+          64,
+          1,
+          2560
+        ],
+        "calls": 20,
+        "ane_requests": 20,
+        "relative_l2": 0.008110451663320703,
+        "repeat_identical": true,
+        "load_s": 0.337731625
+      },
+      {
+        "name": "mlp-w4-width-q64",
+        "input_shapes": [
+          [
+            1,
+            64,
+            1,
+            2560
+          ]
+        ],
+        "output_shape": [
+          1,
+          64,
+          1,
+          2560
+        ],
+        "calls": 20,
+        "ane_requests": 20,
+        "relative_l2": 0.008110449911069994,
+        "repeat_identical": true,
+        "load_s": 0.241613334
+      },
+      {
+        "name": "mlp-fp16-batch-q64",
+        "input_shapes": [
+          [
+            1,
+            64,
+            1,
+            2560
+          ]
+        ],
+        "output_shape": [
+          1,
+          64,
+          1,
+          2560
+        ],
+        "calls": 20,
+        "ane_requests": 20,
+        "relative_l2": 0.008001526994311524,
+        "repeat_identical": true,
+        "load_s": 0.010515834
+      },
+      {
+        "name": "mlp-fp16-width-q64",
+        "input_shapes": [
+          [
+            1,
+            64,
+            1,
+            2560
+          ]
+        ],
+        "output_shape": [
+          1,
+          64,
+          1,
+          2560
+        ],
+        "calls": 20,
+        "ane_requests": 20,
+        "relative_l2": 0.008001522974740102,
+        "repeat_identical": true,
+        "load_s": 0.01255575
+      },
+      {
+        "name": "mlp-w4-batch-q8",
+        "input_shapes": [
+          [
+            1,
+            8,
+            1,
+            2560
+          ]
+        ],
+        "output_shape": [
+          1,
+          8,
+          1,
+          2560
+        ],
+        "calls": 20,
+        "ane_requests": 20,
+        "relative_l2": 0.008238517535460455,
+        "repeat_identical": true,
+        "load_s": 0.212226875
+      },
+      {
+        "name": "mlp-w4-width-q8",
+        "input_shapes": [
+          [
+            1,
+            8,
+            1,
+            2560
+          ]
+        ],
+        "output_shape": [
+          1,
+          8,
+          1,
+          2560
+        ],
+        "calls": 20,
+        "ane_requests": 20,
+        "relative_l2": 0.008238536041762076,
+        "repeat_identical": true,
+        "load_s": 0.234017916
+      },
+      {
+        "name": "mlp-fp16-batch-q8",
+        "input_shapes": [
+          [
+            1,
+            8,
+            1,
+            2560
+          ]
+        ],
+        "output_shape": [
+          1,
+          8,
+          1,
+          2560
+        ],
+        "calls": 20,
+        "ane_requests": 20,
+        "relative_l2": 0.008229541171116107,
+        "repeat_identical": true,
+        "load_s": 0.008562292
+      },
+      {
+        "name": "mlp-fp16-width-q8",
+        "input_shapes": [
+          [
+            1,
+            8,
+            1,
+            2560
+          ]
+        ],
+        "output_shape": [
+          1,
+          8,
+          1,
+          2560
+        ],
+        "calls": 20,
+        "ane_requests": 20,
+        "relative_l2": 0.008229542848313069,
+        "repeat_identical": true,
+        "load_s": 0.011477709
+      }
+    ],
+    "discard_s": 1.0,
+    "block_s": 1.5,
+    "schedule": [
+      "mlp-w4-batch-q64",
+      "mlp-w4-width-q64",
+      "mlp-w4-width-q64",
+      "mlp-w4-batch-q64",
+      "mlp-fp16-batch-q64",
+      "mlp-fp16-width-q64",
+      "mlp-fp16-width-q64",
+      "mlp-fp16-batch-q64",
+      "mlp-w4-batch-q8",
+      "mlp-w4-width-q8",
+      "mlp-w4-width-q8",
+      "mlp-w4-batch-q8",
+      "mlp-fp16-batch-q8",
+      "mlp-fp16-width-q8",
+      "mlp-fp16-width-q8",
+      "mlp-fp16-batch-q8",
+      "mlp-fp16-width-q8",
+      "mlp-fp16-batch-q8",
+      "mlp-fp16-batch-q8",
+      "mlp-fp16-width-q8",
+      "mlp-w4-width-q8",
+      "mlp-w4-batch-q8",
+      "mlp-w4-batch-q8",
+      "mlp-w4-width-q8",
+      "mlp-fp16-width-q64",
+      "mlp-fp16-batch-q64",
+      "mlp-fp16-batch-q64",
+      "mlp-fp16-width-q64",
+      "mlp-w4-width-q64",
+      "mlp-w4-batch-q64",
+      "mlp-w4-batch-q64",
+      "mlp-w4-width-q64",
+      "mlp-w4-batch-q64",
+      "mlp-w4-width-q64",
+      "mlp-w4-width-q64",
+      "mlp-w4-batch-q64",
+      "mlp-fp16-batch-q64",
+      "mlp-fp16-width-q64",
+      "mlp-fp16-width-q64",
+      "mlp-fp16-batch-q64",
+      "mlp-w4-batch-q8",
+      "mlp-w4-width-q8",
+      "mlp-w4-width-q8",
+      "mlp-w4-batch-q8",
+      "mlp-fp16-batch-q8",
+      "mlp-fp16-width-q8",
+      "mlp-fp16-width-q8",
+      "mlp-fp16-batch-q8",
+      "mlp-fp16-width-q8",
+      "mlp-fp16-batch-q8",
+      "mlp-fp16-batch-q8",
+      "mlp-fp16-width-q8",
+      "mlp-w4-width-q8",
+      "mlp-w4-batch-q8",
+      "mlp-w4-batch-q8",
+      "mlp-w4-width-q8",
+      "mlp-fp16-width-q64",
+      "mlp-fp16-batch-q64",
+      "mlp-fp16-batch-q64",
+      "mlp-fp16-width-q64",
+      "mlp-w4-width-q64",
+      "mlp-w4-batch-q64",
+      "mlp-w4-batch-q64",
+      "mlp-w4-width-q64"
+    ],
+    "blocks": [
+      {
+        "arm": "mlp-w4-batch-q64",
+        "start_ns": 2666816711770250,
+        "end_ns": 2666818212762375,
+        "calls": 1171,
+        "p50_ns": 1280875,
+        "p95_ns": 1299292
+      },
+      {
+        "arm": "mlp-w4-width-q64",
+        "start_ns": 2666819212975833,
+        "end_ns": 2666820713366250,
+        "calls": 2408,
+        "p50_ns": 624375,
+        "p95_ns": 641458
+      },
+      {
+        "arm": "mlp-w4-width-q64",
+        "start_ns": 2666821713526375,
+        "end_ns": 2666823214075541,
+        "calls": 2414,
+        "p50_ns": 621583,
+        "p95_ns": 641458
+      },
+      {
+        "arm": "mlp-w4-batch-q64",
+        "start_ns": 2666824215452958,
+        "end_ns": 2666825716696125,
+        "calls": 1154,
+        "p50_ns": 1301167,
+        "p95_ns": 1314042
+      },
+      {
+        "arm": "mlp-fp16-batch-q64",
+        "start_ns": 2666826717933416,
+        "end_ns": 2666828219026666,
+        "calls": 857,
+        "p50_ns": 1751500,
+        "p95_ns": 1765209
+      },
+      {
+        "arm": "mlp-fp16-width-q64",
+        "start_ns": 2666829219081166,
+        "end_ns": 2666830719465500,
+        "calls": 1362,
+        "p50_ns": 1102125,
+        "p95_ns": 1119042
+      },
+      {
+        "arm": "mlp-fp16-width-q64",
+        "start_ns": 2666831719551958,
+        "end_ns": 2666833220412750,
+        "calls": 1358,
+        "p50_ns": 1105625,
+        "p95_ns": 1117333
+      },
+      {
+        "arm": "mlp-fp16-batch-q64",
+        "start_ns": 2666834220558625,
+        "end_ns": 2666835720802541,
+        "calls": 852,
+        "p50_ns": 1761334,
+        "p95_ns": 1776625
+      },
+      {
+        "arm": "mlp-w4-batch-q8",
+        "start_ns": 2666836720912041,
+        "end_ns": 2666838221324958,
+        "calls": 2386,
+        "p50_ns": 629750,
+        "p95_ns": 646750
+      },
+      {
+        "arm": "mlp-w4-width-q8",
+        "start_ns": 2666839221901333,
+        "end_ns": 2666840722273166,
+        "calls": 2380,
+        "p50_ns": 629958,
+        "p95_ns": 650084
+      },
+      {
+        "arm": "mlp-w4-width-q8",
+        "start_ns": 2666841722642625,
+        "end_ns": 2666843223138416,
+        "calls": 2402,
+        "p50_ns": 625625,
+        "p95_ns": 640750
+      },
+      {
+        "arm": "mlp-w4-batch-q8",
+        "start_ns": 2666844223714916,
+        "end_ns": 2666845724015083,
+        "calls": 2382,
+        "p50_ns": 629834,
+        "p95_ns": 650083
+      },
+      {
+        "arm": "mlp-fp16-batch-q8",
+        "start_ns": 2666846724906041,
+        "end_ns": 2666848225078125,
+        "calls": 1421,
+        "p50_ns": 1056167,
+        "p95_ns": 1066792
+      },
+      {
+        "arm": "mlp-fp16-width-q8",
+        "start_ns": 2666849225917125,
+        "end_ns": 2666850726265083,
+        "calls": 1398,
+        "p50_ns": 1073625,
+        "p95_ns": 1090000
+      },
+      {
+        "arm": "mlp-fp16-width-q8",
+        "start_ns": 2666851726754791,
+        "end_ns": 2666853227700041,
+        "calls": 1404,
+        "p50_ns": 1070208,
+        "p95_ns": 1088834
+      },
+      {
+        "arm": "mlp-fp16-batch-q8",
+        "start_ns": 2666854228005375,
+        "end_ns": 2666855728450708,
+        "calls": 1396,
+        "p50_ns": 1074833,
+        "p95_ns": 1091916
+      },
+      {
+        "arm": "mlp-fp16-width-q8",
+        "start_ns": 2666856729084958,
+        "end_ns": 2666858230144833,
+        "calls": 1396,
+        "p50_ns": 1075625,
+        "p95_ns": 1090625
+      },
+      {
+        "arm": "mlp-fp16-batch-q8",
+        "start_ns": 2666859230908625,
+        "end_ns": 2666860731867208,
+        "calls": 1408,
+        "p50_ns": 1065459,
+        "p95_ns": 1087125
+      },
+      {
+        "arm": "mlp-fp16-batch-q8",
+        "start_ns": 2666861732953041,
+        "end_ns": 2666863233787541,
+        "calls": 1402,
+        "p50_ns": 1070208,
+        "p95_ns": 1087333
+      },
+      {
+        "arm": "mlp-fp16-width-q8",
+        "start_ns": 2666864234793791,
+        "end_ns": 2666865735684916,
+        "calls": 1401,
+        "p50_ns": 1071500,
+        "p95_ns": 1083750
+      },
+      {
+        "arm": "mlp-w4-width-q8",
+        "start_ns": 2666866735879125,
+        "end_ns": 2666868235931208,
+        "calls": 2409,
+        "p50_ns": 623500,
+        "p95_ns": 642917
+      },
+      {
+        "arm": "mlp-w4-batch-q8",
+        "start_ns": 2666869236580125,
+        "end_ns": 2666870736792375,
+        "calls": 2381,
+        "p50_ns": 630833,
+        "p95_ns": 650250
+      },
+      {
+        "arm": "mlp-w4-batch-q8",
+        "start_ns": 2666871737289333,
+        "end_ns": 2666873237627625,
+        "calls": 2369,
+        "p50_ns": 634333,
+        "p95_ns": 654500
+      },
+      {
+        "arm": "mlp-w4-width-q8",
+        "start_ns": 2666874237876291,
+        "end_ns": 2666875738406250,
+        "calls": 2397,
+        "p50_ns": 625292,
+        "p95_ns": 649500
+      },
+      {
+        "arm": "mlp-fp16-width-q64",
+        "start_ns": 2666876738990666,
+        "end_ns": 2666878239680916,
+        "calls": 1357,
+        "p50_ns": 1104375,
+        "p95_ns": 1124375
+      },
+      {
+        "arm": "mlp-fp16-batch-q64",
+        "start_ns": 2666879241259708,
+        "end_ns": 2666880741405791,
+        "calls": 859,
+        "p50_ns": 1746291,
+        "p95_ns": 1764042
+      },
+      {
+        "arm": "mlp-fp16-batch-q64",
+        "start_ns": 2666881743034125,
+        "end_ns": 2666883243528291,
+        "calls": 855,
+        "p50_ns": 1755833,
+        "p95_ns": 1774500
+      },
+      {
+        "arm": "mlp-fp16-width-q64",
+        "start_ns": 2666884244233833,
+        "end_ns": 2666885744469416,
+        "calls": 1350,
+        "p50_ns": 1111209,
+        "p95_ns": 1124375
+      },
+      {
+        "arm": "mlp-w4-width-q64",
+        "start_ns": 2666886744992041,
+        "end_ns": 2666888245263625,
+        "calls": 2358,
+        "p50_ns": 635500,
+        "p95_ns": 653625
+      },
+      {
+        "arm": "mlp-w4-batch-q64",
+        "start_ns": 2666889245874291,
+        "end_ns": 2666890746595625,
+        "calls": 1167,
+        "p50_ns": 1287375,
+        "p95_ns": 1308500
+      },
+      {
+        "arm": "mlp-w4-batch-q64",
+        "start_ns": 2666891746701583,
+        "end_ns": 2666893247848583,
+        "calls": 1157,
+        "p50_ns": 1293416,
+        "p95_ns": 1313625
+      },
+      {
+        "arm": "mlp-w4-width-q64",
+        "start_ns": 2666894248421041,
+        "end_ns": 2666895748812250,
+        "calls": 2397,
+        "p50_ns": 626833,
+        "p95_ns": 645500
+      },
+      {
+        "arm": "mlp-w4-batch-q64",
+        "start_ns": 2666896749047500,
+        "end_ns": 2666898249455333,
+        "calls": 1163,
+        "p50_ns": 1291041,
+        "p95_ns": 1308167
+      },
+      {
+        "arm": "mlp-w4-width-q64",
+        "start_ns": 2666899249655000,
+        "end_ns": 2666900749983791,
+        "calls": 2408,
+        "p50_ns": 621250,
+        "p95_ns": 640666
+      },
+      {
+        "arm": "mlp-w4-width-q64",
+        "start_ns": 2666901750411083,
+        "end_ns": 2666903250806291,
+        "calls": 2408,
+        "p50_ns": 622417,
+        "p95_ns": 642375
+      },
+      {
+        "arm": "mlp-w4-batch-q64",
+        "start_ns": 2666904251790250,
+        "end_ns": 2666905752615250,
+        "calls": 1163,
+        "p50_ns": 1291500,
+        "p95_ns": 1309542
+      },
+      {
+        "arm": "mlp-fp16-batch-q64",
+        "start_ns": 2666906752763750,
+        "end_ns": 2666908253420750,
+        "calls": 852,
+        "p50_ns": 1761958,
+        "p95_ns": 1778209
+      },
+      {
+        "arm": "mlp-fp16-width-q64",
+        "start_ns": 2666909254194791,
+        "end_ns": 2666910754864125,
+        "calls": 1363,
+        "p50_ns": 1098459,
+        "p95_ns": 1122958
+      },
+      {
+        "arm": "mlp-fp16-width-q64",
+        "start_ns": 2666911755040833,
+        "end_ns": 2666913256032750,
+        "calls": 1358,
+        "p50_ns": 1106333,
+        "p95_ns": 1125333
+      },
+      {
+        "arm": "mlp-fp16-batch-q64",
+        "start_ns": 2666914256760333,
+        "end_ns": 2666915758511166,
+        "calls": 850,
+        "p50_ns": 1762625,
+        "p95_ns": 1779958
+      },
+      {
+        "arm": "mlp-w4-batch-q8",
+        "start_ns": 2666916758939250,
+        "end_ns": 2666918259528958,
+        "calls": 2387,
+        "p50_ns": 629791,
+        "p95_ns": 646833
+      },
+      {
+        "arm": "mlp-w4-width-q8",
+        "start_ns": 2666919260132125,
+        "end_ns": 2666920760629791,
+        "calls": 2411,
+        "p50_ns": 623250,
+        "p95_ns": 640167
+      },
+      {
+        "arm": "mlp-w4-width-q8",
+        "start_ns": 2666921760791291,
+        "end_ns": 2666923261160916,
+        "calls": 2426,
+        "p50_ns": 618625,
+        "p95_ns": 637833
+      },
+      {
+        "arm": "mlp-w4-batch-q8",
+        "start_ns": 2666924261645791,
+        "end_ns": 2666925761817541,
+        "calls": 2367,
+        "p50_ns": 632083,
+        "p95_ns": 646542
+      },
+      {
+        "arm": "mlp-fp16-batch-q8",
+        "start_ns": 2666926762189125,
+        "end_ns": 2666928262612458,
+        "calls": 1399,
+        "p50_ns": 1072959,
+        "p95_ns": 1090042
+      },
+      {
+        "arm": "mlp-fp16-width-q8",
+        "start_ns": 2666929262703708,
+        "end_ns": 2666930763032625,
+        "calls": 1398,
+        "p50_ns": 1073667,
+        "p95_ns": 1089667
+      },
+      {
+        "arm": "mlp-fp16-width-q8",
+        "start_ns": 2666931763569250,
+        "end_ns": 2666933264426208,
+        "calls": 1399,
+        "p50_ns": 1072584,
+        "p95_ns": 1090416
+      },
+      {
+        "arm": "mlp-fp16-batch-q8",
+        "start_ns": 2666934264822291,
+        "end_ns": 2666935765013000,
+        "calls": 1418,
+        "p50_ns": 1057041,
+        "p95_ns": 1075041
+      },
+      {
+        "arm": "mlp-fp16-width-q8",
+        "start_ns": 2666936765300791,
+        "end_ns": 2666938265482041,
+        "calls": 1401,
+        "p50_ns": 1070291,
+        "p95_ns": 1088584
+      },
+      {
+        "arm": "mlp-fp16-batch-q8",
+        "start_ns": 2666939265588791,
+        "end_ns": 2666940766304750,
+        "calls": 1407,
+        "p50_ns": 1066250,
+        "p95_ns": 1087750
+      },
+      {
+        "arm": "mlp-fp16-batch-q8",
+        "start_ns": 2666941766610666,
+        "end_ns": 2666943267392708,
+        "calls": 1416,
+        "p50_ns": 1057916,
+        "p95_ns": 1082917
+      },
+      {
+        "arm": "mlp-fp16-width-q8",
+        "start_ns": 2666944267982916,
+        "end_ns": 2666945768033541,
+        "calls": 1397,
+        "p50_ns": 1073458,
+        "p95_ns": 1090500
+      },
+      {
+        "arm": "mlp-w4-width-q8",
+        "start_ns": 2666946768123500,
+        "end_ns": 2666948268732166,
+        "calls": 2435,
+        "p50_ns": 614542,
+        "p95_ns": 636917
+      },
+      {
+        "arm": "mlp-w4-batch-q8",
+        "start_ns": 2666949269137875,
+        "end_ns": 2666950769750125,
+        "calls": 2383,
+        "p50_ns": 629584,
+        "p95_ns": 643291
+      },
+      {
+        "arm": "mlp-w4-batch-q8",
+        "start_ns": 2666951770385583,
+        "end_ns": 2666953270848416,
+        "calls": 2418,
+        "p50_ns": 618209,
+        "p95_ns": 645375
+      },
+      {
+        "arm": "mlp-w4-width-q8",
+        "start_ns": 2666954271392125,
+        "end_ns": 2666955771718083,
+        "calls": 2344,
+        "p50_ns": 630042,
+        "p95_ns": 724125
+      },
+      {
+        "arm": "mlp-fp16-width-q64",
+        "start_ns": 2666956772446041,
+        "end_ns": 2666958272477125,
+        "calls": 1349,
+        "p50_ns": 1112375,
+        "p95_ns": 1128375
+      },
+      {
+        "arm": "mlp-fp16-batch-q64",
+        "start_ns": 2666959272897625,
+        "end_ns": 2666960774573291,
+        "calls": 861,
+        "p50_ns": 1744000,
+        "p95_ns": 1761209
+      },
+      {
+        "arm": "mlp-fp16-batch-q64",
+        "start_ns": 2666961774982708,
+        "end_ns": 2666963276179916,
+        "calls": 854,
+        "p50_ns": 1759209,
+        "p95_ns": 1774333
+      },
+      {
+        "arm": "mlp-fp16-width-q64",
+        "start_ns": 2666964276322291,
+        "end_ns": 2666965776496333,
+        "calls": 1352,
+        "p50_ns": 1109833,
+        "p95_ns": 1127125
+      },
+      {
+        "arm": "mlp-w4-width-q64",
+        "start_ns": 2666966776988416,
+        "end_ns": 2666968277531500,
+        "calls": 2407,
+        "p50_ns": 624250,
+        "p95_ns": 640833
+      },
+      {
+        "arm": "mlp-w4-batch-q64",
+        "start_ns": 2666969278892166,
+        "end_ns": 2666970780105625,
+        "calls": 1162,
+        "p50_ns": 1292541,
+        "p95_ns": 1312125
+      },
+      {
+        "arm": "mlp-w4-batch-q64",
+        "start_ns": 2666971780680916,
+        "end_ns": 2666973281317291,
+        "calls": 1164,
+        "p50_ns": 1290834,
+        "p95_ns": 1309083
+      },
+      {
+        "arm": "mlp-w4-width-q64",
+        "start_ns": 2666974281918708,
+        "end_ns": 2666975782119500,
+        "calls": 2423,
+        "p50_ns": 620250,
+        "p95_ns": 639375
+      }
+    ]
+  },
+  {
+    "name": "attention-long-1",
+    "macOS_build": "26B131",
+    "load_average_start": [
+      2.3984375,
+      2.5458984375,
+      3.1064453125
+    ],
+    "validation_messages": [],
+    "arms": [
+      {
+        "name": "att-apple-c1280-q64",
+        "input_shapes": [
+          [
+            1,
+            4096,
+            1,
+            64
+          ],
+          [
+            1,
+            1024,
+            1,
+            1280
+          ],
+          [
+            1,
+            1024,
+            1,
+            1280
+          ],
+          [
+            1,
+            1280,
+            1,
+            64
+          ]
+        ],
+        "output_shape": [
+          1,
+          4096,
+          1,
+          64
+        ],
+        "calls": 20,
+        "ane_requests": 20,
+        "relative_l2": 0.004135606754481954,
+        "repeat_identical": true,
+        "load_s": 0.026619667
+      },
+      {
+        "name": "att-row-c1280-q64",
+        "input_shapes": [
+          [
+            1,
+            4096,
+            1,
+            64
+          ],
+          [
+            1,
+            1024,
+            1,
+            1280
+          ],
+          [
+            1,
+            1024,
+            1,
+            1280
+          ],
+          [
+            1,
+            1280,
+            1,
+            64
+          ]
+        ],
+        "output_shape": [
+          1,
+          4096,
+          1,
+          64
+        ],
+        "calls": 20,
+        "ane_requests": 20,
+        "relative_l2": 0.00418326194672512,
+        "repeat_identical": true,
+        "load_s": 0.008317125
+      },
+      {
+        "name": "att-blocked-c1280-q64",
+        "input_shapes": [
+          [
+            1,
+            4096,
+            1,
+            64
+          ],
+          [
+            1,
+            1024,
+            1,
+            1280
+          ],
+          [
+            1,
+            1024,
+            1,
+            1280
+          ],
+          [
+            1,
+            1280,
+            1,
+            64
+          ]
+        ],
+        "output_shape": [
+          1,
+          4096,
+          1,
+          64
+        ],
+        "calls": 20,
+        "ane_requests": 20,
+        "relative_l2": 0.006051659720099959,
+        "repeat_identical": true,
+        "load_s": 0.008690334
+      },
+      {
+        "name": "att-apple-c4352-q64",
+        "input_shapes": [
+          [
+            1,
+            4096,
+            1,
+            64
+          ],
+          [
+            1,
+            1024,
+            1,
+            4352
+          ],
+          [
+            1,
+            1024,
+            1,
+            4352
+          ],
+          [
+            1,
+            4352,
+            1,
+            64
+          ]
+        ],
+        "output_shape": [
+          1,
+          4096,
+          1,
+          64
+        ],
+        "calls": 20,
+        "ane_requests": 20,
+        "relative_l2": 0.015048296465598812,
+        "repeat_identical": true,
+        "load_s": 0.007440666
+      },
+      {
+        "name": "att-row-c4352-q64",
+        "input_shapes": [
+          [
+            1,
+            4096,
+            1,
+            64
+          ],
+          [
+            1,
+            1024,
+            1,
+            4352
+          ],
+          [
+            1,
+            1024,
+            1,
+            4352
+          ],
+          [
+            1,
+            4352,
+            1,
+            64
+          ]
+        ],
+        "output_shape": [
+          1,
+          4096,
+          1,
+          64
+        ],
+        "calls": 20,
+        "ane_requests": 20,
+        "relative_l2": 0.015074756530507147,
+        "repeat_identical": true,
+        "load_s": 0.008235958
+      },
+      {
+        "name": "att-blocked-c4352-q64",
+        "input_shapes": [
+          [
+            1,
+            4096,
+            1,
+            64
+          ],
+          [
+            1,
+            1024,
+            1,
+            4352
+          ],
+          [
+            1,
+            1024,
+            1,
+            4352
+          ],
+          [
+            1,
+            4352,
+            1,
+            64
+          ]
+        ],
+        "output_shape": [
+          1,
+          4096,
+          1,
+          64
+        ],
+        "calls": 20,
+        "ane_requests": 20,
+        "relative_l2": 0.008315380567910285,
+        "repeat_identical": true,
+        "load_s": 0.009128875
+      },
+      {
+        "name": "att-apple-c8448-q64",
+        "input_shapes": [
+          [
+            1,
+            4096,
+            1,
+            64
+          ],
+          [
+            1,
+            1024,
+            1,
+            8448
+          ],
+          [
+            1,
+            1024,
+            1,
+            8448
+          ],
+          [
+            1,
+            8448,
+            1,
+            64
+          ]
+        ],
+        "output_shape": [
+          1,
+          4096,
+          1,
+          64
+        ],
+        "calls": 20,
+        "ane_requests": 20,
+        "relative_l2": 0.028681754845330025,
+        "repeat_identical": true,
+        "load_s": 0.007610916
+      },
+      {
+        "name": "att-row-c8448-q64",
+        "input_shapes": [
+          [
+            1,
+            4096,
+            1,
+            64
+          ],
+          [
+            1,
+            1024,
+            1,
+            8448
+          ],
+          [
+            1,
+            1024,
+            1,
+            8448
+          ],
+          [
+            1,
+            8448,
+            1,
+            64
+          ]
+        ],
+        "output_shape": [
+          1,
+          4096,
+          1,
+          64
+        ],
+        "calls": 20,
+        "ane_requests": 20,
+        "relative_l2": 0.028684200712186858,
+        "repeat_identical": true,
+        "load_s": 0.006637291
+      },
+      {
+        "name": "att-blocked-c8448-q64",
+        "input_shapes": [
+          [
+            1,
+            4096,
+            1,
+            64
+          ],
+          [
+            1,
+            1024,
+            1,
+            8448
+          ],
+          [
+            1,
+            1024,
+            1,
+            8448
+          ],
+          [
+            1,
+            8448,
+            1,
+            64
+          ]
+        ],
+        "output_shape": [
+          1,
+          4096,
+          1,
+          64
+        ],
+        "calls": 20,
+        "ane_requests": 20,
+        "relative_l2": 0.009533376387532072,
+        "repeat_identical": true,
+        "load_s": 0.008245584
+      },
+      {
+        "name": "att-apple-c16640-q64",
+        "input_shapes": [
+          [
+            1,
+            4096,
+            1,
+            64
+          ],
+          [
+            1,
+            1024,
+            1,
+            16640
+          ],
+          [
+            1,
+            1024,
+            1,
+            16640
+          ],
+          [
+            1,
+            16640,
+            1,
+            64
+          ]
+        ],
+        "output_shape": [
+          1,
+          4096,
+          1,
+          64
+        ],
+        "calls": 20,
+        "ane_requests": 20,
+        "relative_l2": 0.052042935665288524,
+        "repeat_identical": true,
+        "load_s": 0.008301833
+      },
+      {
+        "name": "att-row-c16640-q64",
+        "input_shapes": [
+          [
+            1,
+            4096,
+            1,
+            64
+          ],
+          [
+            1,
+            1024,
+            1,
+            16640
+          ],
+          [
+            1,
+            1024,
+            1,
+            16640
+          ],
+          [
+            1,
+            16640,
+            1,
+            64
+          ]
+        ],
+        "output_shape": [
+          1,
+          4096,
+          1,
+          64
+        ],
+        "calls": 20,
+        "ane_requests": 20,
+        "relative_l2": 0.05206271469580314,
+        "repeat_identical": true,
+        "load_s": 0.009513458
+      },
+      {
+        "name": "att-blocked-c16640-q64",
+        "input_shapes": [
+          [
+            1,
+            4096,
+            1,
+            64
+          ],
+          [
+            1,
+            1024,
+            1,
+            16640
+          ],
+          [
+            1,
+            1024,
+            1,
+            16640
+          ],
+          [
+            1,
+            16640,
+            1,
+            64
+          ]
+        ],
+        "output_shape": [
+          1,
+          4096,
+          1,
+          64
+        ],
+        "calls": 20,
+        "ane_requests": 20,
+        "relative_l2": 0.010626993588412082,
+        "repeat_identical": true,
+        "load_s": 0.008177
+      },
+      {
+        "name": "att-apple-c1280-q8",
+        "input_shapes": [
+          [
+            1,
+            4096,
+            1,
+            8
+          ],
+          [
+            1,
+            1024,
+            1,
+            1280
+          ],
+          [
+            1,
+            1024,
+            1,
+            1280
+          ],
+          [
+            1,
+            1280,
+            1,
+            8
+          ]
+        ],
+        "output_shape": [
+          1,
+          4096,
+          1,
+          8
+        ],
+        "calls": 20,
+        "ane_requests": 20,
+        "relative_l2": 0.004108756326573385,
+        "repeat_identical": true,
+        "load_s": 0.004624833
+      },
+      {
+        "name": "att-row-c1280-q8",
+        "input_shapes": [
+          [
+            1,
+            4096,
+            1,
+            8
+          ],
+          [
+            1,
+            1024,
+            1,
+            1280
+          ],
+          [
+            1,
+            1024,
+            1,
+            1280
+          ],
+          [
+            1,
+            1280,
+            1,
+            8
+          ]
+        ],
+        "output_shape": [
+          1,
+          4096,
+          1,
+          8
+        ],
+        "calls": 20,
+        "ane_requests": 20,
+        "relative_l2": 0.004151638279651641,
+        "repeat_identical": true,
+        "load_s": 0.007946541
+      },
+      {
+        "name": "att-blocked-c1280-q8",
+        "input_shapes": [
+          [
+            1,
+            4096,
+            1,
+            8
+          ],
+          [
+            1,
+            1024,
+            1,
+            1280
+          ],
+          [
+            1,
+            1024,
+            1,
+            1280
+          ],
+          [
+            1,
+            1280,
+            1,
+            8
+          ]
+        ],
+        "output_shape": [
+          1,
+          4096,
+          1,
+          8
+        ],
+        "calls": 20,
+        "ane_requests": 20,
+        "relative_l2": 0.006266177413352756,
+        "repeat_identical": true,
+        "load_s": 0.006201542
+      },
+      {
+        "name": "att-apple-c4352-q8",
+        "input_shapes": [
+          [
+            1,
+            4096,
+            1,
+            8
+          ],
+          [
+            1,
+            1024,
+            1,
+            4352
+          ],
+          [
+            1,
+            1024,
+            1,
+            4352
+          ],
+          [
+            1,
+            4352,
+            1,
+            8
+          ]
+        ],
+        "output_shape": [
+          1,
+          4096,
+          1,
+          8
+        ],
+        "calls": 20,
+        "ane_requests": 20,
+        "relative_l2": 0.01502925102333262,
+        "repeat_identical": true,
+        "load_s": 0.008069542
+      },
+      {
+        "name": "att-row-c4352-q8",
+        "input_shapes": [
+          [
+            1,
+            4096,
+            1,
+            8
+          ],
+          [
+            1,
+            1024,
+            1,
+            4352
+          ],
+          [
+            1,
+            1024,
+            1,
+            4352
+          ],
+          [
+            1,
+            4352,
+            1,
+            8
+          ]
+        ],
+        "output_shape": [
+          1,
+          4096,
+          1,
+          8
+        ],
+        "calls": 20,
+        "ane_requests": 20,
+        "relative_l2": 0.015028023419841495,
+        "repeat_identical": true,
+        "load_s": 0.007555958
+      },
+      {
+        "name": "att-blocked-c4352-q8",
+        "input_shapes": [
+          [
+            1,
+            4096,
+            1,
+            8
+          ],
+          [
+            1,
+            1024,
+            1,
+            4352
+          ],
+          [
+            1,
+            1024,
+            1,
+            4352
+          ],
+          [
+            1,
+            4352,
+            1,
+            8
+          ]
+        ],
+        "output_shape": [
+          1,
+          4096,
+          1,
+          8
+        ],
+        "calls": 20,
+        "ane_requests": 20,
+        "relative_l2": 0.008168950850724626,
+        "repeat_identical": true,
+        "load_s": 0.008784917
+      },
+      {
+        "name": "att-apple-c8448-q8",
+        "input_shapes": [
+          [
+            1,
+            4096,
+            1,
+            8
+          ],
+          [
+            1,
+            1024,
+            1,
+            8448
+          ],
+          [
+            1,
+            1024,
+            1,
+            8448
+          ],
+          [
+            1,
+            8448,
+            1,
+            8
+          ]
+        ],
+        "output_shape": [
+          1,
+          4096,
+          1,
+          8
+        ],
+        "calls": 20,
+        "ane_requests": 20,
+        "relative_l2": 0.02882015245809766,
+        "repeat_identical": true,
+        "load_s": 0.009831333
+      },
+      {
+        "name": "att-row-c8448-q8",
+        "input_shapes": [
+          [
+            1,
+            4096,
+            1,
+            8
+          ],
+          [
+            1,
+            1024,
+            1,
+            8448
+          ],
+          [
+            1,
+            1024,
+            1,
+            8448
+          ],
+          [
+            1,
+            8448,
+            1,
+            8
+          ]
+        ],
+        "output_shape": [
+          1,
+          4096,
+          1,
+          8
+        ],
+        "calls": 20,
+        "ane_requests": 20,
+        "relative_l2": 0.028807365578337574,
+        "repeat_identical": true,
+        "load_s": 0.008380917
+      },
+      {
+        "name": "att-blocked-c8448-q8",
+        "input_shapes": [
+          [
+            1,
+            4096,
+            1,
+            8
+          ],
+          [
+            1,
+            1024,
+            1,
+            8448
+          ],
+          [
+            1,
+            1024,
+            1,
+            8448
+          ],
+          [
+            1,
+            8448,
+            1,
+            8
+          ]
+        ],
+        "output_shape": [
+          1,
+          4096,
+          1,
+          8
+        ],
+        "calls": 20,
+        "ane_requests": 20,
+        "relative_l2": 0.009701684250828521,
+        "repeat_identical": true,
+        "load_s": 0.007658708
+      },
+      {
+        "name": "att-apple-c16640-q8",
+        "input_shapes": [
+          [
+            1,
+            4096,
+            1,
+            8
+          ],
+          [
+            1,
+            1024,
+            1,
+            16640
+          ],
+          [
+            1,
+            1024,
+            1,
+            16640
+          ],
+          [
+            1,
+            16640,
+            1,
+            8
+          ]
+        ],
+        "output_shape": [
+          1,
+          4096,
+          1,
+          8
+        ],
+        "calls": 20,
+        "ane_requests": 20,
+        "relative_l2": 0.05184607570756574,
+        "repeat_identical": true,
+        "load_s": 0.003937917
+      },
+      {
+        "name": "att-row-c16640-q8",
+        "input_shapes": [
+          [
+            1,
+            4096,
+            1,
+            8
+          ],
+          [
+            1,
+            1024,
+            1,
+            16640
+          ],
+          [
+            1,
+            1024,
+            1,
+            16640
+          ],
+          [
+            1,
+            16640,
+            1,
+            8
+          ]
+        ],
+        "output_shape": [
+          1,
+          4096,
+          1,
+          8
+        ],
+        "calls": 20,
+        "ane_requests": 20,
+        "relative_l2": 0.05184128798742843,
+        "repeat_identical": true,
+        "load_s": 0.008958666
+      },
+      {
+        "name": "att-blocked-c16640-q8",
+        "input_shapes": [
+          [
+            1,
+            4096,
+            1,
+            8
+          ],
+          [
+            1,
+            1024,
+            1,
+            16640
+          ],
+          [
+            1,
+            1024,
+            1,
+            16640
+          ],
+          [
+            1,
+            16640,
+            1,
+            8
+          ]
+        ],
+        "output_shape": [
+          1,
+          4096,
+          1,
+          8
+        ],
+        "calls": 20,
+        "ane_requests": 20,
+        "relative_l2": 0.01087503278041953,
+        "repeat_identical": true,
+        "load_s": 0.006451208
+      }
+    ],
+    "discard_s": 0.5,
+    "block_s": 1.5,
+    "schedule": [
+      "att-apple-c1280-q64",
+      "att-row-c1280-q64",
+      "att-blocked-c1280-q64",
+      "att-blocked-c1280-q64",
+      "att-row-c1280-q64",
+      "att-apple-c1280-q64",
+      "att-apple-c4352-q64",
+      "att-row-c4352-q64",
+      "att-blocked-c4352-q64",
+      "att-blocked-c4352-q64",
+      "att-row-c4352-q64",
+      "att-apple-c4352-q64",
+      "att-apple-c8448-q64",
+      "att-row-c8448-q64",
+      "att-blocked-c8448-q64",
+      "att-blocked-c8448-q64",
+      "att-row-c8448-q64",
+      "att-apple-c8448-q64",
+      "att-apple-c16640-q64",
+      "att-row-c16640-q64",
+      "att-blocked-c16640-q64",
+      "att-blocked-c16640-q64",
+      "att-row-c16640-q64",
+      "att-apple-c16640-q64",
+      "att-apple-c1280-q8",
+      "att-row-c1280-q8",
+      "att-blocked-c1280-q8",
+      "att-blocked-c1280-q8",
+      "att-row-c1280-q8",
+      "att-apple-c1280-q8",
+      "att-apple-c4352-q8",
+      "att-row-c4352-q8",
+      "att-blocked-c4352-q8",
+      "att-blocked-c4352-q8",
+      "att-row-c4352-q8",
+      "att-apple-c4352-q8",
+      "att-apple-c8448-q8",
+      "att-row-c8448-q8",
+      "att-blocked-c8448-q8",
+      "att-blocked-c8448-q8",
+      "att-row-c8448-q8",
+      "att-apple-c8448-q8",
+      "att-apple-c16640-q8",
+      "att-row-c16640-q8",
+      "att-blocked-c16640-q8",
+      "att-blocked-c16640-q8",
+      "att-row-c16640-q8",
+      "att-apple-c16640-q8",
+      "att-blocked-c16640-q8",
+      "att-row-c16640-q8",
+      "att-apple-c16640-q8",
+      "att-apple-c16640-q8",
+      "att-row-c16640-q8",
+      "att-blocked-c16640-q8",
+      "att-blocked-c8448-q8",
+      "att-row-c8448-q8",
+      "att-apple-c8448-q8",
+      "att-apple-c8448-q8",
+      "att-row-c8448-q8",
+      "att-blocked-c8448-q8",
+      "att-blocked-c4352-q8",
+      "att-row-c4352-q8",
+      "att-apple-c4352-q8",
+      "att-apple-c4352-q8",
+      "att-row-c4352-q8",
+      "att-blocked-c4352-q8",
+      "att-blocked-c1280-q8",
+      "att-row-c1280-q8",
+      "att-apple-c1280-q8",
+      "att-apple-c1280-q8",
+      "att-row-c1280-q8",
+      "att-blocked-c1280-q8",
+      "att-blocked-c16640-q64",
+      "att-row-c16640-q64",
+      "att-apple-c16640-q64",
+      "att-apple-c16640-q64",
+      "att-row-c16640-q64",
+      "att-blocked-c16640-q64",
+      "att-blocked-c8448-q64",
+      "att-row-c8448-q64",
+      "att-apple-c8448-q64",
+      "att-apple-c8448-q64",
+      "att-row-c8448-q64",
+      "att-blocked-c8448-q64",
+      "att-blocked-c4352-q64",
+      "att-row-c4352-q64",
+      "att-apple-c4352-q64",
+      "att-apple-c4352-q64",
+      "att-row-c4352-q64",
+      "att-blocked-c4352-q64",
+      "att-blocked-c1280-q64",
+      "att-row-c1280-q64",
+      "att-apple-c1280-q64",
+      "att-apple-c1280-q64",
+      "att-row-c1280-q64",
+      "att-blocked-c1280-q64",
+      "att-apple-c1280-q64",
+      "att-row-c1280-q64",
+      "att-blocked-c1280-q64",
+      "att-blocked-c1280-q64",
+      "att-row-c1280-q64",
+      "att-apple-c1280-q64",
+      "att-apple-c4352-q64",
+      "att-row-c4352-q64",
+      "att-blocked-c4352-q64",
+      "att-blocked-c4352-q64",
+      "att-row-c4352-q64",
+      "att-apple-c4352-q64",
+      "att-apple-c8448-q64",
+      "att-row-c8448-q64",
+      "att-blocked-c8448-q64",
+      "att-blocked-c8448-q64",
+      "att-row-c8448-q64",
+      "att-apple-c8448-q64",
+      "att-apple-c16640-q64",
+      "att-row-c16640-q64",
+      "att-blocked-c16640-q64",
+      "att-blocked-c16640-q64",
+      "att-row-c16640-q64",
+      "att-apple-c16640-q64",
+      "att-apple-c1280-q8",
+      "att-row-c1280-q8",
+      "att-blocked-c1280-q8",
+      "att-blocked-c1280-q8",
+      "att-row-c1280-q8",
+      "att-apple-c1280-q8",
+      "att-apple-c4352-q8",
+      "att-row-c4352-q8",
+      "att-blocked-c4352-q8",
+      "att-blocked-c4352-q8",
+      "att-row-c4352-q8",
+      "att-apple-c4352-q8",
+      "att-apple-c8448-q8",
+      "att-row-c8448-q8",
+      "att-blocked-c8448-q8",
+      "att-blocked-c8448-q8",
+      "att-row-c8448-q8",
+      "att-apple-c8448-q8",
+      "att-apple-c16640-q8",
+      "att-row-c16640-q8",
+      "att-blocked-c16640-q8",
+      "att-blocked-c16640-q8",
+      "att-row-c16640-q8",
+      "att-apple-c16640-q8"
+    ],
+    "blocks": [
+      {
+        "arm": "att-apple-c1280-q64",
+        "start_ns": 2667447063881000,
+        "end_ns": 2667448564298291,
+        "calls": 2355,
+        "p50_ns": 637458,
+        "p95_ns": 650833
+      },
+      {
+        "arm": "att-row-c1280-q64",
+        "start_ns": 2667449064549625,
+        "end_ns": 2667450564696500,
+        "calls": 1875,
+        "p50_ns": 801250,
+        "p95_ns": 814209
+      },
+      {
+        "arm": "att-blocked-c1280-q64",
+        "start_ns": 2667451065334875,
+        "end_ns": 2667452565911625,
+        "calls": 1838,
+        "p50_ns": 814625,
+        "p95_ns": 838416
+      },
+      {
+        "arm": "att-blocked-c1280-q64",
+        "start_ns": 2667453066412916,
+        "end_ns": 2667454566599708,
+        "calls": 1859,
+        "p50_ns": 808583,
+        "p95_ns": 825791
+      },
+      {
+        "arm": "att-row-c1280-q64",
+        "start_ns": 2667455067296833,
+        "end_ns": 2667456567945208,
+        "calls": 1872,
+        "p50_ns": 802958,
+        "p95_ns": 821708
+      },
+      {
+        "arm": "att-apple-c1280-q64",
+        "start_ns": 2667457068237291,
+        "end_ns": 2667458568868958,
+        "calls": 2345,
+        "p50_ns": 636958,
+        "p95_ns": 667417
+      },
+      {
+        "arm": "att-apple-c4352-q64",
+        "start_ns": 2667459070747416,
+        "end_ns": 2667460572037666,
+        "calls": 780,
+        "p50_ns": 1913000,
+        "p95_ns": 2013334
+      },
+      {
+        "arm": "att-row-c4352-q64",
+        "start_ns": 2667461072148083,
+        "end_ns": 2667462573029083,
+        "calls": 581,
+        "p50_ns": 2575500,
+        "p95_ns": 2659000
+      },
+      {
+        "arm": "att-blocked-c4352-q64",
+        "start_ns": 2667463073412208,
+        "end_ns": 2667464573497208,
+        "calls": 573,
+        "p50_ns": 2617666,
+        "p95_ns": 2649375
+      },
+      {
+        "arm": "att-blocked-c4352-q64",
+        "start_ns": 2667465073911833,
+        "end_ns": 2667466575542833,
+        "calls": 561,
+        "p50_ns": 2670541,
+        "p95_ns": 2741541
+      },
+      {
+        "arm": "att-row-c4352-q64",
+        "start_ns": 2667467076766250,
+        "end_ns": 2667468577097000,
+        "calls": 582,
+        "p50_ns": 2577333,
+        "p95_ns": 2606208
+      },
+      {
+        "arm": "att-apple-c4352-q64",
+        "start_ns": 2667469077760333,
+        "end_ns": 2667470578381833,
+        "calls": 781,
+        "p50_ns": 1912667,
+        "p95_ns": 1980917
+      },
+      {
+        "arm": "att-apple-c8448-q64",
+        "start_ns": 2667471081791583,
+        "end_ns": 2667472583570916,
+        "calls": 347,
+        "p50_ns": 4319250,
+        "p95_ns": 4394250
+      },
+      {
+        "arm": "att-row-c8448-q64",
+        "start_ns": 2667473087485416,
+        "end_ns": 2667474587750500,
+        "calls": 284,
+        "p50_ns": 5274750,
+        "p95_ns": 5356292
+      },
+      {
+        "arm": "att-blocked-c8448-q64",
+        "start_ns": 2667475090752583,
+        "end_ns": 2667476593105166,
+        "calls": 297,
+        "p50_ns": 5057083,
+        "p95_ns": 5101417
+      },
+      {
+        "arm": "att-blocked-c8448-q64",
+        "start_ns": 2667477096218833,
+        "end_ns": 2667478600860625,
+        "calls": 296,
+        "p50_ns": 5073583,
+        "p95_ns": 5153500
+      },
+      {
+        "arm": "att-row-c8448-q64",
+        "start_ns": 2667479104967416,
+        "end_ns": 2667480609547791,
+        "calls": 285,
+        "p50_ns": 5273542,
+        "p95_ns": 5346791
+      },
+      {
+        "arm": "att-apple-c8448-q64",
+        "start_ns": 2667481113013166,
+        "end_ns": 2667482615079041,
+        "calls": 344,
+        "p50_ns": 4355375,
+        "p95_ns": 4452833
+      },
+      {
+        "arm": "att-apple-c16640-q64",
+        "start_ns": 2667483115554083,
+        "end_ns": 2667484626509708,
+        "calls": 97,
+        "p50_ns": 15568459,
+        "p95_ns": 15673250
+      },
+      {
+        "arm": "att-row-c16640-q64",
+        "start_ns": 2667485131391958,
+        "end_ns": 2667486636526625,
+        "calls": 111,
+        "p50_ns": 13553542,
+        "p95_ns": 13639750
+      },
+      {
+        "arm": "att-blocked-c16640-q64",
+        "start_ns": 2667487140589958,
+        "end_ns": 2667488645151166,
+        "calls": 153,
+        "p50_ns": 9832667,
+        "p95_ns": 9886416
+      },
+      {
+        "arm": "att-blocked-c16640-q64",
+        "start_ns": 2667489145475583,
+        "end_ns": 2667490648660708,
+        "calls": 153,
+        "p50_ns": 9818750,
+        "p95_ns": 9866459
+      },
+      {
+        "arm": "att-row-c16640-q64",
+        "start_ns": 2667491148987833,
+        "end_ns": 2667492650465166,
+        "calls": 111,
+        "p50_ns": 13519917,
+        "p95_ns": 13589250
+      },
+      {
+        "arm": "att-apple-c16640-q64",
+        "start_ns": 2667493161538375,
+        "end_ns": 2667494666326791,
+        "calls": 97,
+        "p50_ns": 15516125,
+        "p95_ns": 15578042
+      },
+      {
+        "arm": "att-apple-c1280-q8",
+        "start_ns": 2667495166547958,
+        "end_ns": 2667496667193250,
+        "calls": 2133,
+        "p50_ns": 701792,
+        "p95_ns": 774291
+      },
+      {
+        "arm": "att-row-c1280-q8",
+        "start_ns": 2667497167851958,
+        "end_ns": 2667498668084125,
+        "calls": 2350,
+        "p50_ns": 631875,
+        "p95_ns": 724917
+      },
+      {
+        "arm": "att-blocked-c1280-q8",
+        "start_ns": 2667499168574500,
+        "end_ns": 2667500668787000,
+        "calls": 2291,
+        "p50_ns": 658916,
+        "p95_ns": 738000
+      },
+      {
+        "arm": "att-blocked-c1280-q8",
+        "start_ns": 2667501168931583,
+        "end_ns": 2667502669458083,
+        "calls": 2199,
+        "p50_ns": 685791,
+        "p95_ns": 758375
+      },
+      {
+        "arm": "att-row-c1280-q8",
+        "start_ns": 2667503170037208,
+        "end_ns": 2667504670078125,
+        "calls": 2231,
+        "p50_ns": 673292,
+        "p95_ns": 744750
+      },
+      {
+        "arm": "att-apple-c1280-q8",
+        "start_ns": 2667505170217000,
+        "end_ns": 2667506670799333,
+        "calls": 2086,
+        "p50_ns": 718541,
+        "p95_ns": 785625
+      },
+      {
+        "arm": "att-apple-c4352-q8",
+        "start_ns": 2667507172054791,
+        "end_ns": 2667508672961833,
+        "calls": 1090,
+        "p50_ns": 1362500,
+        "p95_ns": 1501625
+      },
+      {
+        "arm": "att-row-c4352-q8",
+        "start_ns": 2667509173748083,
+        "end_ns": 2667510674652458,
+        "calls": 1500,
+        "p50_ns": 992417,
+        "p95_ns": 1089000
+      },
+      {
+        "arm": "att-blocked-c4352-q8",
+        "start_ns": 2667511174922250,
+        "end_ns": 2667512674945291,
+        "calls": 1474,
+        "p50_ns": 1010458,
+        "p95_ns": 1096375
+      },
+      {
+        "arm": "att-blocked-c4352-q8",
+        "start_ns": 2667513175634666,
+        "end_ns": 2667514676076041,
+        "calls": 1487,
+        "p50_ns": 1002833,
+        "p95_ns": 1085583
+      },
+      {
+        "arm": "att-row-c4352-q8",
+        "start_ns": 2667515176774291,
+        "end_ns": 2667516677515416,
+        "calls": 1527,
+        "p50_ns": 972750,
+        "p95_ns": 1062375
+      },
+      {
+        "arm": "att-apple-c4352-q8",
+        "start_ns": 2667517177947333,
+        "end_ns": 2667518677995125,
+        "calls": 1108,
+        "p50_ns": 1343208,
+        "p95_ns": 1413542
+      },
+      {
+        "arm": "att-apple-c8448-q8",
+        "start_ns": 2667519178632291,
+        "end_ns": 2667520679099541,
+        "calls": 610,
+        "p50_ns": 2448375,
+        "p95_ns": 2565375
+      },
+      {
+        "arm": "att-row-c8448-q8",
+        "start_ns": 2667521179558625,
+        "end_ns": 2667522680213875,
+        "calls": 931,
+        "p50_ns": 1583542,
+        "p95_ns": 1851125
+      },
+      {
+        "arm": "att-blocked-c8448-q8",
+        "start_ns": 2667523181703375,
+        "end_ns": 2667524682014500,
+        "calls": 982,
+        "p50_ns": 1505042,
+        "p95_ns": 1664417
+      },
+      {
+        "arm": "att-blocked-c8448-q8",
+        "start_ns": 2667525182676375,
+        "end_ns": 2667526683670000,
+        "calls": 1015,
+        "p50_ns": 1471375,
+        "p95_ns": 1540292
+      },
+      {
+        "arm": "att-row-c8448-q8",
+        "start_ns": 2667527183829500,
+        "end_ns": 2667528683904333,
+        "calls": 931,
+        "p50_ns": 1597833,
+        "p95_ns": 1728792
+      },
+      {
+        "arm": "att-apple-c8448-q8",
+        "start_ns": 2667529183987500,
+        "end_ns": 2667530684015500,
+        "calls": 602,
+        "p50_ns": 2477084,
+        "p95_ns": 2624791
+      },
+      {
+        "arm": "att-apple-c16640-q8",
+        "start_ns": 2667531187926125,
+        "end_ns": 2667532688103875,
+        "calls": 287,
+        "p50_ns": 5213750,
+        "p95_ns": 5335000
+      },
+      {
+        "arm": "att-row-c16640-q8",
+        "start_ns": 2667533189215041,
+        "end_ns": 2667534690910458,
+        "calls": 527,
+        "p50_ns": 2844833,
+        "p95_ns": 2907834
+      },
+      {
+        "arm": "att-blocked-c16640-q8",
+        "start_ns": 2667535191050500,
+        "end_ns": 2667536692129208,
+        "calls": 586,
+        "p50_ns": 2550541,
+        "p95_ns": 2636917
+      },
+      {
+        "arm": "att-blocked-c16640-q8",
+        "start_ns": 2667537193219125,
+        "end_ns": 2667538695278916,
+        "calls": 580,
+        "p50_ns": 2579583,
+        "p95_ns": 2738083
+      },
+      {
+        "arm": "att-row-c16640-q8",
+        "start_ns": 2667539195483541,
+        "end_ns": 2667540698014291,
+        "calls": 525,
+        "p50_ns": 2857625,
+        "p95_ns": 2917709
+      },
+      {
+        "arm": "att-apple-c16640-q8",
+        "start_ns": 2667541201443208,
+        "end_ns": 2667542702023375,
+        "calls": 286,
+        "p50_ns": 5253958,
+        "p95_ns": 5320625
+      },
+      {
+        "arm": "att-blocked-c16640-q8",
+        "start_ns": 2667543203699250,
+        "end_ns": 2667544704147166,
+        "calls": 587,
+        "p50_ns": 2562000,
+        "p95_ns": 2630250
+      },
+      {
+        "arm": "att-row-c16640-q8",
+        "start_ns": 2667545205557583,
+        "end_ns": 2667546706430041,
+        "calls": 525,
+        "p50_ns": 2857542,
+        "p95_ns": 2910875
+      },
+      {
+        "arm": "att-apple-c16640-q8",
+        "start_ns": 2667547210146541,
+        "end_ns": 2667548714422708,
+        "calls": 286,
+        "p50_ns": 5253541,
+        "p95_ns": 5331500
+      },
+      {
+        "arm": "att-apple-c16640-q8",
+        "start_ns": 2667549217277333,
+        "end_ns": 2667550717879166,
+        "calls": 285,
+        "p50_ns": 5262709,
+        "p95_ns": 5356334
+      },
+      {
+        "arm": "att-row-c16640-q8",
+        "start_ns": 2667551218135541,
+        "end_ns": 2667552718740500,
+        "calls": 525,
+        "p50_ns": 2853042,
+        "p95_ns": 2906333
+      },
+      {
+        "arm": "att-blocked-c16640-q8",
+        "start_ns": 2667553221109041,
+        "end_ns": 2667554723490333,
+        "calls": 582,
+        "p50_ns": 2577000,
+        "p95_ns": 2659292
+      },
+      {
+        "arm": "att-blocked-c8448-q8",
+        "start_ns": 2667555224044916,
+        "end_ns": 2667556725353333,
+        "calls": 987,
+        "p50_ns": 1497125,
+        "p95_ns": 1606417
+      },
+      {
+        "arm": "att-row-c8448-q8",
+        "start_ns": 2667557226663958,
+        "end_ns": 2667558727755083,
+        "calls": 924,
+        "p50_ns": 1624208,
+        "p95_ns": 1701667
+      },
+      {
+        "arm": "att-apple-c8448-q8",
+        "start_ns": 2667559229980291,
+        "end_ns": 2667560730812000,
+        "calls": 608,
+        "p50_ns": 2466417,
+        "p95_ns": 2551417
+      },
+      {
+        "arm": "att-apple-c8448-q8",
+        "start_ns": 2667561231159250,
+        "end_ns": 2667562733139708,
+        "calls": 606,
+        "p50_ns": 2468958,
+        "p95_ns": 2551584
+      },
+      {
+        "arm": "att-row-c8448-q8",
+        "start_ns": 2667563233584333,
+        "end_ns": 2667564734115750,
+        "calls": 948,
+        "p50_ns": 1580209,
+        "p95_ns": 1617458
+      },
+      {
+        "arm": "att-blocked-c8448-q8",
+        "start_ns": 2667565234840000,
+        "end_ns": 2667566734934333,
+        "calls": 991,
+        "p50_ns": 1497416,
+        "p95_ns": 1608792
+      },
+      {
+        "arm": "att-blocked-c4352-q8",
+        "start_ns": 2667567235403125,
+        "end_ns": 2667568736265291,
+        "calls": 1455,
+        "p50_ns": 1024083,
+        "p95_ns": 1122042
+      },
+      {
+        "arm": "att-row-c4352-q8",
+        "start_ns": 2667569236410541,
+        "end_ns": 2667570737423000,
+        "calls": 1468,
+        "p50_ns": 1003667,
+        "p95_ns": 1155584
+      },
+      {
+        "arm": "att-apple-c4352-q8",
+        "start_ns": 2667571238797416,
+        "end_ns": 2667572739585250,
+        "calls": 1086,
+        "p50_ns": 1367167,
+        "p95_ns": 1497708
+      },
+      {
+        "arm": "att-apple-c4352-q8",
+        "start_ns": 2667573239969666,
+        "end_ns": 2667574740425958,
+        "calls": 1082,
+        "p50_ns": 1366333,
+        "p95_ns": 1520542
+      },
+      {
+        "arm": "att-row-c4352-q8",
+        "start_ns": 2667575240705000,
+        "end_ns": 2667576741094458,
+        "calls": 1470,
+        "p50_ns": 1019042,
+        "p95_ns": 1099333
+      },
+      {
+        "arm": "att-blocked-c4352-q8",
+        "start_ns": 2667577242018708,
+        "end_ns": 2667578742682291,
+        "calls": 1450,
+        "p50_ns": 1033208,
+        "p95_ns": 1108250
+      },
+      {
+        "arm": "att-blocked-c1280-q8",
+        "start_ns": 2667579242950416,
+        "end_ns": 2667580743658500,
+        "calls": 2233,
+        "p50_ns": 672000,
+        "p95_ns": 767000
+      },
+      {
+        "arm": "att-row-c1280-q8",
+        "start_ns": 2667581243866041,
+        "end_ns": 2667582744516583,
+        "calls": 2271,
+        "p50_ns": 646042,
+        "p95_ns": 784583
+      },
+      {
+        "arm": "att-apple-c1280-q8",
+        "start_ns": 2667583244656625,
+        "end_ns": 2667584744821333,
+        "calls": 2065,
+        "p50_ns": 715041,
+        "p95_ns": 805542
+      },
+      {
+        "arm": "att-apple-c1280-q8",
+        "start_ns": 2667585244927041,
+        "end_ns": 2667586745461791,
+        "calls": 2059,
+        "p50_ns": 728542,
+        "p95_ns": 794875
+      },
+      {
+        "arm": "att-row-c1280-q8",
+        "start_ns": 2667587245705833,
+        "end_ns": 2667588746304291,
+        "calls": 2221,
+        "p50_ns": 674834,
+        "p95_ns": 766542
+      },
+      {
+        "arm": "att-blocked-c1280-q8",
+        "start_ns": 2667589246827416,
+        "end_ns": 2667590747037708,
+        "calls": 2212,
+        "p50_ns": 678833,
+        "p95_ns": 766375
+      },
+      {
+        "arm": "att-blocked-c16640-q64",
+        "start_ns": 2667591248712375,
+        "end_ns": 2667592752710958,
+        "calls": 153,
+        "p50_ns": 9804042,
+        "p95_ns": 10060417
+      },
+      {
+        "arm": "att-row-c16640-q64",
+        "start_ns": 2667593264860916,
+        "end_ns": 2667594765890583,
+        "calls": 112,
+        "p50_ns": 13362291,
+        "p95_ns": 13694542
+      },
+      {
+        "arm": "att-apple-c16640-q64",
+        "start_ns": 2667595277503500,
+        "end_ns": 2667596778531416,
+        "calls": 101,
+        "p50_ns": 14817875,
+        "p95_ns": 15083750
+      },
+      {
+        "arm": "att-apple-c16640-q64",
+        "start_ns": 2667597287367875,
+        "end_ns": 2667598796727750,
+        "calls": 101,
+        "p50_ns": 14928334,
+        "p95_ns": 15181042
+      },
+      {
+        "arm": "att-row-c16640-q64",
+        "start_ns": 2667599301842250,
+        "end_ns": 2667600810023083,
+        "calls": 113,
+        "p50_ns": 13278500,
+        "p95_ns": 13668083
+      },
+      {
+        "arm": "att-blocked-c16640-q64",
+        "start_ns": 2667601311614625,
+        "end_ns": 2667602813544416,
+        "calls": 153,
+        "p50_ns": 9769625,
+        "p95_ns": 10116208
+      },
+      {
+        "arm": "att-blocked-c8448-q64",
+        "start_ns": 2667603314429708,
+        "end_ns": 2667604818617375,
+        "calls": 298,
+        "p50_ns": 5028500,
+        "p95_ns": 5174458
+      },
+      {
+        "arm": "att-row-c8448-q64",
+        "start_ns": 2667605323213041,
+        "end_ns": 2667606824670250,
+        "calls": 287,
+        "p50_ns": 5224750,
+        "p95_ns": 5290709
+      },
+      {
+        "arm": "att-apple-c8448-q64",
+        "start_ns": 2667607326819791,
+        "end_ns": 2667608829207666,
+        "calls": 346,
+        "p50_ns": 4330042,
+        "p95_ns": 4447250
+      },
+      {
+        "arm": "att-apple-c8448-q64",
+        "start_ns": 2667609333161291,
+        "end_ns": 2667610834859416,
+        "calls": 346,
+        "p50_ns": 4329791,
+        "p95_ns": 4445125
+      },
+      {
+        "arm": "att-row-c8448-q64",
+        "start_ns": 2667611338538166,
+        "end_ns": 2667612843577416,
+        "calls": 288,
+        "p50_ns": 5220291,
+        "p95_ns": 5280833
+      },
+      {
+        "arm": "att-blocked-c8448-q64",
+        "start_ns": 2667613346226500,
+        "end_ns": 2667614850118500,
+        "calls": 298,
+        "p50_ns": 5024750,
+        "p95_ns": 5178208
+      },
+      {
+        "arm": "att-blocked-c4352-q64",
+        "start_ns": 2667615350461541,
+        "end_ns": 2667616851460666,
+        "calls": 571,
+        "p50_ns": 2626375,
+        "p95_ns": 2663083
+      },
+      {
+        "arm": "att-row-c4352-q64",
+        "start_ns": 2667617353045250,
+        "end_ns": 2667618854609500,
+        "calls": 588,
+        "p50_ns": 2541208,
+        "p95_ns": 2636292
+      },
+      {
+        "arm": "att-apple-c4352-q64",
+        "start_ns": 2667619355230291,
+        "end_ns": 2667620855724125,
+        "calls": 783,
+        "p50_ns": 1910458,
+        "p95_ns": 1958000
+      },
+      {
+        "arm": "att-apple-c4352-q64",
+        "start_ns": 2667621356399041,
+        "end_ns": 2667622857310208,
+        "calls": 785,
+        "p50_ns": 1911125,
+        "p95_ns": 1944083
+      },
+      {
+        "arm": "att-row-c4352-q64",
+        "start_ns": 2667623357390500,
+        "end_ns": 2667624858951333,
+        "calls": 579,
+        "p50_ns": 2570250,
+        "p95_ns": 2730333
+      },
+      {
+        "arm": "att-blocked-c4352-q64",
+        "start_ns": 2667625359132916,
+        "end_ns": 2667626861535750,
+        "calls": 568,
+        "p50_ns": 2638250,
+        "p95_ns": 2712750
+      },
+      {
+        "arm": "att-blocked-c1280-q64",
+        "start_ns": 2667627362060375,
+        "end_ns": 2667628862748500,
+        "calls": 1831,
+        "p50_ns": 817458,
+        "p95_ns": 847833
+      },
+      {
+        "arm": "att-row-c1280-q64",
+        "start_ns": 2667629363366666,
+        "end_ns": 2667630863439541,
+        "calls": 1887,
+        "p50_ns": 793125,
+        "p95_ns": 823125
+      },
+      {
+        "arm": "att-apple-c1280-q64",
+        "start_ns": 2667631363744833,
+        "end_ns": 2667632864300041,
+        "calls": 2322,
+        "p50_ns": 646750,
+        "p95_ns": 666542
+      },
+      {
+        "arm": "att-apple-c1280-q64",
+        "start_ns": 2667633364697708,
+        "end_ns": 2667634864930125,
+        "calls": 2333,
+        "p50_ns": 642917,
+        "p95_ns": 665625
+      },
+      {
+        "arm": "att-row-c1280-q64",
+        "start_ns": 2667635365503541,
+        "end_ns": 2667636865985916,
+        "calls": 1864,
+        "p50_ns": 805708,
+        "p95_ns": 825458
+      },
+      {
+        "arm": "att-blocked-c1280-q64",
+        "start_ns": 2667637366499750,
+        "end_ns": 2667638867095208,
+        "calls": 1833,
+        "p50_ns": 820000,
+        "p95_ns": 837958
+      },
+      {
+        "arm": "att-apple-c1280-q64",
+        "start_ns": 2667639367590333,
+        "end_ns": 2667640867626083,
+        "calls": 2329,
+        "p50_ns": 644041,
+        "p95_ns": 663250
+      },
+      {
+        "arm": "att-row-c1280-q64",
+        "start_ns": 2667641367919500,
+        "end_ns": 2667642868072333,
+        "calls": 1864,
+        "p50_ns": 806000,
+        "p95_ns": 825792
+      },
+      {
+        "arm": "att-blocked-c1280-q64",
+        "start_ns": 2667643368271958,
+        "end_ns": 2667644868996125,
+        "calls": 1845,
+        "p50_ns": 815250,
+        "p95_ns": 835584
+      },
+      {
+        "arm": "att-blocked-c1280-q64",
+        "start_ns": 2667645369617166,
+        "end_ns": 2667646870263750,
+        "calls": 1846,
+        "p50_ns": 814000,
+        "p95_ns": 835250
+      },
+      {
+        "arm": "att-row-c1280-q64",
+        "start_ns": 2667647371037083,
+        "end_ns": 2667648871185583,
+        "calls": 1855,
+        "p50_ns": 806042,
+        "p95_ns": 841792
+      },
+      {
+        "arm": "att-apple-c1280-q64",
+        "start_ns": 2667649371830333,
+        "end_ns": 2667650872392791,
+        "calls": 2303,
+        "p50_ns": 650250,
+        "p95_ns": 683250
+      },
+      {
+        "arm": "att-apple-c4352-q64",
+        "start_ns": 2667651372611958,
+        "end_ns": 2667652873875833,
+        "calls": 784,
+        "p50_ns": 1911667,
+        "p95_ns": 1971583
+      },
+      {
+        "arm": "att-row-c4352-q64",
+        "start_ns": 2667653374774416,
+        "end_ns": 2667654877221833,
+        "calls": 583,
+        "p50_ns": 2567708,
+        "p95_ns": 2648167
+      },
+      {
+        "arm": "att-blocked-c4352-q64",
+        "start_ns": 2667655379076916,
+        "end_ns": 2667656881437666,
+        "calls": 567,
+        "p50_ns": 2642209,
+        "p95_ns": 2705625
+      },
+      {
+        "arm": "att-blocked-c4352-q64",
+        "start_ns": 2667657382111583,
+        "end_ns": 2667658882670125,
+        "calls": 565,
+        "p50_ns": 2646208,
+        "p95_ns": 2716500
+      },
+      {
+        "arm": "att-row-c4352-q64",
+        "start_ns": 2667659384729250,
+        "end_ns": 2667660885563875,
+        "calls": 579,
+        "p50_ns": 2566500,
+        "p95_ns": 2779209
+      },
+      {
+        "arm": "att-apple-c4352-q64",
+        "start_ns": 2667661387160916,
+        "end_ns": 2667662887375000,
+        "calls": 781,
+        "p50_ns": 1918958,
+        "p95_ns": 1957709
+      },
+      {
+        "arm": "att-apple-c8448-q64",
+        "start_ns": 2667663387830916,
+        "end_ns": 2667664891285208,
+        "calls": 347,
+        "p50_ns": 4327708,
+        "p95_ns": 4409083
+      },
+      {
+        "arm": "att-row-c8448-q64",
+        "start_ns": 2667665395499541,
+        "end_ns": 2667666897307125,
+        "calls": 287,
+        "p50_ns": 5228333,
+        "p95_ns": 5296709
+      },
+      {
+        "arm": "att-blocked-c8448-q64",
+        "start_ns": 2667667398477708,
+        "end_ns": 2667668902121375,
+        "calls": 297,
+        "p50_ns": 5039083,
+        "p95_ns": 5193167
+      },
+      {
+        "arm": "att-blocked-c8448-q64",
+        "start_ns": 2667669405487250,
+        "end_ns": 2667670908729625,
+        "calls": 297,
+        "p50_ns": 5052791,
+        "p95_ns": 5151834
+      },
+      {
+        "arm": "att-row-c8448-q64",
+        "start_ns": 2667671412728458,
+        "end_ns": 2667672917047916,
+        "calls": 287,
+        "p50_ns": 5235333,
+        "p95_ns": 5328708
+      },
+      {
+        "arm": "att-apple-c8448-q64",
+        "start_ns": 2667673418740916,
+        "end_ns": 2667674921826125,
+        "calls": 345,
+        "p50_ns": 4348250,
+        "p95_ns": 4445667
+      },
+      {
+        "arm": "att-apple-c16640-q64",
+        "start_ns": 2667675434247250,
+        "end_ns": 2667676941899458,
+        "calls": 98,
+        "p50_ns": 15347875,
+        "p95_ns": 15528834
+      },
+      {
+        "arm": "att-row-c16640-q64",
+        "start_ns": 2667677448807208,
+        "end_ns": 2667678952418500,
+        "calls": 113,
+        "p50_ns": 13225708,
+        "p95_ns": 13632000
+      },
+      {
+        "arm": "att-blocked-c16640-q64",
+        "start_ns": 2667679454153291,
+        "end_ns": 2667680959386375,
+        "calls": 153,
+        "p50_ns": 9828792,
+        "p95_ns": 10045625
+      },
+      {
+        "arm": "att-blocked-c16640-q64",
+        "start_ns": 2667681465392625,
+        "end_ns": 2667682974007541,
+        "calls": 154,
+        "p50_ns": 9778584,
+        "p95_ns": 9936083
+      },
+      {
+        "arm": "att-row-c16640-q64",
+        "start_ns": 2667683482058666,
+        "end_ns": 2667684990125750,
+        "calls": 113,
+        "p50_ns": 13334792,
+        "p95_ns": 13573667
+      },
+      {
+        "arm": "att-apple-c16640-q64",
+        "start_ns": 2667685499392208,
+        "end_ns": 2667687013307708,
+        "calls": 98,
+        "p50_ns": 15431000,
+        "p95_ns": 15606250
+      },
+      {
+        "arm": "att-apple-c1280-q8",
+        "start_ns": 2667687513316958,
+        "end_ns": 2667689014030750,
+        "calls": 2059,
+        "p50_ns": 726625,
+        "p95_ns": 798542
+      },
+      {
+        "arm": "att-row-c1280-q8",
+        "start_ns": 2667689514537833,
+        "end_ns": 2667691014556416,
+        "calls": 2258,
+        "p50_ns": 670500,
+        "p95_ns": 745250
+      },
+      {
+        "arm": "att-blocked-c1280-q8",
+        "start_ns": 2667691514922583,
+        "end_ns": 2667693015339750,
+        "calls": 2194,
+        "p50_ns": 680167,
+        "p95_ns": 785250
+      },
+      {
+        "arm": "att-blocked-c1280-q8",
+        "start_ns": 2667693515678708,
+        "end_ns": 2667695016146750,
+        "calls": 2236,
+        "p50_ns": 671333,
+        "p95_ns": 757792
+      },
+      {
+        "arm": "att-row-c1280-q8",
+        "start_ns": 2667695516246916,
+        "end_ns": 2667697016455791,
+        "calls": 2255,
+        "p50_ns": 658334,
+        "p95_ns": 753042
+      },
+      {
+        "arm": "att-apple-c1280-q8",
+        "start_ns": 2667697517016541,
+        "end_ns": 2667699017261500,
+        "calls": 2081,
+        "p50_ns": 710833,
+        "p95_ns": 799792
+      },
+      {
+        "arm": "att-apple-c4352-q8",
+        "start_ns": 2667699518658750,
+        "end_ns": 2667701019511791,
+        "calls": 1091,
+        "p50_ns": 1366833,
+        "p95_ns": 1453834
+      },
+      {
+        "arm": "att-row-c4352-q8",
+        "start_ns": 2667701520433750,
+        "end_ns": 2667703021099666,
+        "calls": 1478,
+        "p50_ns": 1010209,
+        "p95_ns": 1110542
+      },
+      {
+        "arm": "att-blocked-c4352-q8",
+        "start_ns": 2667703521636458,
+        "end_ns": 2667705022604208,
+        "calls": 1454,
+        "p50_ns": 1025166,
+        "p95_ns": 1120375
+      },
+      {
+        "arm": "att-blocked-c4352-q8",
+        "start_ns": 2667705523752500,
+        "end_ns": 2667707024650083,
+        "calls": 1436,
+        "p50_ns": 1038833,
+        "p95_ns": 1125458
+      },
+      {
+        "arm": "att-row-c4352-q8",
+        "start_ns": 2667707525631875,
+        "end_ns": 2667709026248666,
+        "calls": 1487,
+        "p50_ns": 999500,
+        "p95_ns": 1105042
+      },
+      {
+        "arm": "att-apple-c4352-q8",
+        "start_ns": 2667709527260125,
+        "end_ns": 2667711028386208,
+        "calls": 1099,
+        "p50_ns": 1356583,
+        "p95_ns": 1450375
+      },
+      {
+        "arm": "att-apple-c8448-q8",
+        "start_ns": 2667711529597791,
+        "end_ns": 2667713030962500,
+        "calls": 603,
+        "p50_ns": 2478250,
+        "p95_ns": 2613875
+      },
+      {
+        "arm": "att-row-c8448-q8",
+        "start_ns": 2667713531164041,
+        "end_ns": 2667715031914083,
+        "calls": 932,
+        "p50_ns": 1597000,
+        "p95_ns": 1698958
+      },
+      {
+        "arm": "att-blocked-c8448-q8",
+        "start_ns": 2667715532101708,
+        "end_ns": 2667717033259375,
+        "calls": 972,
+        "p50_ns": 1540958,
+        "p95_ns": 1623667
+      },
+      {
+        "arm": "att-blocked-c8448-q8",
+        "start_ns": 2667717534797375,
+        "end_ns": 2667719036004791,
+        "calls": 967,
+        "p50_ns": 1551042,
+        "p95_ns": 1623000
+      },
+      {
+        "arm": "att-row-c8448-q8",
+        "start_ns": 2667719536502333,
+        "end_ns": 2667721037654750,
+        "calls": 923,
+        "p50_ns": 1619625,
+        "p95_ns": 1706625
+      },
+      {
+        "arm": "att-apple-c8448-q8",
+        "start_ns": 2667721538773000,
+        "end_ns": 2667723040902625,
+        "calls": 602,
+        "p50_ns": 2476291,
+        "p95_ns": 2645250
+      },
+      {
+        "arm": "att-apple-c16640-q8",
+        "start_ns": 2667723545389041,
+        "end_ns": 2667725047068666,
+        "calls": 287,
+        "p50_ns": 5217292,
+        "p95_ns": 5335875
+      },
+      {
+        "arm": "att-row-c16640-q8",
+        "start_ns": 2667725549343750,
+        "end_ns": 2667727050765291,
+        "calls": 523,
+        "p50_ns": 2864792,
+        "p95_ns": 2944833
+      },
+      {
+        "arm": "att-blocked-c16640-q8",
+        "start_ns": 2667727552986208,
+        "end_ns": 2667729054477291,
+        "calls": 588,
+        "p50_ns": 2542583,
+        "p95_ns": 2647875
+      },
+      {
+        "arm": "att-blocked-c16640-q8",
+        "start_ns": 2667729555692833,
+        "end_ns": 2667731056785166,
+        "calls": 575,
+        "p50_ns": 2611834,
+        "p95_ns": 2693584
+      },
+      {
+        "arm": "att-row-c16640-q8",
+        "start_ns": 2667731557097458,
+        "end_ns": 2667733057931666,
+        "calls": 516,
+        "p50_ns": 2900250,
+        "p95_ns": 3009917
+      },
+      {
+        "arm": "att-apple-c16640-q8",
+        "start_ns": 2667733558030750,
+        "end_ns": 2667735062090333,
+        "calls": 287,
+        "p50_ns": 5222625,
+        "p95_ns": 5350417
+      }
+    ]
+  },
+  {
+    "name": "attention-long-2",
+    "macOS_build": "26B131",
+    "load_average_start": [
+      2.021484375,
+      2.32861328125,
+      2.833984375
+    ],
+    "validation_messages": [],
+    "arms": [
+      {
+        "name": "att-apple-c16640-q8",
+        "input_shapes": [
+          [
+            1,
+            4096,
+            1,
+            8
+          ],
+          [
+            1,
+            1024,
+            1,
+            16640
+          ],
+          [
+            1,
+            1024,
+            1,
+            16640
+          ],
+          [
+            1,
+            16640,
+            1,
+            8
+          ]
+        ],
+        "output_shape": [
+          1,
+          4096,
+          1,
+          8
+        ],
+        "calls": 20,
+        "ane_requests": 20,
+        "relative_l2": 0.05184607570756574,
+        "repeat_identical": true,
+        "load_s": 0.050247041
+      },
+      {
+        "name": "att-row-c16640-q8",
+        "input_shapes": [
+          [
+            1,
+            4096,
+            1,
+            8
+          ],
+          [
+            1,
+            1024,
+            1,
+            16640
+          ],
+          [
+            1,
+            1024,
+            1,
+            16640
+          ],
+          [
+            1,
+            16640,
+            1,
+            8
+          ]
+        ],
+        "output_shape": [
+          1,
+          4096,
+          1,
+          8
+        ],
+        "calls": 20,
+        "ane_requests": 20,
+        "relative_l2": 0.05184128798742843,
+        "repeat_identical": true,
+        "load_s": 0.010994042
+      },
+      {
+        "name": "att-blocked-c16640-q8",
+        "input_shapes": [
+          [
+            1,
+            4096,
+            1,
+            8
+          ],
+          [
+            1,
+            1024,
+            1,
+            16640
+          ],
+          [
+            1,
+            1024,
+            1,
+            16640
+          ],
+          [
+            1,
+            16640,
+            1,
+            8
+          ]
+        ],
+        "output_shape": [
+          1,
+          4096,
+          1,
+          8
+        ],
+        "calls": 20,
+        "ane_requests": 20,
+        "relative_l2": 0.01087503278041953,
+        "repeat_identical": true,
+        "load_s": 0.008994541
+      },
+      {
+        "name": "att-apple-c8448-q8",
+        "input_shapes": [
+          [
+            1,
+            4096,
+            1,
+            8
+          ],
+          [
+            1,
+            1024,
+            1,
+            8448
+          ],
+          [
+            1,
+            1024,
+            1,
+            8448
+          ],
+          [
+            1,
+            8448,
+            1,
+            8
+          ]
+        ],
+        "output_shape": [
+          1,
+          4096,
+          1,
+          8
+        ],
+        "calls": 20,
+        "ane_requests": 20,
+        "relative_l2": 0.02882015245809766,
+        "repeat_identical": true,
+        "load_s": 0.011727791
+      },
+      {
+        "name": "att-row-c8448-q8",
+        "input_shapes": [
+          [
+            1,
+            4096,
+            1,
+            8
+          ],
+          [
+            1,
+            1024,
+            1,
+            8448
+          ],
+          [
+            1,
+            1024,
+            1,
+            8448
+          ],
+          [
+            1,
+            8448,
+            1,
+            8
+          ]
+        ],
+        "output_shape": [
+          1,
+          4096,
+          1,
+          8
+        ],
+        "calls": 20,
+        "ane_requests": 20,
+        "relative_l2": 0.028807365578337574,
+        "repeat_identical": true,
+        "load_s": 0.011230042
+      },
+      {
+        "name": "att-blocked-c8448-q8",
+        "input_shapes": [
+          [
+            1,
+            4096,
+            1,
+            8
+          ],
+          [
+            1,
+            1024,
+            1,
+            8448
+          ],
+          [
+            1,
+            1024,
+            1,
+            8448
+          ],
+          [
+            1,
+            8448,
+            1,
+            8
+          ]
+        ],
+        "output_shape": [
+          1,
+          4096,
+          1,
+          8
+        ],
+        "calls": 20,
+        "ane_requests": 20,
+        "relative_l2": 0.009701684250828521,
+        "repeat_identical": true,
+        "load_s": 0.008243292
+      },
+      {
+        "name": "att-apple-c4352-q8",
+        "input_shapes": [
+          [
+            1,
+            4096,
+            1,
+            8
+          ],
+          [
+            1,
+            1024,
+            1,
+            4352
+          ],
+          [
+            1,
+            1024,
+            1,
+            4352
+          ],
+          [
+            1,
+            4352,
+            1,
+            8
+          ]
+        ],
+        "output_shape": [
+          1,
+          4096,
+          1,
+          8
+        ],
+        "calls": 20,
+        "ane_requests": 20,
+        "relative_l2": 0.01502925102333262,
+        "repeat_identical": true,
+        "load_s": 0.011328042
+      },
+      {
+        "name": "att-row-c4352-q8",
+        "input_shapes": [
+          [
+            1,
+            4096,
+            1,
+            8
+          ],
+          [
+            1,
+            1024,
+            1,
+            4352
+          ],
+          [
+            1,
+            1024,
+            1,
+            4352
+          ],
+          [
+            1,
+            4352,
+            1,
+            8
+          ]
+        ],
+        "output_shape": [
+          1,
+          4096,
+          1,
+          8
+        ],
+        "calls": 20,
+        "ane_requests": 20,
+        "relative_l2": 0.015028023419841495,
+        "repeat_identical": true,
+        "load_s": 0.0114175
+      },
+      {
+        "name": "att-blocked-c4352-q8",
+        "input_shapes": [
+          [
+            1,
+            4096,
+            1,
+            8
+          ],
+          [
+            1,
+            1024,
+            1,
+            4352
+          ],
+          [
+            1,
+            1024,
+            1,
+            4352
+          ],
+          [
+            1,
+            4352,
+            1,
+            8
+          ]
+        ],
+        "output_shape": [
+          1,
+          4096,
+          1,
+          8
+        ],
+        "calls": 20,
+        "ane_requests": 20,
+        "relative_l2": 0.008168950850724626,
+        "repeat_identical": true,
+        "load_s": 0.006142583
+      },
+      {
+        "name": "att-apple-c1280-q8",
+        "input_shapes": [
+          [
+            1,
+            4096,
+            1,
+            8
+          ],
+          [
+            1,
+            1024,
+            1,
+            1280
+          ],
+          [
+            1,
+            1024,
+            1,
+            1280
+          ],
+          [
+            1,
+            1280,
+            1,
+            8
+          ]
+        ],
+        "output_shape": [
+          1,
+          4096,
+          1,
+          8
+        ],
+        "calls": 20,
+        "ane_requests": 20,
+        "relative_l2": 0.004108756326573385,
+        "repeat_identical": true,
+        "load_s": 0.010425875
+      },
+      {
+        "name": "att-row-c1280-q8",
+        "input_shapes": [
+          [
+            1,
+            4096,
+            1,
+            8
+          ],
+          [
+            1,
+            1024,
+            1,
+            1280
+          ],
+          [
+            1,
+            1024,
+            1,
+            1280
+          ],
+          [
+            1,
+            1280,
+            1,
+            8
+          ]
+        ],
+        "output_shape": [
+          1,
+          4096,
+          1,
+          8
+        ],
+        "calls": 20,
+        "ane_requests": 20,
+        "relative_l2": 0.004151638279651641,
+        "repeat_identical": true,
+        "load_s": 0.010641583
+      },
+      {
+        "name": "att-blocked-c1280-q8",
+        "input_shapes": [
+          [
+            1,
+            4096,
+            1,
+            8
+          ],
+          [
+            1,
+            1024,
+            1,
+            1280
+          ],
+          [
+            1,
+            1024,
+            1,
+            1280
+          ],
+          [
+            1,
+            1280,
+            1,
+            8
+          ]
+        ],
+        "output_shape": [
+          1,
+          4096,
+          1,
+          8
+        ],
+        "calls": 20,
+        "ane_requests": 20,
+        "relative_l2": 0.006266177413352756,
+        "repeat_identical": true,
+        "load_s": 0.011048584
+      },
+      {
+        "name": "att-apple-c16640-q64",
+        "input_shapes": [
+          [
+            1,
+            4096,
+            1,
+            64
+          ],
+          [
+            1,
+            1024,
+            1,
+            16640
+          ],
+          [
+            1,
+            1024,
+            1,
+            16640
+          ],
+          [
+            1,
+            16640,
+            1,
+            64
+          ]
+        ],
+        "output_shape": [
+          1,
+          4096,
+          1,
+          64
+        ],
+        "calls": 20,
+        "ane_requests": 20,
+        "relative_l2": 0.052042935665288524,
+        "repeat_identical": true,
+        "load_s": 0.012627333
+      },
+      {
+        "name": "att-row-c16640-q64",
+        "input_shapes": [
+          [
+            1,
+            4096,
+            1,
+            64
+          ],
+          [
+            1,
+            1024,
+            1,
+            16640
+          ],
+          [
+            1,
+            1024,
+            1,
+            16640
+          ],
+          [
+            1,
+            16640,
+            1,
+            64
+          ]
+        ],
+        "output_shape": [
+          1,
+          4096,
+          1,
+          64
+        ],
+        "calls": 20,
+        "ane_requests": 20,
+        "relative_l2": 0.05206271469580314,
+        "repeat_identical": true,
+        "load_s": 0.011859125
+      },
+      {
+        "name": "att-blocked-c16640-q64",
+        "input_shapes": [
+          [
+            1,
+            4096,
+            1,
+            64
+          ],
+          [
+            1,
+            1024,
+            1,
+            16640
+          ],
+          [
+            1,
+            1024,
+            1,
+            16640
+          ],
+          [
+            1,
+            16640,
+            1,
+            64
+          ]
+        ],
+        "output_shape": [
+          1,
+          4096,
+          1,
+          64
+        ],
+        "calls": 20,
+        "ane_requests": 20,
+        "relative_l2": 0.010626993588412082,
+        "repeat_identical": true,
+        "load_s": 0.008676667
+      },
+      {
+        "name": "att-apple-c8448-q64",
+        "input_shapes": [
+          [
+            1,
+            4096,
+            1,
+            64
+          ],
+          [
+            1,
+            1024,
+            1,
+            8448
+          ],
+          [
+            1,
+            1024,
+            1,
+            8448
+          ],
+          [
+            1,
+            8448,
+            1,
+            64
+          ]
+        ],
+        "output_shape": [
+          1,
+          4096,
+          1,
+          64
+        ],
+        "calls": 20,
+        "ane_requests": 20,
+        "relative_l2": 0.028681754845330025,
+        "repeat_identical": true,
+        "load_s": 0.00461375
+      },
+      {
+        "name": "att-row-c8448-q64",
+        "input_shapes": [
+          [
+            1,
+            4096,
+            1,
+            64
+          ],
+          [
+            1,
+            1024,
+            1,
+            8448
+          ],
+          [
+            1,
+            1024,
+            1,
+            8448
+          ],
+          [
+            1,
+            8448,
+            1,
+            64
+          ]
+        ],
+        "output_shape": [
+          1,
+          4096,
+          1,
+          64
+        ],
+        "calls": 20,
+        "ane_requests": 20,
+        "relative_l2": 0.028684200712186858,
+        "repeat_identical": true,
+        "load_s": 0.01031225
+      },
+      {
+        "name": "att-blocked-c8448-q64",
+        "input_shapes": [
+          [
+            1,
+            4096,
+            1,
+            64
+          ],
+          [
+            1,
+            1024,
+            1,
+            8448
+          ],
+          [
+            1,
+            1024,
+            1,
+            8448
+          ],
+          [
+            1,
+            8448,
+            1,
+            64
+          ]
+        ],
+        "output_shape": [
+          1,
+          4096,
+          1,
+          64
+        ],
+        "calls": 20,
+        "ane_requests": 20,
+        "relative_l2": 0.009533376387532072,
+        "repeat_identical": true,
+        "load_s": 0.010132208
+      },
+      {
+        "name": "att-apple-c4352-q64",
+        "input_shapes": [
+          [
+            1,
+            4096,
+            1,
+            64
+          ],
+          [
+            1,
+            1024,
+            1,
+            4352
+          ],
+          [
+            1,
+            1024,
+            1,
+            4352
+          ],
+          [
+            1,
+            4352,
+            1,
+            64
+          ]
+        ],
+        "output_shape": [
+          1,
+          4096,
+          1,
+          64
+        ],
+        "calls": 20,
+        "ane_requests": 20,
+        "relative_l2": 0.015048296465598812,
+        "repeat_identical": true,
+        "load_s": 0.0101595
+      },
+      {
+        "name": "att-row-c4352-q64",
+        "input_shapes": [
+          [
+            1,
+            4096,
+            1,
+            64
+          ],
+          [
+            1,
+            1024,
+            1,
+            4352
+          ],
+          [
+            1,
+            1024,
+            1,
+            4352
+          ],
+          [
+            1,
+            4352,
+            1,
+            64
+          ]
+        ],
+        "output_shape": [
+          1,
+          4096,
+          1,
+          64
+        ],
+        "calls": 20,
+        "ane_requests": 20,
+        "relative_l2": 0.015074756530507147,
+        "repeat_identical": true,
+        "load_s": 0.010297458
+      },
+      {
+        "name": "att-blocked-c4352-q64",
+        "input_shapes": [
+          [
+            1,
+            4096,
+            1,
+            64
+          ],
+          [
+            1,
+            1024,
+            1,
+            4352
+          ],
+          [
+            1,
+            1024,
+            1,
+            4352
+          ],
+          [
+            1,
+            4352,
+            1,
+            64
+          ]
+        ],
+        "output_shape": [
+          1,
+          4096,
+          1,
+          64
+        ],
+        "calls": 20,
+        "ane_requests": 20,
+        "relative_l2": 0.008315380567910285,
+        "repeat_identical": true,
+        "load_s": 0.010191167
+      },
+      {
+        "name": "att-apple-c1280-q64",
+        "input_shapes": [
+          [
+            1,
+            4096,
+            1,
+            64
+          ],
+          [
+            1,
+            1024,
+            1,
+            1280
+          ],
+          [
+            1,
+            1024,
+            1,
+            1280
+          ],
+          [
+            1,
+            1280,
+            1,
+            64
+          ]
+        ],
+        "output_shape": [
+          1,
+          4096,
+          1,
+          64
+        ],
+        "calls": 20,
+        "ane_requests": 20,
+        "relative_l2": 0.004135606754481954,
+        "repeat_identical": true,
+        "load_s": 0.011056417
+      },
+      {
+        "name": "att-row-c1280-q64",
+        "input_shapes": [
+          [
+            1,
+            4096,
+            1,
+            64
+          ],
+          [
+            1,
+            1024,
+            1,
+            1280
+          ],
+          [
+            1,
+            1024,
+            1,
+            1280
+          ],
+          [
+            1,
+            1280,
+            1,
+            64
+          ]
+        ],
+        "output_shape": [
+          1,
+          4096,
+          1,
+          64
+        ],
+        "calls": 20,
+        "ane_requests": 20,
+        "relative_l2": 0.00418326194672512,
+        "repeat_identical": true,
+        "load_s": 0.01070475
+      },
+      {
+        "name": "att-blocked-c1280-q64",
+        "input_shapes": [
+          [
+            1,
+            4096,
+            1,
+            64
+          ],
+          [
+            1,
+            1024,
+            1,
+            1280
+          ],
+          [
+            1,
+            1024,
+            1,
+            1280
+          ],
+          [
+            1,
+            1280,
+            1,
+            64
+          ]
+        ],
+        "output_shape": [
+          1,
+          4096,
+          1,
+          64
+        ],
+        "calls": 20,
+        "ane_requests": 20,
+        "relative_l2": 0.006051659720099959,
+        "repeat_identical": true,
+        "load_s": 0.00844175
+      }
+    ],
+    "discard_s": 0.4,
+    "block_s": 0.8,
+    "schedule": [
+      "att-apple-c16640-q8",
+      "att-row-c16640-q8",
+      "att-blocked-c16640-q8",
+      "att-blocked-c16640-q8",
+      "att-row-c16640-q8",
+      "att-apple-c16640-q8",
+      "att-apple-c8448-q8",
+      "att-row-c8448-q8",
+      "att-blocked-c8448-q8",
+      "att-blocked-c8448-q8",
+      "att-row-c8448-q8",
+      "att-apple-c8448-q8",
+      "att-apple-c4352-q8",
+      "att-row-c4352-q8",
+      "att-blocked-c4352-q8",
+      "att-blocked-c4352-q8",
+      "att-row-c4352-q8",
+      "att-apple-c4352-q8",
+      "att-apple-c1280-q8",
+      "att-row-c1280-q8",
+      "att-blocked-c1280-q8",
+      "att-blocked-c1280-q8",
+      "att-row-c1280-q8",
+      "att-apple-c1280-q8",
+      "att-apple-c16640-q64",
+      "att-row-c16640-q64",
+      "att-blocked-c16640-q64",
+      "att-blocked-c16640-q64",
+      "att-row-c16640-q64",
+      "att-apple-c16640-q64",
+      "att-apple-c8448-q64",
+      "att-row-c8448-q64",
+      "att-blocked-c8448-q64",
+      "att-blocked-c8448-q64",
+      "att-row-c8448-q64",
+      "att-apple-c8448-q64",
+      "att-apple-c4352-q64",
+      "att-row-c4352-q64",
+      "att-blocked-c4352-q64",
+      "att-blocked-c4352-q64",
+      "att-row-c4352-q64",
+      "att-apple-c4352-q64",
+      "att-apple-c1280-q64",
+      "att-row-c1280-q64",
+      "att-blocked-c1280-q64",
+      "att-blocked-c1280-q64",
+      "att-row-c1280-q64",
+      "att-apple-c1280-q64"
+    ],
+    "blocks": [
+      {
+        "arm": "att-apple-c16640-q8",
+        "start_ns": 2667773522400625,
+        "end_ns": 2667774326478333,
+        "calls": 154,
+        "p50_ns": 5203250,
+        "p95_ns": 5336875
+      },
+      {
+        "arm": "att-row-c16640-q8",
+        "start_ns": 2667774726936958,
+        "end_ns": 2667775528303041,
+        "calls": 279,
+        "p50_ns": 2848041,
+        "p95_ns": 2996958
+      },
+      {
+        "arm": "att-blocked-c16640-q8",
+        "start_ns": 2667775930703166,
+        "end_ns": 2667776732489041,
+        "calls": 318,
+        "p50_ns": 2503875,
+        "p95_ns": 2600083
+      },
+      {
+        "arm": "att-blocked-c16640-q8",
+        "start_ns": 2667777134380750,
+        "end_ns": 2667777936878708,
+        "calls": 315,
+        "p50_ns": 2545083,
+        "p95_ns": 2642292
+      },
+      {
+        "arm": "att-row-c16640-q8",
+        "start_ns": 2667778338256333,
+        "end_ns": 2667779138610083,
+        "calls": 278,
+        "p50_ns": 2867292,
+        "p95_ns": 2993375
+      },
+      {
+        "arm": "att-apple-c16640-q8",
+        "start_ns": 2667779540556583,
+        "end_ns": 2667780345606041,
+        "calls": 154,
+        "p50_ns": 5212708,
+        "p95_ns": 5346750
+      },
+      {
+        "arm": "att-apple-c8448-q8",
+        "start_ns": 2667780747706583,
+        "end_ns": 2667781549429041,
+        "calls": 324,
+        "p50_ns": 2451834,
+        "p95_ns": 2601750
+      },
+      {
+        "arm": "att-row-c8448-q8",
+        "start_ns": 2667781950940416,
+        "end_ns": 2667782751816583,
+        "calls": 505,
+        "p50_ns": 1577000,
+        "p95_ns": 1663958
+      },
+      {
+        "arm": "att-blocked-c8448-q8",
+        "start_ns": 2667783152709625,
+        "end_ns": 2667783953307041,
+        "calls": 540,
+        "p50_ns": 1473167,
+        "p95_ns": 1563667
+      },
+      {
+        "arm": "att-blocked-c8448-q8",
+        "start_ns": 2667784354453000,
+        "end_ns": 2667785154624541,
+        "calls": 525,
+        "p50_ns": 1512250,
+        "p95_ns": 1601625
+      },
+      {
+        "arm": "att-row-c8448-q8",
+        "start_ns": 2667785554725958,
+        "end_ns": 2667786354980541,
+        "calls": 497,
+        "p50_ns": 1605625,
+        "p95_ns": 1685708
+      },
+      {
+        "arm": "att-apple-c8448-q8",
+        "start_ns": 2667786755506375,
+        "end_ns": 2667787556996250,
+        "calls": 320,
+        "p50_ns": 2480584,
+        "p95_ns": 2672459
+      },
+      {
+        "arm": "att-apple-c4352-q8",
+        "start_ns": 2667787957621583,
+        "end_ns": 2667788758559875,
+        "calls": 590,
+        "p50_ns": 1352709,
+        "p95_ns": 1426792
+      },
+      {
+        "arm": "att-row-c4352-q8",
+        "start_ns": 2667789158960250,
+        "end_ns": 2667789959076166,
+        "calls": 808,
+        "p50_ns": 987375,
+        "p95_ns": 1068208
+      },
+      {
+        "arm": "att-blocked-c4352-q8",
+        "start_ns": 2667790359225541,
+        "end_ns": 2667791160080875,
+        "calls": 788,
+        "p50_ns": 1005334,
+        "p95_ns": 1093584
+      },
+      {
+        "arm": "att-blocked-c4352-q8",
+        "start_ns": 2667791560655041,
+        "end_ns": 2667792361013958,
+        "calls": 767,
+        "p50_ns": 1035083,
+        "p95_ns": 1111792
+      },
+      {
+        "arm": "att-row-c4352-q8",
+        "start_ns": 2667792761797125,
+        "end_ns": 2667793562576958,
+        "calls": 810,
+        "p50_ns": 982666,
+        "p95_ns": 1072417
+      },
+      {
+        "arm": "att-apple-c4352-q8",
+        "start_ns": 2667793963458958,
+        "end_ns": 2667794763982458,
+        "calls": 589,
+        "p50_ns": 1350250,
+        "p95_ns": 1427084
+      },
+      {
+        "arm": "att-apple-c1280-q8",
+        "start_ns": 2667795164287833,
+        "end_ns": 2667795964587125,
+        "calls": 1138,
+        "p50_ns": 693583,
+        "p95_ns": 780666
+      },
+      {
+        "arm": "att-row-c1280-q8",
+        "start_ns": 2667796364826500,
+        "end_ns": 2667797165232500,
+        "calls": 1240,
+        "p50_ns": 641250,
+        "p95_ns": 733875
+      },
+      {
+        "arm": "att-blocked-c1280-q8",
+        "start_ns": 2667797565433541,
+        "end_ns": 2667798365846875,
+        "calls": 1198,
+        "p50_ns": 663084,
+        "p95_ns": 764083
+      },
+      {
+        "arm": "att-blocked-c1280-q8",
+        "start_ns": 2667798766025666,
+        "end_ns": 2667799566375666,
+        "calls": 1197,
+        "p50_ns": 661542,
+        "p95_ns": 757250
+      },
+      {
+        "arm": "att-row-c1280-q8",
+        "start_ns": 2667799966973791,
+        "end_ns": 2667800767102458,
+        "calls": 1235,
+        "p50_ns": 643250,
+        "p95_ns": 729625
+      },
+      {
+        "arm": "att-apple-c1280-q8",
+        "start_ns": 2667801167196875,
+        "end_ns": 2667801967534791,
+        "calls": 1130,
+        "p50_ns": 695959,
+        "p95_ns": 797791
+      },
+      {
+        "arm": "att-apple-c16640-q64",
+        "start_ns": 2667802376729750,
+        "end_ns": 2667803192021041,
+        "calls": 54,
+        "p50_ns": 15113375,
+        "p95_ns": 15288750
+      },
+      {
+        "arm": "att-row-c16640-q64",
+        "start_ns": 2667803596861458,
+        "end_ns": 2667804405232583,
+        "calls": 60,
+        "p50_ns": 13521292,
+        "p95_ns": 13586959
+      },
+      {
+        "arm": "att-blocked-c16640-q64",
+        "start_ns": 2667804810469916,
+        "end_ns": 2667805616585625,
+        "calls": 82,
+        "p50_ns": 9832625,
+        "p95_ns": 9872416
+      },
+      {
+        "arm": "att-blocked-c16640-q64",
+        "start_ns": 2667806019459333,
+        "end_ns": 2667806826886208,
+        "calls": 82,
+        "p50_ns": 9839334,
+        "p95_ns": 9923708
+      },
+      {
+        "arm": "att-row-c16640-q64",
+        "start_ns": 2667807236019333,
+        "end_ns": 2667808040061708,
+        "calls": 60,
+        "p50_ns": 13393792,
+        "p95_ns": 13769167
+      },
+      {
+        "arm": "att-apple-c16640-q64",
+        "start_ns": 2667808445066833,
+        "end_ns": 2667809259698500,
+        "calls": 54,
+        "p50_ns": 15070791,
+        "p95_ns": 15310333
+      },
+      {
+        "arm": "att-apple-c8448-q64",
+        "start_ns": 2667809660821500,
+        "end_ns": 2667810462613333,
+        "calls": 184,
+        "p50_ns": 4346291,
+        "p95_ns": 4483375
+      },
+      {
+        "arm": "att-row-c8448-q64",
+        "start_ns": 2667810866104500,
+        "end_ns": 2667811668199166,
+        "calls": 153,
+        "p50_ns": 5237417,
+        "p95_ns": 5344667
+      },
+      {
+        "arm": "att-blocked-c8448-q64",
+        "start_ns": 2667812070966625,
+        "end_ns": 2667812871035291,
+        "calls": 158,
+        "p50_ns": 5051708,
+        "p95_ns": 5207875
+      },
+      {
+        "arm": "att-blocked-c8448-q64",
+        "start_ns": 2667813274941291,
+        "end_ns": 2667814078214916,
+        "calls": 158,
+        "p50_ns": 5078166,
+        "p95_ns": 5152375
+      },
+      {
+        "arm": "att-row-c8448-q64",
+        "start_ns": 2667814483241666,
+        "end_ns": 2667815286800000,
+        "calls": 152,
+        "p50_ns": 5283459,
+        "p95_ns": 5360834
+      },
+      {
+        "arm": "att-apple-c8448-q64",
+        "start_ns": 2667815690262083,
+        "end_ns": 2667816490532125,
+        "calls": 184,
+        "p50_ns": 4339125,
+        "p95_ns": 4424250
+      },
+      {
+        "arm": "att-apple-c4352-q64",
+        "start_ns": 2667816891207583,
+        "end_ns": 2667817692568666,
+        "calls": 418,
+        "p50_ns": 1911000,
+        "p95_ns": 1965292
+      },
+      {
+        "arm": "att-row-c4352-q64",
+        "start_ns": 2667818093954708,
+        "end_ns": 2667818895052750,
+        "calls": 309,
+        "p50_ns": 2590334,
+        "p95_ns": 2618500
+      },
+      {
+        "arm": "att-blocked-c4352-q64",
+        "start_ns": 2667819295856583,
+        "end_ns": 2667820095938958,
+        "calls": 301,
+        "p50_ns": 2657667,
+        "p95_ns": 2689416
+      },
+      {
+        "arm": "att-blocked-c4352-q64",
+        "start_ns": 2667820498257875,
+        "end_ns": 2667821299710708,
+        "calls": 300,
+        "p50_ns": 2663250,
+        "p95_ns": 2739041
+      },
+      {
+        "arm": "att-row-c4352-q64",
+        "start_ns": 2667821699945083,
+        "end_ns": 2667822501336375,
+        "calls": 308,
+        "p50_ns": 2599166,
+        "p95_ns": 2635333
+      },
+      {
+        "arm": "att-apple-c4352-q64",
+        "start_ns": 2667822902217083,
+        "end_ns": 2667823703487000,
+        "calls": 417,
+        "p50_ns": 1914958,
+        "p95_ns": 1972708
+      },
+      {
+        "arm": "att-apple-c1280-q64",
+        "start_ns": 2667824103998541,
+        "end_ns": 2667824904610625,
+        "calls": 1260,
+        "p50_ns": 634459,
+        "p95_ns": 653041
+      },
+      {
+        "arm": "att-row-c1280-q64",
+        "start_ns": 2667825305032875,
+        "end_ns": 2667826105114750,
+        "calls": 987,
+        "p50_ns": 806250,
+        "p95_ns": 857250
+      },
+      {
+        "arm": "att-blocked-c1280-q64",
+        "start_ns": 2667826505818916,
+        "end_ns": 2667827306220000,
+        "calls": 988,
+        "p50_ns": 809750,
+        "p95_ns": 825584
+      },
+      {
+        "arm": "att-blocked-c1280-q64",
+        "start_ns": 2667827706765083,
+        "end_ns": 2667828507491750,
+        "calls": 981,
+        "p50_ns": 814375,
+        "p95_ns": 855666
+      },
+      {
+        "arm": "att-row-c1280-q64",
+        "start_ns": 2667828907939416,
+        "end_ns": 2667829708393041,
+        "calls": 996,
+        "p50_ns": 801417,
+        "p95_ns": 822292
+      },
+      {
+        "arm": "att-apple-c1280-q64",
+        "start_ns": 2667830108936708,
+        "end_ns": 2667830909291166,
+        "calls": 1245,
+        "p50_ns": 640500,
+        "p95_ns": 671416
+      }
+    ]
+  }
+]

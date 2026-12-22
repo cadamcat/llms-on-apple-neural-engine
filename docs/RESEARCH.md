@@ -7,6 +7,7 @@ What the [findings](../findings/) have not answered, and what would answer it. E
 ## What is measured
 
 - Complete-model speed and component energy on one M5 Pro, ANE against GPU, with an ANE graph sized to each input ([graph capacity](../findings/qwen3-4b-graph-capacity/), [prefill and decode](../findings/qwen3-4b-prefill-decode/)).
+- How much the exported form of an MLP or an attention layer changes its ANE speed ([export forms](../findings/ane-export-layout/)).
 - A resident W4A16 component service: speed, thermal response at equal load and foreground coexistence. Its energy is undetermined ([service tradeoffs](../findings/w4a16-service-tradeoffs/)).
 - Which quantized representations run, and which run fast: a QDQ multiply that dequantizes with another QDQ's scale on the Neural Engine ([QDQ multiply](../findings/coreai-qdq-multiply-scale/)), K-grouped scales that Core ML sends to the CPU ([grouped scales](../findings/coreml-grouped-scale-cpu/)), an upstream palettized preset whose ANE compile failed so the model ran on the GPU ([palettized preset](../findings/coreai-palettized-weights-gpu/)), and the one four-bit form Core ML runs near Core AI's speed ([direct INT4](../findings/coreml-direct-int4/)).
 - What an A8 speed-up depends on: work per call, chain depth and exact-zero weights ([speed-up conditions](../findings/quantized-speedup-conditions/)).
@@ -16,7 +17,8 @@ What the [findings](../findings/) have not answered, and what would answer it. E
 
 | Question | What would settle it |
 |---|---|
-| Where does ANE's time go as context grows? Attention compute, fixed-graph work and host overhead are not separated | One change at a time on a full layer with its key/value state: the attention form, the MLP layout, then the graph capacity |
+| How fast is the complete model with the faster forms? In isolation the blocked attention runs at <!-- claim:layout.attention.8.16640.blocked-speed@layout-001 -->2.03×<!-- /claim --> the speed at 16,640 keys and 8 tokens per call, and the FP16 MLP at <!-- claim:layout.mlp.fp16.64.speed@layout-002 -->1.59×<!-- /claim --> at 64 | A full layer with its key/value state in old and new forms, then the complete model with the same inputs |
+| Where does the rest of ANE's time go as context grows? Fixed-graph work and host overhead are not separated | The same full layer at several graph capacities |
 | Why did four decode query positions instead of eight change speed only <!-- claim:g6.q4-q8-speed@g6-001 -->1.001–1.008×<!-- /claim -->? A minimum execution width or fixed work could mask a benefit | The time of one layer against query width, below and above eight |
 | What draws the <!-- claim:g6.decode-gpu-energy@g6-002 -->0.257–0.265 J/token<!-- /claim --> that the system GPU counter records during ANE-path decode? Its process and operation are unassigned | Replacing a suspected GPU operation by an equivalent one and seeing that energy drop |
 | Does a complete four-bit model run on ANE, and does it keep direct INT4's component speed of <!-- claim:g8.int4-over-coreai.same-phase.speed@g8-102 -->0.952–0.985×<!-- /claim --> Core AI's? | ANE requests in every call and a first output within the numeric screen, then a paired run with FP16 |

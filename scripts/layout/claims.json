@@ -1,0 +1,88 @@
+{
+  "findings/ane-export-layout/README.md": {
+    "layout-001": "layout.mlp.w4.64.speed",
+    "layout-002": "layout.attention.8.16640.blocked-speed",
+    "layout-003": "layout.mlp.fp16.8.batch-ms",
+    "layout-004": "layout.mlp.fp16.8.width-ms",
+    "layout-005": "layout.mlp.fp16.8.speed",
+    "layout-006": "layout.mlp.fp16.8.rounds",
+    "layout-007": "layout.mlp.fp16.64.batch-ms",
+    "layout-008": "layout.mlp.fp16.64.width-ms",
+    "layout-009": "layout.mlp.fp16.64.speed",
+    "layout-010": "layout.mlp.fp16.64.rounds",
+    "layout-011": "layout.mlp.w4.8.batch-ms",
+    "layout-012": "layout.mlp.w4.8.width-ms",
+    "layout-013": "layout.mlp.w4.8.speed",
+    "layout-014": "layout.mlp.w4.8.rounds",
+    "layout-015": "layout.mlp.w4.64.batch-ms",
+    "layout-016": "layout.mlp.w4.64.width-ms",
+    "layout-017": "layout.mlp.w4.64.speed",
+    "layout-018": "layout.mlp.w4.64.rounds",
+    "layout-019": "layout.mlp.first.fp16.64.speed",
+    "layout-020": "layout.attention.64.1280.channel-ms",
+    "layout-021": "layout.attention.64.1280.row-speed",
+    "layout-022": "layout.attention.64.1280.blocked-speed",
+    "layout-023": "layout.attention.64.4352.channel-ms",
+    "layout-024": "layout.attention.64.4352.row-speed",
+    "layout-025": "layout.attention.64.4352.blocked-speed",
+    "layout-026": "layout.attention.64.8448.channel-ms",
+    "layout-027": "layout.attention.64.8448.row-speed",
+    "layout-028": "layout.attention.64.8448.blocked-speed",
+    "layout-029": "layout.attention.64.16640.channel-ms",
+    "layout-030": "layout.attention.64.16640.row-speed",
+    "layout-031": "layout.attention.64.16640.blocked-speed",
+    "layout-032": "layout.attention.8.1280.channel-ms",
+    "layout-033": "layout.attention.8.1280.row-speed",
+    "layout-034": "layout.attention.8.1280.blocked-speed",
+    "layout-035": "layout.attention.8.4352.channel-ms",
+    "layout-036": "layout.attention.8.4352.row-speed",
+    "layout-037": "layout.attention.8.4352.blocked-speed",
+    "layout-038": "layout.attention.8.8448.channel-ms",
+    "layout-039": "layout.attention.8.8448.row-speed",
+    "layout-040": "layout.attention.8.8448.blocked-speed",
+    "layout-041": "layout.attention.8.16640.channel-ms",
+    "layout-042": "layout.attention.8.16640.row-speed",
+    "layout-043": "layout.attention.8.16640.blocked-speed",
+    "layout-044": "layout.attention.second-session-change",
+    "layout-045": "layout.attention.1280.apple-error",
+    "layout-046": "layout.attention.16640.apple-error",
+    "layout-047": "layout.attention.1280.blocked-error",
+    "layout-048": "layout.attention.16640.blocked-error",
+    "layout-049": "layout.mlp.saved-ms",
+    "layout-050": "layout.model.saved-ms",
+    "layout-051": "layout.model.1024.call-ms",
+    "layout-052": "layout.model.16384.call-ms",
+    "layout-053": "layout.blocks",
+    "layout-054": "layout.timed-calls"
+  },
+  "README.md": {
+    "layout-001": "layout.mlp.fp16.64.speed",
+    "layout-002": "layout.mlp.w4.64.speed",
+    "layout-003": "layout.attention.8.16640.blocked-speed"
+  },
+  "README.zh-CN.md": {
+    "layout-001": "layout.mlp.fp16.64.speed",
+    "layout-002": "layout.mlp.w4.64.speed",
+    "layout-003": "layout.attention.8.16640.blocked-speed"
+  },
+  "docs/RESEARCH.md": {
+    "layout-001": "layout.attention.8.16640.blocked-speed",
+    "layout-002": "layout.mlp.fp16.64.speed"
+  },
+  "findings/README.md": {
+    "layout-001": "layout.mlp.fp16.64.speed",
+    "layout-002": "layout.mlp.w4.64.speed",
+    "layout-003": "layout.attention.8.16640.blocked-speed"
+  },
+  "findings/coreai-palettized-weights-gpu/README.md": {
+    "layout-001": "layout.mlp.w4.64.width-ms",
+    "layout-002": "layout.mlp.fp16.64.width-ms"
+  },
+  "findings/qwen3-4b-graph-capacity/README.md": {
+    "layout-001": "layout.mlp.fp16.64.speed",
+    "layout-002": "layout.attention.8.16640.blocked-speed"
+  },
+  "findings/qwen3-4b-prefill-decode/README.md": {
+    "layout-001": "layout.mlp.fp16.64.speed"
+  }
+}

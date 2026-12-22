@@ -289,6 +289,10 @@ The importers were changed to write the reduced records and rerun against the cl
 
 [import_palettized_placement.py](../results/historical/import_palettized_placement.py) writes the [recorded pair](../findings/coreai-palettized-weights-gpu/repro/recorded/) from two one-layer bundles. It keeps each export record and probe result; each process-name log stream is reduced to direct ANE request and Metal shader-compile counts plus its validation, compile, load, compile-failure and delegate-option lines, with pointer values and build paths removed.
 
+## Export-form timings
+
+[import_export_layout.py](../results/historical/import_export_layout.py) reads five closed sessions and writes the [recorded timings](../findings/ane-export-layout/repro/recorded/). It recomputes each graph's relative L2 from the saved output and its FP32 reference, recounts the ANE requests from the host's log and refuses a value that differs from the record. Every timed block is kept; output arrays, logs, model paths and process IDs are dropped. A sixth, placement-only session over the same attention graphs is omitted. The scripts in `repro/` are the ones that ran, with the path of the Anemone checkout and two comments changed; the runner gained support for groups of three forms between the MLP and the attention sessions, which leaves the order of pairs unchanged.
+
 ## Documentation layout — 2026-12-22
 
 Each imported experiment's conditions, procedure and tables moved from the shared documents to `METHOD.md` and `MEASUREMENTS.md` beside its finding, and the experiments are named by what they tested instead of by [short identifiers](#names). No recorded value, criterion or published quantity changed; table headers and figure labels were reworded. The former `VALIDATION.md` was a dated log of import checks and was removed, except for the source comparison and resource peaks now in [REPRODUCING](REPRODUCING.md#current-checkout-versus-the-measured-source) and the record counts now in each `METHOD.md`. The former `HISTORICAL.md` is the section on the first imported records above. The earlier versions remain in the git history.

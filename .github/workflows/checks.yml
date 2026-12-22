@@ -26,29 +26,31 @@ jobs:
       - name: Recheck the later native MLP follow-up
         run: python results/historical/tests/verify_native_followup.py
 
-      - name: Recompute imported G2 service and thermal observations
+      - name: Recompute imported W4A16 service and thermal observations
         run: python scripts/verify_g2.py
 
-      - name: Recompute G3 complete-model speed and component energy
+      - name: Recompute complete-model speed and component energy on the graph ladder
         run: python scripts/verify_g3.py
 
-      - name: Recompute G1-W quantized speed conditions and the E4B QAT MLP
+      - name: Recompute quantized speed conditions and the E4B QAT MLP
         run: python scripts/verify_g1w.py
 
-      - name: Recompute G5 attention timings
+      - name: Recompute weight-free attention timings
         run: python scripts/verify_g5.py
 
-      - name: Recompute G4 A matched-graph speed and component energy
+      - name: Recompute matched-graph speed and component energy
         run: python scripts/verify_g4a.py
 
-      - name: Recompute G6 decode query width, W4 and the G4 A repeat
+      - name: Recompute decode query width, W4 and the matched-graph repeat
         run: python scripts/verify_g6.py
 
-      - name: Recompute G7 Core ML and Core AI on the same E4B codes
+      - name: Recompute Core ML and Core AI on the same E4B codes
         run: python scripts/verify_g7.py
 
-      - name: Recompute G8 four-bit representations of the same E4B codes
+      - name: Recompute four-bit representations of the same E4B codes
         run: python scripts/verify_g8.py
+      - name: Recompute the export-form timings
+        run: python scripts/verify_export_layout.py
 
       - name: Recompute the disk space held by ANECompilerService
         run: python scripts/verify_ane_compiler_disk.py

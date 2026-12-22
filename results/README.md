@@ -15,4 +15,4 @@
 | [g5-attention](historical/g5-attention/) | [Attention precision](../findings/attention-product-precision/) | `scripts/verify_g5.py` |
 | JSON files in [historical/](historical/) | [Execution model](../findings/execution-model/), [dot residual](../findings/fp16-dot-residual/), [Python MLP comparison](../findings/ane-vs-gpu-prefill/), [split cost](../findings/split-decomposition-cost/) | `historical/tests/verify_*.py` |
 
-The probes that need no model keep their records in `repro/` beside their finding.
+The [export-form timings](../findings/ane-export-layout/) (`scripts/verify_export_layout.py`) and the probes that need no model keep their records in `repro/` beside their finding.

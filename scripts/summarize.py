@@ -22,6 +22,7 @@ MEASUREMENTS = 'docs/MEASUREMENTS.md'
 IMPORTED = {
     'qwen3-4b-graph-capacity': 'Qwen3-4B with an ANE graph sized to each input, its repeat and the decode query width',
     'qwen3-4b-prefill-decode': 'Qwen3-4B on a 256 / 2K / 32K graph ladder',
+    'ane-export-layout': 'MLP layouts and attention forms',
     'w4a16-service-tradeoffs': 'Native W4A16 service',
     'coreml-coreai-same-codes': 'The same E4B codes through Core ML and Core AI',
     'coreml-direct-int4': 'Four Core ML storage forms of the same E4B codes',
@@ -341,9 +342,12 @@ def main():
     g7 = derive_g7()
     from g8.evidence import derive as derive_g8, measurements as g8_measurements
     g8 = derive_g8()
+    from layout.evidence import derive as derive_layout, measurements as layout_measurements
+    layout = derive_layout()
     sections = {
         'qwen3-4b-graph-capacity': [g4a_measurements(g4a), g6_measurements(g6)],
         'qwen3-4b-prefill-decode': [g3_measurements(g3)],
+        'ane-export-layout': [layout_measurements(layout)],
         'w4a16-service-tradeoffs': [g2_measurements(g2)],
         'coreml-coreai-same-codes': [g7_measurements(g7)],
         'coreml-direct-int4': [g8_measurements(g8, g7)],
@@ -369,12 +373,14 @@ def main():
     from g6.claims import quantities as g6_quantities
     from g7.claims import quantities as g7_quantities
     from g8.claims import quantities as g8_quantities
+    from layout.claims import quantities as layout_quantities
     problems = (check_local_quotes(ROOT, g2) + check_g3_quotes(ROOT, g3) + check_g4a_quotes(ROOT, g4a)
                 + check_component_quotes(ROOT, 'g1w', g1w_quantities(g1w))
                 + check_component_quotes(ROOT, 'g5', g5_quantities(g5))
                 + check_component_quotes(ROOT, 'g6', g6_quantities(g6))
                 + check_component_quotes(ROOT, 'g7', g7_quantities(g7))
-                + check_component_quotes(ROOT, 'g8', g8_quantities(g8, g7)))
+                + check_component_quotes(ROOT, 'g8', g8_quantities(g8, g7))
+                + check_component_quotes(ROOT, 'layout', layout_quantities(layout, g4a)))
     for name, text in tables.items():
         if not (ROOT / name).exists() or (ROOT / name).read_text() != text:
             problems.append(f'{name} differs from the bundled records; rerun with --write')

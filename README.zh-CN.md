@@ -4,7 +4,7 @@
 
 **完整 LLM 在 Apple Neural Engine 上能跑多快，完成同样的工作需要多少能量？**
 
-在一台 M5 Pro 上，Qwen3-4B FP16 通过 Core AI 分别运行于 ANE 和 GPU，ANE 为每档输入使用容量匹配的固定图。<!-- claim:g4a.all-contexts@g4a-001 -->500–16K<!-- /claim --> 的每档输入都是 GPU 更快：decode 快 <!-- claim:g4a.decode-gpu-faster@g4a-002 -->2.0–3.9×<!-- /claim -->，prefill 快 <!-- claim:g4a.prefill-gpu-faster@g4a-003 -->2.9–15.9×<!-- /claim -->。
+在一台 M5 Pro 上，Qwen3-4B FP16 通过 Core AI 分别运行于 ANE 和 GPU，ANE 为每档输入使用容量匹配的固定图。<!-- claim:g4a.all-contexts@g4a-001 -->500–16K<!-- /claim --> 的每档输入都是 GPU 更快：decode 快 <!-- claim:g4a.decode-gpu-faster@g4a-002 -->2.0–3.9×<!-- /claim -->，prefill 快 <!-- claim:g4a.prefill-gpu-faster@g4a-003 -->2.9–15.9×<!-- /claim -->。ANE 这一侧用的是旧版导出，其中 MLP 和 attention 的写法在单独测试中[比等价写法慢](findings/ane-export-layout/)，所以短输入的 prefill 和长输入的 decode 可能还有提升空间；完整模型尚未重测。
 
 能量不跟着速度走。<!-- claim:g4a.short-contexts@g4a-004 -->500–2K<!-- /claim --> prefill 时，两次运行中 ANE 每输入 token 的组件能量为 GPU 的 <!-- claim:g6.two-run.short-prefill-energy-x@g6-001 -->0.68–0.81×<!-- /claim -->；decode 为 <!-- claim:g6.two-run.decode-energy-x@g6-002 -->0.86–1.18×<!-- /claim -->。
 
@@ -53,6 +53,7 @@
 |---|---|
 | **完整 Qwen3-4B FP16** | [GPU 在每档已测输入都更快](findings/qwen3-4b-graph-capacity/)，ANE 用上按输入匹配的图也一样。短 prefill 的 ANE 组件能耗较低；decode 每 token 能量接近。在[直接跳到 32K 的三档图](findings/qwen3-4b-prefill-decode/)上，长输入在 ANE 上慢得多，也更耗能 |
 | **本次新增 1 或 2 个位置 decode 函数的 Qwen3 静态图** | [ANE 请求失败](findings/ane-short-decode-query/)，返回 `0xe00002c2` 后宿主退出；4 和 8 个位置的对照可以运行。Qwen3-4B 用 4 个位置代替 8 个，decode 速度为原来的 <!-- claim:g6.q4-q8-speed@g6-014 -->1.001–1.008×<!-- /claim --> |
+| **自己把 transformer 导出到 ANE** | [先比较等价写法，再测整个模型](findings/ane-export-layout/)。同一个 MLP 每次处理 64 个 token 时，把 token 放在宽度轴上，速度为原来的 <!-- claim:layout.mlp.fp16.64.speed@layout-001 -->1.59×<!-- /claim -->（FP16）和 <!-- claim:layout.mlp.w4.64.speed@layout-002 -->2.07×<!-- /claim -->（4-bit）；attention 每次处理 8 个 token 时，分块写法最快达到 <!-- claim:layout.attention.8.16640.blocked-speed@layout-003 -->2.03×<!-- /claim --> |
 | **连续多次加载 ANE 模型** | [ANE 编译服务可能一直开着每个已删除的编译输入](findings/ane-compiler-service-disk/)：一次运行中被占住 <!-- claim:g4a.disk.held@g4a-050 -->178.4 GiB<!-- /claim -->，直到服务退出才释放。[回收方法](workarounds/#4-reclaim-disk-space-held-by-the-ane-compiler-service) |
 | **使用 iOS 4-bit palettization 预设的 Qwen3-4B**，经 Core AI、首选 ANE | [ANE 编译失败，模型改在 GPU 上运行](findings/coreai-palettized-weights-gpu/)，宿主收不到错误，检查的首输出通过导出码对应的 CPU 参考：<!-- claim:g6.n.1024@g6-015 -->1K<!-- /claim --> decode 为 <!-- claim:g6.w4.decode.1024.rate@g6-016 -->2.87 token/s<!-- /claim -->，ANE 上的 FP16 快 <!-- claim:g6.w4.fp16-faster-decode@g6-017 -->5.1–8.1×<!-- /claim --> |
 | **测过的 Core ML direct signed-INT4 K64 图**，每行两个 K32 scale | 数值正确、选择 CPU。相关历史图报告 `ANE only support per-cout/per-tensor quantization`，不是所有 Q4 格式或表示的测试 |
@@ -192,6 +193,7 @@ python scripts/verify_g4a.py                         # 完整模型，匹配容�
 python scripts/verify_g6.py                          # 完整模型：重复、decode 查询宽度与 W4
 python scripts/verify_g7.py                          # 同一份 E4B 码上的 Core ML 与 Core AI
 python scripts/verify_g8.py                          # 同一份 E4B 码的四位表示
+python scripts/verify_export_layout.py               # ANE 上的 MLP 布局与 attention 写法
 python scripts/verify_ane_compiler_disk.py           # ANE 编译服务占住的磁盘空间
 python findings/ane-short-decode-query/repro/verify.py  # 1 和 2 个位置的 decode 查询
 python findings/coreai-palettized-weights-gpu/repro/verify.py  # palettization 预设的执行设备
@@ -229,6 +231,7 @@ python -m unittest discover -s tests -v               # 舍入、饱和、被篡
 
 ## 更正记录
 
+- **（2026-12-22）Qwen3-4B 的 ANE 速度来自旧版导出。** 它的 MLP 把每次调用的 token 放在 batch 轴上，attention 写法在长上下文下也比另外两种慢。[导出写法的对照](findings/ane-export-layout/)测了这两个部件，完整模型的页面写明了哪些数字受影响。完整模型尚未重测。
 - **（2026-09-15）QDQ 乘法缺陷曾被归到 Core AI。** 该 finding 原标题为"A Core AI QDQ multiply
   dequantizes with another QDQ's scale"。用 coremltools 构造同一张图，Core ML 在 ANE 上返回同样的错误值，
   在 CPU 上返回正确值，所以[该 finding](findings/coreai-qdq-multiply-scale/) 现在指向 ANE 这条路径。
