@@ -228,11 +228,11 @@ NAMES = {'fp16_from_w4_codes': 'FP16 from the codes', 'w4a16': 'W4A16', 'w8a8_sa
 
 
 def measurements(data):
-    lines = ['## G7: Core ML and Core AI on the same E4B codes', '',
+    lines = ['## Core ML and Core AI on the same E4B codes', '',
              'The first E4B mobile QAT gate projection and MLP from the same four-bit codes and scales, four representations, '
              'both runtimes on the ANE, 64 and 1024 positions, three independent host rounds of 120 s each. Medians across rounds; '
              'ranges are the three paired rounds. Software component energy (CPU + GPU + ANE counters, no idle subtraction). '
-             '[Scope](SCOPE.md#g7-core-ml-and-core-ai-on-the-same-codes) · [Source bundle](../' + BASE + '/).', '',
+             '[Conditions and limits](METHOD.md#test-conditions-and-limits) · [Source bundle](../../' + BASE + '/).', '',
              '### Speed and component energy', '',
              '| Work | Positions | Representation | Core ML positions/s | Core AI positions/s | Core ML / Core AI speed | Core ML mJ/position | Core AI mJ/position | Core ML ANE W | Core AI ANE W |',
              '|---|---:|---|---:|---:|---:|---:|---:|---:|---:|']

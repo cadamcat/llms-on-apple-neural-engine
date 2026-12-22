@@ -17,16 +17,6 @@
     "g7-106": "g7.coreai.gate.1024.a8w4-over-w4a16.speed",
     "g7-107": "g7.coreai.w4a16-over-fp16"
   },
-  "docs/SCOPE.md": {
-    "g7-074": "g7.mlp.a8.configs",
-    "g7-075": "g7.rounds",
-    "g7-076": "g7.blocks"
-  },
-  "docs/VALIDATION.md": {
-    "g7-077": "g7.configs",
-    "g7-078": "g7.blocks",
-    "g7-079": "g7.power-samples"
-  },
   "findings/README.md": {
     "g7-069": "g7.coreai.gate.64.a8w4-over-w4a16.speed",
     "g7-070": "g7.coreai.gate.1024.a8w4-over-w4a16.speed",
@@ -51,9 +41,9 @@
     "g7-050": "g7.qdq.s2.ane.benchmark",
     "g7-051": "g7.qdq.small-runs",
     "g7-052": "g7.mlp.a8.l2",
-    "g7-053": "g7.mlp.clamp.l2",
     "g7-110": "g7.mlp.clamp.configs",
-    "g7-111": "g7.mlp.clamp.positions"
+    "g7-111": "g7.mlp.clamp.positions",
+    "g7-053": "g7.mlp.clamp.l2"
   },
   "findings/coreml-coreai-same-codes/README.md": {
     "g7-001": "g7.gate.positions-64",
@@ -83,6 +73,8 @@
     "g7-025": "g7.mlp.a8.configs",
     "g7-026": "g7.mlp.a8.l2",
     "g7-027": "g7.mlp.a8.admitted",
+    "g7-108": "g7.mlp.clamp.configs",
+    "g7-109": "g7.mlp.clamp.positions",
     "g7-028": "g7.mlp.clamp.l2",
     "g7-029": "g7.synthetic.w8a8-over-fp16",
     "g7-030": "g7.synthetic.a8w4.l2",
@@ -91,9 +83,7 @@
     "g7-033": "g7.blocks",
     "g7-034": "g7.calls",
     "g7-035": "g7.power-samples",
-    "g7-036": "g7.captures",
-    "g7-108": "g7.mlp.clamp.configs",
-    "g7-109": "g7.mlp.clamp.positions"
+    "g7-036": "g7.captures"
   },
   "findings/quantized-speedup-conditions/README.md": {
     "g7-054": "g7.rate.gate.64.coreai.fp16",
@@ -114,5 +104,13 @@
   },
   "workarounds/README.md": {
     "g7-001": "g7.coreai.gate.1024.a8w4-over-w4a16.speed"
+  },
+  "findings/coreml-coreai-same-codes/METHOD.md": {
+    "g7-074": "g7.mlp.a8.configs",
+    "g7-075": "g7.rounds",
+    "g7-076": "g7.blocks",
+    "g7-077": "g7.configs",
+    "g7-078": "g7.blocks",
+    "g7-079": "g7.power-samples"
   }
 }

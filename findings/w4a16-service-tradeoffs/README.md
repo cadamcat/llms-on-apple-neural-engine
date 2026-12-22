@@ -10,14 +10,14 @@ beside ANE inference than beside GPU inference.
 Three conditions travel with these observations: an unintended Ventura dynamic screensaver
 ran during the experiment, five of six coexistence groups had unmatched starting
 temperatures, and the power capture failed its acceptance rules, so energy is undetermined.
-[G2 scope](../../docs/SCOPE.md#g2-service-observations).
+[G2 scope](METHOD.md#test-conditions-and-limits).
 
 ## The comparison
 
 One Gemma 4 12B first-layer full MLP, same-source Q4_0 weights, FP16 input and
 output. The native Swift host requests Core AI Neural Engine specialization;
 MLX supplies the GPU baseline. The request includes gate, up, GELU_tanh/product
-and down. The [method](../../docs/METHODS.md#g2-component-service-protocol)
+and down. The [method](METHOD.md#procedure)
 defines each timing boundary and the separate numerical references.
 
 ![All three host rates and their medians across seven MLP sizes.](../../docs/figures/g2-throughput.svg)
@@ -131,7 +131,7 @@ fields for every service event, all audited temperature/fan/resource samples,
 the original classifications and source identities. Recalculation needs no Apple
 hardware. Replaying the full numerical/device audit or rerunning the experiment
 still needs the closed workspace and model assets; the public CLI does not yet
-provide a G2 suite. See [reproduction levels](../../docs/REPRODUCING.md#g2-recomputation-and-device-replay).
+provide a G2 suite. See [reproduction levels](METHOD.md#rebuild-the-records).
 
 This is a separate W4A16 experiment. A8W4 is paused; its reopening conditions are in
 [RESEARCH.md](../../docs/RESEARCH.md).

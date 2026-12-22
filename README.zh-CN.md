@@ -37,7 +37,7 @@
 
 图中 G4 A 的 ANE 路径 decode 窗口内，组件能量有 <!-- claim:g4a.ane-arm-gpu-decode-share@g4a-046 -->32–58%<!-- /claim --> 记在整机 GPU 计数器上，尚未归属到具体进程或算子。这些是 CPU＋GPU＋ANE 软件能量估计，不扣空载，每个块各自通过能耗验收；ANE <!-- claim:g4a.n.4096@g4a-047 -->4K<!-- /claim --> 两个块运行期间 CPU 计数器被其他活动抬高。† 标记 CPU 功率高于相邻档的块。须线描述采样时间边界，不代表传感器精度；这些不是整机输入电量。
 
-[方法与边界](docs/SCOPE.md#g4-a-matched-graph-observations) · [详细文章](articles/zh/06-按输入匹配的ANE固定图.md) · [此前 256 / 2K / 32K 三档图的结果](findings/qwen3-4b-prefill-decode/)
+[方法与边界](findings/qwen3-4b-graph-capacity/METHOD.md#matched-graphs-conditions-and-limits) · [详细文章](articles/zh/06-按输入匹配的ANE固定图.md) · [此前 256 / 2K / 32K 三档图的结果](findings/qwen3-4b-prefill-decode/)
 
 ## 在什么机器上测的
 
@@ -103,7 +103,7 @@
 
 **状态。** 研究产物，不是受支持的产品。尚无外部复现；G6 在同一台机器的新宿主会话中重复了 G4 A 的全部测点。G3、G4 A 与 G6 已有完整模型速度与软件组件能量，广泛的模型质量评测仍待完成。G2 有三个
 限定条件：运行中有意外加载的动态屏保（收尾后才发现）；六个共存组中五组热起始不匹配；功率采集
-失败，能耗未判定。[G2 边界](docs/SCOPE.md#g2-service-observations) · [RESEARCH.md](docs/RESEARCH.md)
+失败，能耗未判定。[G2 边界](findings/w4a16-service-tradeoffs/METHOD.md#test-conditions-and-limits) · [RESEARCH.md](docs/RESEARCH.md)
 
 ## 早期组件测量（G2）
 
@@ -160,7 +160,7 @@ G2 测量一个原生 W4A16 MLP，GPU 基线使用 MLX。下图的单位是组�
 先选要复现的结果：下方 `ane-scope run` 命令运行合成设备套件；首页 G2 的速度、内存、温度与风扇
 观察用 `python scripts/verify_g2.py` 离线重算；完整模型用 `python scripts/verify_g4a.py`、`python scripts/verify_g6.py` 与 `python scripts/verify_g3.py`。G2 设备重跑仍需研究工作区与模型资产。
 [命令与结果对应表](docs/REPRODUCING.md#run) ·
-[当前源码的设备验证状态](docs/VALIDATION.md#current-checkout-versus-the-measured-source)
+[当前源码的设备验证状态](docs/REPRODUCING.md#current-checkout-versus-the-measured-source)
 
 ```sh
 uv sync --locked --extra apple

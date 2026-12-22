@@ -22,4 +22,4 @@ python scripts/summarize.py
 python scripts/render_figures.py --check
 ```
 
-Run from the repository root. These commands use only the standard library and do not execute a device. Raw request work and the selected power fields are rechecked; original model quality, asset preparation and all-channel capture audits remain separately identified runtime records. [Scope](../../../docs/SCOPE.md#g3-complete-model-observations) · [Method](../../../docs/METHODS.md#g3-complete-model-stages) · [Article](../../../articles/05-qwen3-4b-prefill-decode-energy.md).
+Run from the repository root. These commands use only the standard library and do not execute a device. Raw request work and the selected power fields are rechecked; original model quality, asset preparation and all-channel capture audits remain separately identified runtime records. [Scope](../../../findings/qwen3-4b-prefill-decode/METHOD.md#test-conditions-and-limits) · [Method](../../../findings/qwen3-4b-prefill-decode/METHOD.md#procedure) · [Article](../../../articles/05-qwen3-4b-prefill-decode-energy.md).

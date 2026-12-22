@@ -273,11 +273,11 @@ def derive(bundle=None, repo=None):
 
 
 def measurements(data):
-    lines = ['## G4 A: Qwen3-4B FP16 with matched fixed ANE graphs', '',
+    lines = ['## Matched graphs', '',
         'Six inputs, each with an ANE graph of capacity N + 256 rounded up; the GPU uses its 32K asset. '
         'Decode is three teacher-forced 256-step requests timed from the first to the last token; prefill is a block of one-token requests timed over the block. '
         'Energy is CPU + GPU + ANE software component energy at the 2-second lag, admitted per block, without idle subtraction. '
-        '[Scope](SCOPE.md#g4-a-matched-graph-observations) · [Source bundle](../' + BASE + '/).', '',
+        '[Conditions and limits](METHOD.md#matched-graphs-conditions-and-limits) · [Source bundle](../../' + BASE + '/).', '',
         '| Stage | Input N | ANE capacity | GPU token/s | ANE token/s | GPU / ANE speed | GPU J/token | ANE J/token | ANE / GPU J/token | Without CPU |',
         '|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|']
     for p in data['pairs']:

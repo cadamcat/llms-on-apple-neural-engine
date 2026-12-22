@@ -192,10 +192,10 @@ def derive(bundle=None):
 
 
 def measurements(data):
-    lines = ['## G3: complete Qwen3-4B FP16', '',
+    lines = ['## Complete Qwen3-4B FP16 on three graphs', '',
         'Warmed stage blocks on one M5 Pro. Rate, mean power and energy use the same block. '
         'Energy is CPU + GPU + ANE software component energy, without idle subtraction or recovery. '
-        '[Scope](SCOPE.md#g3-complete-model-observations) · [Source bundle](../'+BASE+'/).', '',
+        '[Conditions and limits](METHOD.md#test-conditions-and-limits) · [Source bundle](../../'+BASE+'/).', '',
         '| Stage | Input / initial KV | GPU token/s | ANE token/s | GPU / ANE speed | GPU W | ANE W | GPU J/token | ANE J/token | ANE / GPU J/token [timing bounds] |',
         '|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|']
     for p in data['pairs']:
@@ -221,7 +221,7 @@ def measurements(data):
         lines.append(f"| {r['context']:,} | {r['arm']} | {r['prefill_rate']:.3f} | {r['decode_rate']:.3f} | {r['prefill_seconds']:.6f} |")
     work = data['work']
     lines += ['', '### Implied compute and weight-read bandwidth', '',
-        f"Derived from the rates above and [model-structure.json](../{BASE}/model-structure.json). "
+        f"Derived from the rates above and [model-structure.json](../../{BASE}/model-structure.json). "
         f"Prefill counts two FLOPs per projection weight per token ({work['projection_parameters']:,} weights) "
         f"and lists attention separately. Decode assumes every FP16 weight ({work['weight_bytes']:,} bytes) "
         f"and the existing KV cache are read once per step, summing the growing KV over the whole block. "

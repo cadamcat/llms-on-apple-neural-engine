@@ -8,19 +8,6 @@
   "docs/RESEARCH.md": {
     "g8-102": "g8.int4-over-coreai.same-phase.speed"
   },
-  "docs/SCOPE.md": {
-    "g8-061": "g8.configs",
-    "g8-062": "g8.rounds",
-    "g8-063": "g8.blocks",
-    "g8-064": "g8.rejected"
-  },
-  "docs/VALIDATION.md": {
-    "g8-065": "g8.configs",
-    "g8-066": "g8.rejected",
-    "g8-067": "g8.blocks",
-    "g8-068": "g8.power-samples",
-    "g8-069": "g8.max-relative-l2"
-  },
   "findings/README.md": {
     "g8-057": "g8.int4-over-coreai.same-phase.speed",
     "g8-058": "g8.int4-over-fp16.other.speed",
@@ -79,12 +66,23 @@
     "g8-046": "g8.g7-agreement.count",
     "g8-047": "g8.g7-agreement",
     "g8-048": "g8.g7-agreement.mlp.1024.fp16",
+    "g8-055": "g8.rate.mlp.1024.int8-lut",
     "g8-049": "g8.idle.follow-up.start",
     "g8-050": "g8.idle.original.start",
     "g8-051": "g8.blocks",
     "g8-052": "g8.calls",
     "g8-053": "g8.power-samples",
-    "g8-054": "g8.captures",
-    "g8-055": "g8.rate.mlp.1024.int8-lut"
+    "g8-054": "g8.captures"
+  },
+  "findings/coreml-direct-int4/METHOD.md": {
+    "g8-061": "g8.configs",
+    "g8-062": "g8.rounds",
+    "g8-063": "g8.blocks",
+    "g8-064": "g8.rejected",
+    "g8-065": "g8.configs",
+    "g8-066": "g8.rejected",
+    "g8-067": "g8.blocks",
+    "g8-068": "g8.power-samples",
+    "g8-069": "g8.max-relative-l2"
   }
 }

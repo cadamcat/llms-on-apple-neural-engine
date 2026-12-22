@@ -3,7 +3,7 @@
 A separate native W4A16 component experiment on 2026-09-11, imported from the
 closed workspace by [import_g2.py](../import_g2.py). It is not a fresh run of the
 public package. The [finding](../../../findings/w4a16-service-tradeoffs/) explains
-the results; [scope](../../../docs/SCOPE.md#g2-service-observations) defines their limits.
+the results; [scope](../../../findings/w4a16-service-tradeoffs/METHOD.md#test-conditions-and-limits) defines their limits.
 
 | File | Contents |
 |---|---|

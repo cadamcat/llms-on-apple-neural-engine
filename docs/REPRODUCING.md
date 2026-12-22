@@ -69,9 +69,9 @@ Choose the command for the result you want to inspect:
 | Wide versus K32-decomposed speed | `.venv/bin/ane-scope run --suite split --output runs/my-split` | Synthetic device benchmark |
 
 G2 device replay still requires the research workspace and model assets; see
-[G2 reproduction levels](#g2-recomputation-and-device-replay). The current Python
+[G2 reproduction levels](../findings/w4a16-service-tradeoffs/METHOD.md#rebuild-the-records). The current Python
 orchestration also awaits a new device smoke after source changes; see the
-[validation status](VALIDATION.md#current-checkout-versus-the-measured-source).
+[validation status](#current-checkout-versus-the-measured-source).
 
 ```sh
 .venv/bin/ane-scope run --suite smoke --output runs/my-smoke
@@ -118,6 +118,16 @@ repeated loads even when every owned process has closed; see
 [the finding](../findings/ane-compiler-service-disk/). The free-percentage metric is the value
 printed by `memory_pressure -Q`, not a direct free-byte count. These are
 conservative experiment boundaries, not claims about total model memory.
+
+Across the exploratory smoke, compatibility retry, throughput, split and
+clean-wheel smoke runs, sampled owned-tree RSS peaked at about **0.436 GiB**,
+the free-percentage metric stayed at **80% or above**, and swap stayed at
+**2.38 MiB**. The largest individual result tree was about **1080 MiB**. All of
+these stayed inside the frozen limits.
+
+Transient peaks, and framework or compiler services outside the owned process
+tree, are not fully measured. Power, whole-machine energy and long-term thermal
+behaviour were not tested in these fresh suites.
 
 ## Evidence layout
 
@@ -185,153 +195,31 @@ version-pinned interfaces. A future package or compiler version may need a
 separately reviewed adapter. Do not silently accept an asset the audit cannot
 parse — a parse failure is the check working.
 
-The current [validation record](VALIDATION.md#current-checkout-versus-the-measured-source)
+The current [validation record](#current-checkout-versus-the-measured-source)
 separates recorded device checks from later source changes. The identity report
 is portable and does not load a model. After an intentional source edit, review
 its differences and run `python scripts/check_source_identity.py --write` to
 update that comparison; this does not mark the edit device-validated.
 
-## G2 recomputation and device replay
+## Current checkout versus the measured source
 
-```sh
-python scripts/verify_g2.py
-python scripts/summarize.py
-python scripts/render_figures.py --check
-```
+The current `_coreai.py`, `_coreml.py`, `cli.py`, `common.py`, `controller.py`,
+`evidence.py`, `exporting.py` and `guard.py` differ from all three selected run
+identities. `pyproject.toml` differs from the throughput and split identities after
+description and project-name edits on 2026-09-11 and the author change on 2026-09-15. `uv.lock` also differs from those
+identities after the project rename; dependency versions and hashes are unchanged.
+Both Swift hosts and the numerical reference still match.
+The [current identity report](../results/validation/source-identity.json)
+lists each recorded and current SHA256; recompute it with
+`python scripts/check_source_identity.py --check`.
 
-These standard-library commands read the imported [G2 bundle](../results/historical/g2-w4a16-night/).
-The first checks file identities and recomputes per-host timing, all-arrival
-service accounting, matched-input identities, thermal classifications and sampled
-resource peaks. The next two check the derived tables and SVG identities.
-No command here launches a model, changes system settings or requests power privileges.
+The stored `source_matches_run: true` fields describe the **original check**,
+not today's changed Python code. Portable tests and scalar
+recalculation can check arithmetic and recorded evidence; they cannot replace a
+new device smoke run of this checkout. The source differences are not, by
+themselves, evidence of a regression or of semantic equivalence. Fresh device
+validation of the changed orchestration remains pending.
 
-| Level | Available here | What is still needed |
-|---|---|---|
-| Recompute the published scalar observations | Yes: selected fields for every service event and all relevant sensor samples | Python standard library |
-| Repeat the original complete device/asset audit | Imported result and identities only | Original unified logs, numerical outputs, assets and workspace audit tools |
-| Rerun the G2 device protocol | Not a public CLI suite | Model preparation, native/GPU hosts, guarded G2 controller and a compatible Apple host |
-
-With the closed workspace available, `results/historical/import_g2.py` accepts
-explicit `--workspace` and `--output` paths; the latter must be a new directory.
-It extracts scalar fields only; the sources it names are not independently inspectable.
-
-A future device replay should freeze its own display conditions and verify
-what happens after the screen has been idle. Normal system background is not a
-zero-process admission requirement. Any new results belong in a new run, separate from the
-Ventura-conditioned r4 observations and their failed power acceptance.
-
-## G3 recomputation and device replay
-
-```sh
-python scripts/verify_g3.py
-python scripts/summarize.py
-python scripts/render_figures.py --check
-```
-
-These standard-library commands check the complete-model bundle without an Apple device. The first re-parses selected power plist fields, validates every request's clocks and KV work, and recomputes coverage and stage metrics. The others check published numbers and generated SVG identity. The model weights, compiled assets and original reference logits are outside the portable bundle.
-
-For a research workspace containing the closed source runs, create a new import directory explicitly:
-
-```sh
-python results/historical/import_g3.py --workspace /path/to/research-workspace --output /path/to/new-g3-bundle
-python scripts/verify_g3.py --bundle /path/to/new-g3-bundle
-```
-
-Device replay needs the fixed model revision, separately exported ANE/GPU FP16 assets, the recorded Swift host and Core AI environment, input IDs, reference controls and an authenticated software capture. Those are identified in protocol.json and provenance.json. This repository's synthetic `ane-scope run` suites do not run the full-model G3 experiment. A portable full-model device launcher is not included.
-
-## G4 A recomputation
-
-```sh
-python scripts/verify_g4a.py
-python scripts/verify_ane_compiler_disk.py
-python scripts/summarize.py
-python scripts/render_figures.py --check
-```
-
-The first checks every request's clocks, KV contract and configured query, and walks the boundary requests' graph events. It compares request statistics and each block's rate, energy bounds, normalization and admission with the recorded summary; it also recomputes the G3 comparison from the G3 bundle. The second recomputes the disk observations. Neither needs a device.
-
-To rebuild from a research workspace containing the closed run, write new directories:
-
-```sh
-python results/historical/import_g4a.py --workspace /path/to/research-workspace --output /path/to/new-g4a --leak-output /path/to/new-disk-evidence
-python scripts/verify_g4a.py --bundle /path/to/new-g4a
-```
-
-Device replay needs the six ANE tier assets and the GPU asset identified in asset-identity.json, the recorded Swift host, a sudo-authenticated power capture and enough free disk for every ANE load in the run. A portable launcher is not included.
-
-## G6 recomputation
-
-```sh
-python scripts/verify_g6.py
-python scripts/summarize.py
-```
-
-The verifier checks every request's clocks, KV contract and query width, the boundary graph events, the admission-log placement counts and each block's rate, energy and admission against the recorded summary, and divides the repeat blocks by G4 A recomputed from its bundle. It needs no device.
-
-To rebuild from a research workspace containing the closed run:
-
-```sh
-python results/historical/import_g6.py --workspace /path/to/research-workspace --output /path/to/new-g6
-python scripts/verify_g6.py --bundle /path/to/new-g6
-```
-
-Device replay needs the G6 FP16 and W4 tiers and the W4 codes identified in asset-identity.json, the G4 A assets, both host binaries and a sudo-authenticated power capture. A portable launcher is not included.
-
-The short decode query outcomes are checked with `python findings/ane-short-decode-query/repro/verify.py`; the device steps and archived scripts are in [its reproduction](../findings/ane-short-decode-query/repro/README.md). Rebuild the recorded outcomes from a research workspace with `python results/historical/import_short_query.py --workspace /path/to/research-workspace --output /path/to/new-recorded`. The palettized placement pair is checked with `python findings/coreai-palettized-weights-gpu/repro/verify.py` and rebuilt with `python results/historical/import_palettized_placement.py`; its device steps are in [that reproduction](../findings/coreai-palettized-weights-gpu/repro/README.md).
-
-## G7 recomputation
-
-```sh
-python scripts/verify_g7.py
-python findings/coreai-qdq-multiply-scale/repro/coreml/verify.py
-python scripts/summarize.py
-```
-
-The first re-applies every admission rule to the recorded controls and recomputes every block's speed and component energy against the recorded measurement; the second checks the Core ML QDQ probe's outputs, graphs and placement. Neither needs a device.
-
-To rebuild from a research workspace containing the closed run and the probe runs:
-
-```sh
-python results/historical/import_g7.py --workspace /path/to/research-workspace --output /path/to/new-g7
-python scripts/verify_g7.py --bundle /path/to/new-g7
-python results/historical/import_qdq_coreml.py --workspace /path/to/research-workspace --output /path/to/new-coreml-recorded
-```
-
-Device replay needs the E4B codes and scales, both exporters, the host and a sudo-authenticated power capture; a portable launcher is not included. The Core ML probe needs no model: see [its reproduction](../findings/coreai-qdq-multiply-scale/repro/README.md#core-ml).
-
-## G8 recomputation
-
-```sh
-python scripts/verify_g8.py
-python scripts/summarize.py
-```
-
-The first checks every saved representation's operators, codes and decoded-weight identity, re-applies the admission rules to the recorded controls under each phase's clock mapping and to the rejected admissions, and recomputes every block's speed and component energy against the recorded measurement. `summarize.py` regenerates the G8 tables, including the comparison with the G7 bundle. Neither needs a device.
-
-To rebuild from a research workspace containing both closed phases:
-
-```sh
-python results/historical/import_g8.py --workspace /path/to/research-workspace --output /path/to/new-g8
-python scripts/verify_g8.py --bundle /path/to/new-g8
-```
-
-Device replay needs the E4B codes and scales, the Core ML exporter, G7's Core AI export and host, and a sudo-authenticated power capture; a portable launcher is not included.
-
-## G1-W and G5 recomputation
-
-```sh
-python scripts/verify_g1w.py
-python scripts/verify_g5.py
-python findings/coreai-qdq-multiply-scale/repro/verify.py
-```
-
-The first two recompute every timing, paired speed and fitted line from the bundled calls and check them against the summaries recorded when each round closed; relative L2 values are imported scalars. The third checks the QDQ probe's raw outputs, controls and the scale-substitution rule. None needs a device or third-party package.
-
-The QDQ probe runs on a Mac without a model: see [its reproduction](../findings/coreai-qdq-multiply-scale/repro/README.md). The E4B graphs need the fixed checkpoint revision and the research workspace's exporters, and G5 needs its FP16 attention inputs; neither is in this repository. To rebuild the bundles from a workspace, write new directories:
-
-```sh
-python results/historical/import_g1w.py --source-root /path/to/research-workspace --output /path/to/new-g1w --probe-output /path/to/new-probe-records
-python results/historical/import_g5.py --source-root /path/to/research-workspace --output /path/to/new-g5
-python scripts/verify_g1w.py --bundle /path/to/new-g1w
-python scripts/verify_g5.py --bundle /path/to/new-g5
-```
+The local correction pass passed the portable tests, the historical and native
+follow-up recalculations, the registered-number checks and figure regeneration.
+No model was loaded and no device result was refreshed during that pass.

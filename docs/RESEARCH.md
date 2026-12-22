@@ -58,7 +58,7 @@ short memory gate and must remain a separate result.
 | **Does it lower energy and thermal pressure?** | Equal completed work first; then equal service rate | J/request, J/token, mean power, sustained temperature and fan state — G2: at equal load fans stayed at idle on both engines; energy undetermined |
 | **Does it actually free the GPU?** | Foreground task alone, then with GPU inference, then with ANE inference | Foreground throughput or frame time — read the **p99, not the mean** — with the LLM's own response recorded alongside |
 
-G4 A held model, input, precision and GPU baseline fixed and gave each input a matched ANE graph: most of G3's long-input penalty went away and the GPU stayed faster ([finding](../findings/qwen3-4b-graph-capacity/)). ANE still slows with context more than its modelled work explains. [G6](SCOPE.md#g6-decode-query-w4-and-repeat) removed four of the seven padded query positions per step and decode ran at <!-- claim:g6.q4-q8-speed@g6-001 -->1.001–1.008×<!-- /claim --> the speed, so this reduction brought little speed benefit. The compiled work may not shrink in proportion to the logical width; attention compute, fixed-graph work and host overhead remain unseparated, and a one-position query does not execute. The system GPU counter records a large share of the component energy during ANE-path decode, <!-- claim:g6.decode-gpu-energy@g6-002 -->0.257–0.265 J/token<!-- /claim --> per token with either query width; its process and operation sources are unassigned. Equal-rate service and foreground coexistence remain
+G4 A held model, input, precision and GPU baseline fixed and gave each input a matched ANE graph: most of G3's long-input penalty went away and the GPU stayed faster ([finding](../findings/qwen3-4b-graph-capacity/)). ANE still slows with context more than its modelled work explains. [G6](../findings/qwen3-4b-graph-capacity/METHOD.md#repeat-and-query-width-conditions-and-limits) removed four of the seven padded query positions per step and decode ran at <!-- claim:g6.q4-q8-speed@g6-001 -->1.001–1.008×<!-- /claim --> the speed, so this reduction brought little speed benefit. The compiled work may not shrink in proportion to the logical width; attention compute, fixed-graph work and host overhead remain unseparated, and a one-position query does not execute. The system GPU counter records a large share of the component energy during ANE-path decode, <!-- claim:g6.decode-gpu-energy@g6-002 -->0.257–0.265 J/token<!-- /claim --> per token with either query width; its process and operation sources are unassigned. Equal-rate service and foreground coexistence remain
 separate questions about background use.
 
 The objectives interact but remain distinct. Lower sustained power can still
@@ -114,7 +114,7 @@ with thermal/coexistence observations whose display sensitivity remains to be te
 judging on one question: which uncertain mechanism does it distinguish?
 
 See [RELATED_WORK.md](RELATED_WORK.md) for the neighbouring projects this should
-be compared against, and [HISTORICAL.md](HISTORICAL.md) for the imported records
+be compared against, and [HISTORICAL.md](PROVENANCE.md) for the imported records
 that preceded this package.
 
 ## What G2 changes

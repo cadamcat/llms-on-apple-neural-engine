@@ -40,7 +40,7 @@ For <!-- claim:g3.n.1024@g3-021 -->1K<!-- /claim --> prefill, mean CPU + GPU + A
 
 Across <!-- claim:g3.short-contexts@g3-026 -->500–2K<!-- /claim --> prefill, ANE energy per input token is <!-- claim:g3.short-prefill-energy-x@g3-027 -->0.70–0.75×<!-- /claim --> the GPU's. At <!-- claim:g3.long-contexts@g3-028 -->4K–16K<!-- /claim -->, it is <!-- claim:g3.long-prefill-energy-ratio@g3-029 -->2.08–2.43×<!-- /claim --> as much. The long-context ANE path draws little power but runs long enough to use more energy per token. Short-context decode is close; its timing-attribution ranges include equal energy. At <!-- claim:g3.decode-long-contexts@g3-030 -->2K–16K<!-- /claim -->, ANE decode uses <!-- claim:g3.long-decode-energy-ratio@g3-031 -->1.67–2.37×<!-- /claim --> as much component energy per token.
 
-The primary quantity is the software CPU + GPU + ANE energy sum during the work interval, without subtracting an idle baseline. It is neither wall-input energy nor energy attributed exclusively to the named accelerator. The two paths have different thermal starts, and observer overhead was not independently isolated. The source power fields, receipt clocks, timing assumptions and sensitivity calculations are described in [METHODS](../docs/METHODS.md#g3-complete-model-stages).
+The primary quantity is the software CPU + GPU + ANE energy sum during the work interval, without subtracting an idle baseline. It is neither wall-input energy nor energy attributed exclusively to the named accelerator. The two paths have different thermal starts, and observer overhead was not independently isolated. The source power fields, receipt clocks, timing assumptions and sensitivity calculations are described in [METHODS](../findings/qwen3-4b-prefill-decode/METHOD.md#procedure).
 
 ## 4. The supplementary pair and the coverage curves
 
@@ -52,7 +52,7 @@ The initial coverage requests include first-use effects that the warmed blocks n
 
 ![Successive decode segments as KV grows.](../docs/figures/g3-decode-kv.svg)
 
-The KV plot divides each decode request into consecutive segments. It shows behaviour inside the measured continuation, not independent repetitions. The [generated tables](../docs/MEASUREMENTS.md#g3-complete-qwen3-4b-fp16) give exact rates, component energy, work counts and source runs.
+The KV plot divides each decode request into consecutive segments. It shows behaviour inside the measured continuation, not independent repetitions. The [generated tables](../findings/qwen3-4b-prefill-decode/MEASUREMENTS.md) give exact rates, component energy, work counts and source runs.
 
 ## 5. What to test next
 
@@ -60,4 +60,4 @@ The next useful comparison changes the ANE context ladder while keeping weights,
 
 **(2026-09-13)** [Article 06](06-qwen3-4b-matched-graphs.md) reports that comparison: with an ANE graph sized to each input, most of the long-context slowdown and extra energy went away, and the GPU stayed faster.
 
-G3 leaves the existing quantization results as separate experiments. It uses FP16, so it does not establish an A8W4 benefit. G2's component coexistence and fan results answer other questions. [Scope](../docs/SCOPE.md#g3-complete-model-observations) · [Portable evidence](../results/historical/g3-qwen3-4b/) · [Recompute](../docs/REPRODUCING.md#g3-recomputation-and-device-replay).
+G3 leaves the existing quantization results as separate experiments. It uses FP16, so it does not establish an A8W4 benefit. G2's component coexistence and fan results answer other questions. [Scope](../findings/qwen3-4b-prefill-decode/METHOD.md#test-conditions-and-limits) · [Portable evidence](../results/historical/g3-qwen3-4b/) · [Recompute](../findings/qwen3-4b-prefill-decode/METHOD.md#rebuild-the-records).

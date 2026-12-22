@@ -124,15 +124,15 @@ def quoted_values(data):
              f"{speed['b1024_vs_b4096.resident']:.3f}×"]
     return {'findings/attention-product-precision/README.md': page,
             'findings/README.md': index,
-            'docs/VALIDATION.md': [f"{data['timed_operations']:,}"]}
+            'findings/attention-product-precision/METHOD.md': [f"{data['timed_operations']:,}"]}
 
 
 def measurements(data):
     ms, speed, n = data['absolute_ms'], data['speed'], data['numerics']
-    lines = ['## G5 weight-free attention', '',
+    lines = ['## Weight-free attention', '',
              'Q64 over 4,096 keys, 32 query and 8 key-value heads of size 128. Times are the median of '
              'block-mean ms per operation over three processes; speeds are medians of paired block ratios. '
-             'Relative L2 values are imported. [Finding](../findings/attention-product-precision/).', '',
+             'Relative L2 values are imported. [Conditions and limits](METHOD.md#test-conditions-and-limits).', '',
              '| Path | Resident (ms) | With layout conversion and readback (ms) | Speed vs reference path, resident / with transfer |',
              '|---|---:|---:|---:|']
     rows = [('dense', 'dense softmax → P @ V', '—'),

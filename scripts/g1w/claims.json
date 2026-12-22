@@ -41,17 +41,6 @@
     "g1w-008": "g1w.e4b.native.speed"
   },
   "findings/coreai-qdq-multiply-scale/README.md": {
-    "g1w-001": "g1w.e4b.1.bare.l2",
-    "g1w-002": "g1w.e4b.8.bare.l2",
-    "g1w-003": "g1w.e4b.1.native.l2",
-    "g1w-004": "g1w.e4b.8.native.l2",
-    "g1w-005": "g1w.e4b.1.clip-product.l2",
-    "g1w-006": "g1w.e4b.8.clip-product.l2",
-    "g1w-007": "g1w.e4b.native.speed",
-    "g1w-008": "g1w.e4b.clip-product.speed",
-    "g1w-009": "g1w.e4b.coarse-speed-span",
-    "g1w-010": "g1w.e4b.coarse-calls",
-    "g1w-011": "g1w.gelu.zero-output",
     "g1w-012": "g1w.probe.s16.scale",
     "g1w-013": "g1w.probe.s16.reference",
     "g1w-014": "g1w.probe.s16.observed",
@@ -67,7 +56,18 @@
     "g1w-024": "g1w.probe.s2.scale",
     "g1w-025": "g1w.probe.s2.reference",
     "g1w-026": "g1w.probe.s2.observed",
-    "g1w-027": "g1w.probe.s2-clip.observed"
+    "g1w-027": "g1w.probe.s2-clip.observed",
+    "g1w-001": "g1w.e4b.1.bare.l2",
+    "g1w-002": "g1w.e4b.8.bare.l2",
+    "g1w-003": "g1w.e4b.1.native.l2",
+    "g1w-004": "g1w.e4b.8.native.l2",
+    "g1w-005": "g1w.e4b.1.clip-product.l2",
+    "g1w-006": "g1w.e4b.8.clip-product.l2",
+    "g1w-007": "g1w.e4b.native.speed",
+    "g1w-008": "g1w.e4b.clip-product.speed",
+    "g1w-009": "g1w.e4b.coarse-speed-span",
+    "g1w-010": "g1w.e4b.coarse-calls",
+    "g1w-011": "g1w.gelu.zero-output"
   },
   "findings/quantized-speedup-conditions/README.md": {
     "g1w-001": "g1w.weights.zero-fraction",
@@ -177,7 +177,7 @@
     "g1w-002": "g1w.density.old.speed",
     "g1w-003": "g1w.codebook.full.a8-over-fp16"
   },
-  "docs/VALIDATION.md": {
+  "findings/quantized-speedup-conditions/METHOD.md": {
     "g1w-001": "g1w.measured-calls"
   }
 }

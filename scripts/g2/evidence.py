@@ -304,10 +304,10 @@ def table(headers, records):
 def measurements(data):
     """Short generated tables; all independent blocks remain in the evidence bundle."""
     fans = {r['group']: r for r in data['p3_fans']}; floor = data['fan_floor']
-    lines = ['## G2: native W4A16 service observations','',
+    lines = ['## Native W4A16 service','',
         'Imported from a separate 2026-09-11 run. One first-layer MLP; positions are not tokens. '
         'Ventura dynamic screensaver reported after the run; effect unquantified. '
-        '[Finding](../findings/w4a16-service-tradeoffs/) · [Scope](SCOPE.md#g2-service-observations)','',
+        '[Conditions and limits](METHOD.md#test-conditions-and-limits)','',
         table(['Positions','ANE positions/s','GPU positions/s','ANE / GPU'],[
             [r['positions'],f"{r['C']['positions_per_second']:,.2f}",f"{r['G']['positions_per_second']:,.2f}",f"{r['C_over_G']:.4f}×"] for r in data['medians']]),'',
         'Each rate is the median of three independent host rates; each host rate uses 30 measured calls.','',

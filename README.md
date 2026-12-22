@@ -37,7 +37,7 @@ Across G4 A and G6, <!-- claim:g6.short-contexts@g6-005 -->500–2K<!-- /claim -
 
 In the plotted G4 A run, during ANE-path decode, <!-- claim:g4a.ane-arm-gpu-decode-share@g4a-046 -->32–58%<!-- /claim --> of the component energy is recorded by the system GPU counter; its process and operation sources are unassigned. These are CPU + GPU + ANE software energy estimates, without idle subtraction, and each block passed its own energy checks. The CPU counter was raised by other activity during the ANE <!-- claim:g4a.n.4096@g4a-047 -->4K<!-- /claim --> blocks. The † marks elevated CPU power relative to neighbouring inputs. Whiskers describe sample-timing bounds, not sensor accuracy; these are not wall-power measurements.
 
-[Method and scope](docs/SCOPE.md#g4-a-matched-graph-observations) · [Repeat and query width](findings/qwen3-4b-graph-capacity/#repeat-and-decode-query-width) · [Detailed article](articles/06-qwen3-4b-matched-graphs.md) · [The earlier 256 / 2K / 32K results](findings/qwen3-4b-prefill-decode/)
+[Method and scope](findings/qwen3-4b-graph-capacity/METHOD.md#matched-graphs-conditions-and-limits) · [Repeat and query width](findings/qwen3-4b-graph-capacity/#repeat-and-decode-query-width) · [Detailed article](articles/06-qwen3-4b-matched-graphs.md) · [The earlier 256 / 2K / 32K results](findings/qwen3-4b-prefill-decode/)
 
 ## Measured on
 
@@ -113,7 +113,7 @@ The complete-model comparison and the component experiments have separate eviden
 yet; G6 repeated every G4 A arm in new host sessions on the same machine. G3, G4 A and G6 add complete-model speed and software component energy; broad model-quality evaluation remains open. Three conditions qualify G2: an animated
 screensaver was running, found after the run; five of six coexistence groups had unmatched
 thermal starts; and the power capture failed, so energy is undetermined.
-[G2 scope](docs/SCOPE.md#g2-service-observations) · [RESEARCH.md](docs/RESEARCH.md)
+[G2 scope](findings/w4a16-service-tradeoffs/METHOD.md#test-conditions-and-limits) · [RESEARCH.md](docs/RESEARCH.md)
 
 ## Earlier component measurements (G2)
 
@@ -177,7 +177,7 @@ Choose the result to reproduce: the `ane-scope run` commands below execute synth
 device suites. Recompute the complete-model results with `python scripts/verify_g4a.py`, `python scripts/verify_g6.py` and `python scripts/verify_g3.py`, and G2 speed, memory, temperature and fan observations with
 `python scripts/verify_g2.py`; G2 device replay still needs the research workspace and
 model assets. [Commands by result](docs/REPRODUCING.md#run) ·
-[current-source device validation](docs/VALIDATION.md#current-checkout-versus-the-measured-source).
+[current-source device validation](docs/REPRODUCING.md#current-checkout-versus-the-measured-source).
 
 ```sh
 uv sync --locked --extra apple

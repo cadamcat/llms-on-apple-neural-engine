@@ -244,18 +244,18 @@ def quoted_values(data):
         'articles/01-measuring-ane-performance.md': fixture + [_x(codebook['old']['a8_over_fp16']), headline[0]],
         'articles/zh/01-如何验证ANE的量化加速.md': fixture + [_x(codebook['old']['a8_over_fp16']), headline[0]],
         'docs/SCOPE.md': fixture,
-        'docs/VALIDATION.md': [f"{data['measured_calls']:,}"],
+        'findings/quantized-speedup-conditions/METHOD.md': [f"{data['measured_calls']:,}"],
     }
 
 
 def measurements(data):
-    """Tables for docs/MEASUREMENTS.md."""
+    """Tables for the finding's MEASUREMENTS.md."""
     depth, e4b = data['depth'], data['e4b']
     times, speeds = depth['mean_p50_ms'], depth['a8_over_w4a16']
-    lines = ['## G1-W quantized speed conditions', '',
+    lines = ['## Quantized speed conditions', '',
              'API latency of awaited `function.run`. Synthetic layers are 512 → 512 1×1 convolutions over '
              '4,096 positions. p50 is the mean of two process medians; speed is the geometric mean of '
-             'the paired W4A16/A8W4 ratios. [Finding](../findings/quantized-speedup-conditions/).', '',
+             'the paired W4A16/A8W4 ratios. [Conditions and limits](METHOD.md#test-conditions-and-limits).', '',
              '| Graph | W4A16 p50 (ms) | A8W4 p50 (ms) | A8W4 speed vs W4A16 |', '|---|---:|---:|---:|']
     for n in DEPTHS:
         lines.append(f"| {n} layer{'s' if n > 1 else ''}, QDQ at both ends and between layers | {times[f'bare-{n}']:.4f} "

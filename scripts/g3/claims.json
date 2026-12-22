@@ -139,16 +139,16 @@
     "g3-036": "g3.coverage.500.gpu-prefill-rate",
     "g3-037": "g3.prefill.500.gpu-rate"
   },
-  "docs/SCOPE.md": {
+  "docs/METHODS.md": {
+    "g3-002": "g3.primary-lag"
+  },
+  "findings/qwen3-4b-prefill-decode/METHOD.md": {
     "g3-001": "g3.contexts",
     "g3-002": "g3.graph-contexts",
     "g3-003": "g3.decode-steps",
     "g3-004": "g3.coverage-steps",
     "g3-005": "g3.n.500",
-    "g3-006": "g3.supplement-count"
-  },
-  "docs/METHODS.md": {
-    "g3-001": "g3.decode-steps",
-    "g3-002": "g3.primary-lag"
+    "g3-006": "g3.supplement-count",
+    "g3-007": "g3.decode-steps"
   }
 }

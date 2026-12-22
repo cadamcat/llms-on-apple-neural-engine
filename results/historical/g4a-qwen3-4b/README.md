@@ -24,4 +24,4 @@ python scripts/summarize.py
 python scripts/render_figures.py --check
 ```
 
-Run from the repository root. These commands use only the standard library and do not execute a device. [Scope](../../../docs/SCOPE.md#g4-a-matched-graph-observations) · [Method](../../../docs/METHODS.md#g4-a-matched-graph-stages) · [Article](../../../articles/06-qwen3-4b-matched-graphs.md).
+Run from the repository root. These commands use only the standard library and do not execute a device. [Scope](../../../findings/qwen3-4b-graph-capacity/METHOD.md#matched-graphs-conditions-and-limits) · [Method](../../../findings/qwen3-4b-graph-capacity/METHOD.md#matched-graphs-procedure) · [Article](../../../articles/06-qwen3-4b-matched-graphs.md).

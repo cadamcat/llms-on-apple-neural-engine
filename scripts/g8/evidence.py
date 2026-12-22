@@ -317,12 +317,12 @@ NAMES = {'fp16': 'Core ML FP16', 'int8_lut': 'Core ML INT8 palette', 'int4': 'Co
 
 
 def measurements(data, g7):
-    lines = ['## G8: four-bit representations of the same E4B codes', '',
+    lines = ['## Four storage forms of the same E4B codes', '',
              'The G7 gate projection and MLP from the same four-bit codes and scales, stored four ways in Core ML with Core AI\'s palette as a '
              'control; 64 and 1024 positions, FP16 activations, three independent host rounds of 120 s each. Medians across rounds; ranges are '
              'the three paired rounds. Phase O is the original run; phase F is the follow-up that timed the nine blocks the original rejected '
              'before timing. Software component energy (CPU + GPU + ANE counters, no idle subtraction). '
-             '[Scope](SCOPE.md#g8-four-bit-representations-of-the-same-codes) · [Source bundle](../' + BASE + '/).', '',
+             '[Conditions and limits](METHOD.md#test-conditions-and-limits) · [Source bundle](../../' + BASE + '/).', '',
              '### Speed and component energy', '',
              '| Work | Positions | Representation | Phase | Positions/s | mJ/position | CPU W | ANE W | API p50 ms |',
              '|---|---:|---|---|---:|---:|---:|---:|---:|']

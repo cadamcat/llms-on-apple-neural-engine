@@ -270,10 +270,10 @@ def derive(bundle=None, repo=None):
 
 
 def measurements(data):
-    lines = ['## G6: decode query width, W4 palettization and a G4 A repeat', '',
+    lines = ['## Repeat and query width', '',
         'One night on the G4 A inputs and energy rules. FP16 decode runs with query 8 and query 4 in one ANE host per input; '
         'the upstream iOS 4-bit palettized preset runs at 1K and 4K; every G4 A arm is repeated in a new host with the arm order reversed. '
-        '[Scope](SCOPE.md#g6-decode-query-w4-and-repeat) · [Source bundle](../' + BASE + '/).', '',
+        '[Conditions and limits](METHOD.md#repeat-and-query-width-conditions-and-limits) · [Source bundle](../../' + BASE + '/).', '',
         '### FP16 decode, query 8 and query 4', '',
         '| Input N | ANE capacity | First query | Q8 token/s | Q4 token/s | Q4 / Q8 speed | Q8 ANE J/token | Q4 ANE J/token | Q8 GPU J/token | Q4 GPU J/token | Q4 / Q8 components J/token |',
         '|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|']

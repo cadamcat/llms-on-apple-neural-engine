@@ -35,6 +35,7 @@
   },
   "articles/06-qwen3-4b-matched-graphs.md": {
     "g6-001": "g6.q4-q8-speed",
+    "g6-013": "g6.q4-q8-components-energy",
     "g6-002": "g6.repeat.speed",
     "g6-003": "g6.repeat.decode-energy",
     "g6-004": "g6.short-contexts",
@@ -45,11 +46,11 @@
     "g6-009": "g6.w4.decode.1024.rate",
     "g6-010": "g6.n.1024",
     "g6-011": "g6.w4.fp16-faster-decode",
-    "g6-012": "g6.decode-gpu-energy",
-    "g6-013": "g6.q4-q8-components-energy"
+    "g6-012": "g6.decode-gpu-energy"
   },
   "articles/zh/06-按输入匹配的ANE固定图.md": {
     "g6-001": "g6.q4-q8-speed",
+    "g6-013": "g6.q4-q8-components-energy",
     "g6-002": "g6.repeat.speed",
     "g6-003": "g6.repeat.decode-energy",
     "g6-004": "g6.short-contexts",
@@ -60,29 +61,11 @@
     "g6-009": "g6.n.1024",
     "g6-010": "g6.w4.decode.1024.rate",
     "g6-011": "g6.w4.fp16-faster-decode",
-    "g6-012": "g6.decode-gpu-energy",
-    "g6-013": "g6.q4-q8-components-energy"
+    "g6-012": "g6.decode-gpu-energy"
   },
   "docs/RESEARCH.md": {
     "g6-001": "g6.q4-q8-speed",
     "g6-002": "g6.decode-gpu-energy"
-  },
-  "docs/SCOPE.md": {
-    "g6-001": "g6.captures",
-    "g6-002": "g6.idle-power",
-    "g6-003": "g6.w4.admission-ane-requests",
-    "g6-004": "g6.w4.metal-compiles",
-    "g6-005": "g6.w4.reference-kl",
-    "g6-006": "g6.w4.quantization-kl-1k",
-    "g6-007": "g6.repeat.speed",
-    "g6-008": "g6.repeat.decode-energy",
-    "g6-009": "g6.repeat.prefill-energy"
-  },
-  "docs/VALIDATION.md": {
-    "g6-001": "g6.requests",
-    "g6-002": "g6.power-samples",
-    "g6-003": "g6.captures",
-    "g6-004": "g6.blocks"
   },
   "findings/README.md": {
     "g6-001": "g6.repeat.speed",
@@ -121,5 +104,20 @@
     "g6-014": "g6.q4-q8-ane-energy",
     "g6-015": "g6.decode-gpu-energy",
     "g6-016": "g6.q4-q8-components-energy"
+  },
+  "findings/qwen3-4b-graph-capacity/METHOD.md": {
+    "g6-001": "g6.captures",
+    "g6-002": "g6.idle-power",
+    "g6-003": "g6.w4.admission-ane-requests",
+    "g6-004": "g6.w4.metal-compiles",
+    "g6-005": "g6.w4.reference-kl",
+    "g6-006": "g6.w4.quantization-kl-1k",
+    "g6-007": "g6.repeat.speed",
+    "g6-008": "g6.repeat.decode-energy",
+    "g6-009": "g6.repeat.prefill-energy",
+    "g6-010": "g6.requests",
+    "g6-011": "g6.power-samples",
+    "g6-012": "g6.captures",
+    "g6-013": "g6.blocks"
   }
 }

@@ -40,7 +40,7 @@ token 速率可以换算成模型的有效工作速率。每个 prefill token �
 
 <!-- claim:g3.short-contexts@g3-026 -->500–2K<!-- /claim --> prefill 的 ANE 每输入 token 能量为 GPU 的 <!-- claim:g3.short-prefill-energy-x@g3-027 -->0.70–0.75×<!-- /claim -->；<!-- claim:g3.long-contexts@g3-028 -->4K–16K<!-- /claim --> 则为 <!-- claim:g3.long-prefill-energy-ratio@g3-029 -->2.08–2.43×<!-- /claim -->。长上下文下，ANE 路径的功率虽然低，运行时间却足以使每 token 能量更高。短上下文 decode 接近，时间归属范围包含能量相等；<!-- claim:g3.decode-long-contexts@g3-030 -->2K–16K<!-- /claim --> 时，ANE decode 的每 token 组件能量为 GPU 的 <!-- claim:g3.long-decode-energy-ratio@g3-031 -->1.67–2.37×<!-- /claim -->。
 
-主要能量是工作区间内 CPU＋GPU＋ANE 的软件估计总和，不扣闲置基线。它不是插座输入能量，也不是完全归属于所选加速器的能量。两条路径的热起始不同，观察器开销没有独立隔离。原始功率字段、接收时钟、时间假设与敏感性计算见 [METHODS](../../docs/METHODS.md#g3-complete-model-stages)。
+主要能量是工作区间内 CPU＋GPU＋ANE 的软件估计总和，不扣闲置基线。它不是插座输入能量，也不是完全归属于所选加速器的能量。两条路径的热起始不同，观察器开销没有独立隔离。原始功率字段、接收时钟、时间假设与敏感性计算见 [METHODS](../../findings/qwen3-4b-prefill-decode/METHOD.md#procedure)。
 
 ## 4. 补测与单次覆盖曲线
 
@@ -52,7 +52,7 @@ token 速率可以换算成模型的有效工作速率。每个 prefill token �
 
 ![KV 增长时，同一请求中的连续 decode 段。](../../docs/figures/g3-decode-kv.svg)
 
-KV 图把每个 decode 请求分为连续的小段，展示同一次续写内的变化；这些点不是独立重复。[生成的数据表](../../docs/MEASUREMENTS.md#g3-complete-qwen3-4b-fp16)给出精确速度、组件能量、工作量和来源轮次。
+KV 图把每个 decode 请求分为连续的小段，展示同一次续写内的变化；这些点不是独立重复。[生成的数据表](../../findings/qwen3-4b-prefill-decode/MEASUREMENTS.md)给出精确速度、组件能量、工作量和来源轮次。
 
 ## 5. 下一步测什么
 
@@ -60,4 +60,4 @@ KV 图把每个 decode 请求分为连续的小段，展示同一次续写内的
 
 **（2026-09-13）** [文章 06](06-按输入匹配的ANE固定图.md) 给出了这组对照：为每档输入使用匹配容量的 ANE 图后，长上下文的大部分减速和额外能耗消失，GPU 仍然更快。
 
-G3 与现有量化结果属于不同实验。本轮使用 FP16，不能据此判断 A8W4 的收益；G2 的组件共存与风扇结果回答另外的问题。[边界](../../docs/SCOPE.md#g3-complete-model-observations) · [公开证据](../../results/historical/g3-qwen3-4b/) · [复算](../../docs/REPRODUCING.md#g3-recomputation-and-device-replay)。
+G3 与现有量化结果属于不同实验。本轮使用 FP16，不能据此判断 A8W4 的收益；G2 的组件共存与风扇结果回答另外的问题。[边界](../../findings/qwen3-4b-prefill-decode/METHOD.md#test-conditions-and-limits) · [公开证据](../../results/historical/g3-qwen3-4b/) · [复算](../../findings/qwen3-4b-prefill-decode/METHOD.md#rebuild-the-records)。

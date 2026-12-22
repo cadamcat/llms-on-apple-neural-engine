@@ -22,4 +22,4 @@ python scripts/verify_g6.py
 python scripts/summarize.py
 ```
 
-Run from the repository root. These commands use only the standard library and do not execute a device. [Scope](../../../docs/SCOPE.md#g6-decode-query-w4-and-repeat) · [Method](../../../docs/METHODS.md#g6-query-width-w4-and-repeat).
+Run from the repository root. These commands use only the standard library and do not execute a device. [Scope](../../../findings/qwen3-4b-graph-capacity/METHOD.md#repeat-and-query-width-conditions-and-limits) · [Method](../../../findings/qwen3-4b-graph-capacity/METHOD.md#repeat-and-query-width-procedure).

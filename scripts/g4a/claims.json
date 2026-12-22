@@ -19,6 +19,8 @@
     "g4a-019": "g4a.prefill.1024.ane-tflops",
     "g4a-020": "g4a.n.1024",
     "g4a-021": "g4a.prefill.1024.gpu-tflops",
+    "g4a-048": "g4a.repetitions",
+    "g4a-049": "g4a.decode-steps",
     "g4a-022": "g4a.n.1024",
     "g4a-023": "g4a.prefill.1024.ane-rate",
     "g4a-024": "g4a.prefill.1024.gpu-rate",
@@ -40,8 +42,6 @@
     "g4a-040": "g4a.ane-read-span",
     "g4a-046": "g4a.ane-arm-gpu-decode-share",
     "g4a-047": "g4a.n.4096",
-    "g4a-048": "g4a.repetitions",
-    "g4a-049": "g4a.decode-steps",
     "g4a-050": "g4a.disk.held"
   },
   "README.zh-CN.md": {
@@ -64,6 +64,8 @@
     "g4a-019": "g4a.prefill.1024.ane-tflops",
     "g4a-020": "g4a.n.1024",
     "g4a-021": "g4a.prefill.1024.gpu-tflops",
+    "g4a-048": "g4a.repetitions",
+    "g4a-049": "g4a.decode-steps",
     "g4a-022": "g4a.n.1024",
     "g4a-023": "g4a.prefill.1024.ane-rate",
     "g4a-024": "g4a.prefill.1024.gpu-rate",
@@ -85,8 +87,6 @@
     "g4a-040": "g4a.ane-read-span",
     "g4a-046": "g4a.ane-arm-gpu-decode-share",
     "g4a-047": "g4a.n.4096",
-    "g4a-048": "g4a.repetitions",
-    "g4a-049": "g4a.decode-steps",
     "g4a-050": "g4a.disk.held"
   },
   "articles/06-qwen3-4b-matched-graphs.md": {
@@ -239,28 +239,6 @@
     "g4a-072": "g4a.disk.gate",
     "g4a-073": "g4a.disk.released"
   },
-  "docs/METHODS.md": {
-    "g4a-001": "g4a.quiet",
-    "g4a-002": "g4a.repetitions",
-    "g4a-003": "g4a.prefill-counts",
-    "g4a-004": "g4a.decode-steps",
-    "g4a-005": "g4a.margin"
-  },
-  "docs/SCOPE.md": {
-    "g4a-001": "g4a.capacities",
-    "g4a-002": "g4a.contexts",
-    "g4a-003": "g4a.gpu-capacity",
-    "g4a-004": "g4a.repetitions",
-    "g4a-005": "g4a.decode-steps",
-    "g4a-006": "g4a.primary-lag",
-    "g4a-007": "g4a.decode-steps",
-    "g4a-008": "g4a.vs-g3.gpu-speed"
-  },
-  "docs/VALIDATION.md": {
-    "g4a-001": "g4a.requests",
-    "g4a-002": "g4a.power-samples",
-    "g4a-003": "g4a.blocks"
-  },
   "findings/README.md": {
     "g4a-001": "g4a.decode-gpu-faster",
     "g4a-002": "g4a.prefill-gpu-faster",
@@ -296,6 +274,8 @@
     "g4a-001": "g4a.capacities",
     "g4a-002": "g4a.contexts",
     "g4a-003": "g4a.gpu-capacity",
+    "g4a-046": "g4a.repetitions",
+    "g4a-047": "g4a.decode-steps",
     "g4a-004": "g4a.n.500",
     "g4a-005": "g4a.prefill.500.ane-rate",
     "g4a-006": "g4a.prefill.500.gpu-rate",
@@ -338,8 +318,6 @@
     "g4a-043": "g4a.decode.16384.ane-rate",
     "g4a-044": "g4a.decode.16384.gpu-rate",
     "g4a-045": "g4a.decode.16384.gpu-faster",
-    "g4a-046": "g4a.repetitions",
-    "g4a-047": "g4a.decode-steps",
     "g4a-048": "g4a.n.2048",
     "g4a-049": "g4a.n.4096",
     "g4a-050": "g4a.vs-g3.gpu-speed",
@@ -467,5 +445,23 @@
     "g4a-172": "g4a.gpu-read-span",
     "g4a-173": "g4a.ane-read-span",
     "g4a-174": "g4a.margin"
+  },
+  "findings/qwen3-4b-graph-capacity/METHOD.md": {
+    "g4a-001": "g4a.capacities",
+    "g4a-002": "g4a.contexts",
+    "g4a-003": "g4a.gpu-capacity",
+    "g4a-004": "g4a.repetitions",
+    "g4a-005": "g4a.decode-steps",
+    "g4a-006": "g4a.primary-lag",
+    "g4a-007": "g4a.decode-steps",
+    "g4a-008": "g4a.vs-g3.gpu-speed",
+    "g4a-009": "g4a.quiet",
+    "g4a-010": "g4a.repetitions",
+    "g4a-011": "g4a.prefill-counts",
+    "g4a-012": "g4a.decode-steps",
+    "g4a-013": "g4a.margin",
+    "g4a-014": "g4a.requests",
+    "g4a-015": "g4a.power-samples",
+    "g4a-016": "g4a.blocks"
   }
 }

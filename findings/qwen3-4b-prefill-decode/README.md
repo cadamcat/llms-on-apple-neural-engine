@@ -12,7 +12,7 @@ Those rates can be expressed as effective model work. Prefill uses <!-- claim:g3
 
 ![Component energy per token, with timing bounds.](../../docs/figures/g3-energy.svg)
 
-ANE prefill energy is <!-- claim:g3.short-prefill-energy-x@g3-007 -->0.70–0.75×<!-- /claim --> the GPU's at <!-- claim:g3.short-contexts@g3-008 -->500–2K<!-- /claim -->, and <!-- claim:g3.long-prefill-energy-ratio@g3-009 -->2.08–2.43×<!-- /claim --> as much at <!-- claim:g3.long-contexts@g3-010 -->4K–16K<!-- /claim -->. The CPU + GPU + ANE sum includes host activity and idle consumption during the work block. Model loading, warmup and recovery are outside it. Software estimator accuracy is uncalibrated; timing-attribution bounds and unmatched thermal starts are described in [SCOPE](../../docs/SCOPE.md#g3-complete-model-observations).
+ANE prefill energy is <!-- claim:g3.short-prefill-energy-x@g3-007 -->0.70–0.75×<!-- /claim --> the GPU's at <!-- claim:g3.short-contexts@g3-008 -->500–2K<!-- /claim -->, and <!-- claim:g3.long-prefill-energy-ratio@g3-009 -->2.08–2.43×<!-- /claim --> as much at <!-- claim:g3.long-contexts@g3-010 -->4K–16K<!-- /claim -->. The CPU + GPU + ANE sum includes host activity and idle consumption during the work block. Model loading, warmup and recovery are outside it. Software estimator accuracy is uncalibrated; timing-attribution bounds and unmatched thermal starts are described in [SCOPE](METHOD.md#test-conditions-and-limits).
 
 ## What changes with context
 
@@ -28,4 +28,4 @@ python scripts/render_figures.py --check
 
 These commands read the bundled raw request and selected power fields. They do not load a model or execute a device. The [bundle](../../results/historical/g3-qwen3-4b/) includes run identities, input IDs, per-token clocks, KV and graph events, power receipt anchors and source-field extracts. Original logits and compiled assets remain outside the portable package; their recorded controls are not a portable quality replay.
 
-[Exact measurements](../../docs/MEASUREMENTS.md#g3-complete-qwen3-4b-fp16) · [Full article](../../articles/05-qwen3-4b-prefill-decode-energy.md) · [Methods](../../docs/METHODS.md#g3-complete-model-stages).
+[Exact measurements](MEASUREMENTS.md) · [Full article](../../articles/05-qwen3-4b-prefill-decode-energy.md) · [Methods](METHOD.md#procedure).

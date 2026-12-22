@@ -15,4 +15,4 @@
 
 组件实验另见[量化何时加速](../../findings/quantized-speedup-conditions/)、[QDQ 乘法错算](../../findings/coreai-qdq-multiply-scale/)与[注意力精度和分块对照](../../findings/attention-product-precision/)。[编译服务磁盘问题](../../findings/ane-compiler-service-disk/)解释了已测机器在重复加载模型时滞留的空间。
 
-精确数值与离线检查见[测量表](../../docs/MEASUREMENTS.md)和[复算命令](../../docs/REPRODUCING.md)。[边界](../../docs/SCOPE.md)、[方法](../../docs/METHODS.md)和[来源](../../docs/PROVENANCE.md)说明测了什么、记录来自哪里。两种语言的图内均使用英文标签，来源列在[图表目录](../../docs/FIGURES.md)。[后续研究问题](../../docs/RESEARCH.md)。
+精确数值与离线检查见[测量表](../../docs/MEASUREMENTS.md)和[复算命令](../../docs/REPRODUCING.md)。[边界](../../docs/SCOPE.md)、[方法](../../docs/METHODS.md)和[来源](../../docs/PROVENANCE.md)说明测了什么、记录来自哪里。两种语言的图内均使用英文标签，来源列在[图表目录](../../scripts/figures/README.md)。[后续研究问题](../../docs/RESEARCH.md)。

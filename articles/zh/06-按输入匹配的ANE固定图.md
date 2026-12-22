@@ -68,4 +68,4 @@ ANE 路径的 decode 窗口内，整机 GPU 计数器每 decode token 记录 <!-
 
 G6 保持这些图不变，每次只改一处。4 个位置的 decode 查询检验了第 4 节的第一个候选，但尚未隔离编译后填充工作的成本。4-bit decode 权重没有在 ANE 上测到：上游 iOS 4-bit palettization 预设整图在 GPU 上执行，<!-- claim:g6.n.1024@g6-009 -->1K<!-- /claim --> decode 为 <!-- claim:g6.w4.decode.1024.rate@g6-010 -->2.87 token/s<!-- /claim -->，ANE 上的 FP16 快 <!-- claim:g6.w4.fp16-faster-decode@g6-011 -->5.1–8.1×<!-- /claim -->；每步读取字节变少能否让 ANE 受益，还需要一种能在 ANE 上执行的 4-bit 表示。ANE 路径上的 GPU 计数器能量在两种查询宽度下都是 <!-- claim:g6.decode-gpu-energy@g6-012 -->0.257–0.265 J/token<!-- /claim -->；把它归属到具体进程和算子后，才能选择要测试移除的工作。在用这些曲线预测应用表现之前，还需要第二颗芯片和质量评测。
 
-[边界](../../docs/SCOPE.md#g4-a-matched-graph-observations) · [可移植证据](../../results/historical/g4a-qwen3-4b/) · [精确数值](../../docs/MEASUREMENTS.md#g4-a-qwen3-4b-fp16-with-matched-fixed-ane-graphs) · [重算方法](../../docs/REPRODUCING.md#g4-a-recomputation)
+[边界](../../findings/qwen3-4b-graph-capacity/METHOD.md#matched-graphs-conditions-and-limits) · [可移植证据](../../results/historical/g4a-qwen3-4b/) · [精确数值](../../findings/qwen3-4b-graph-capacity/MEASUREMENTS.md) · [重算方法](../../findings/qwen3-4b-graph-capacity/METHOD.md#rebuild-the-matched-graph-records)
