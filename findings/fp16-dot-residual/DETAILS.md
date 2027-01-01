@@ -56,10 +56,6 @@ If we put ANE's value for this one block into the prediction, leave every other 
 
 A sum of 4,096 products in attention shows a larger error, which has [another cause](../ane-product-rounding/).
 
-## What this does not show
-
-This is one dot product from one model, on one Mac and one software version. The recount covers the recorded outputs of two models, all from the same kind of graph.
-
 ## Evidence
 
 - [dot-localization.json](../../results/historical/dot-localization.json) — the search, the 32 terms, the repeated additions and source paths

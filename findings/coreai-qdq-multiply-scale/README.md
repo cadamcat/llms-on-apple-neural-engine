@@ -99,9 +99,7 @@ python findings/coreai-qdq-multiply-scale/repro/coreml/verify.py
 
 The [reproduction](repro/README.md) exports the eight graphs and runs them from a native Core AI program, and [its Core ML section](repro/README.md#core-ml) does the same through Core ML. `python scripts/verify_g1w.py` checks the published E4B, GPU and GELU results. The checkpoint and its activations are not in the repository.
 
-## What this does not show
-
-We found the rule from the two Core AI graphs, and it then predicted the Core ML results for `b` = 0.5. We have not seen which part of the compiler, runtime or hardware causes it, and have not compared the E4B outputs with it value by value. The Core AI test used coreai-torch 0.4.1, macOS 27.0 (26A428) and Xcode 27.0 (27A266a); 0.4.2 was not tested. The Core ML test used coremltools 9.0 on the same macOS. We reported the Core AI case as [apple/coreai-torch #112](https://github.com/apple/coreai-torch/issues/112), before running the Core ML test.
+We reported the Core AI case as [apple/coreai-torch #112](https://github.com/apple/coreai-torch/issues/112). Versions: macOS 27.0 (26A428), Xcode 27.0 (27A266a), coreai-torch 0.4.1, coremltools 9.0.
 
 ## Evidence
 

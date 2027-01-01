@@ -23,7 +23,7 @@ The 4-bit MLP uses one table of 16 values for every 32 output channels, and it r
 
 ## Attention: which axis the softmax uses
 
-All three forms compute standard attention with 32 heads and 8 key/value heads. coreai-models exported the channel-axis form for the complete-model runs. The row form, from [Anemone](https://github.com/vakharwalad23/Anemone), keeps the scores as rows. The blocked form was added to coreai-models later and handles 8,192 keys at a time. Speeds are relative to the channel-axis form.
+All three forms compute standard attention with 32 heads and 8 key/value heads. coreai-models exported the channel-axis form for the complete-model runs. The row form, from [Anemone](https://github.com/vakharwalad23/Anemone), keeps the scores as rows. The blocked form was added to coreai-models later and handles 8,192 keys at a time. Keys and values are plain inputs here; a model keeps them as state. Speeds are relative to the channel-axis form.
 
 | Tokens per call | Keys | Channel axis, per call | Row form speed | Blocked form speed |
 |---:|---:|---:|---:|---:|
@@ -36,7 +36,7 @@ All three forms compute standard attention with 32 heads and 8 key/value heads. 
 | 8 | 8,448 | <!-- claim:layout.attention.8.8448.channel-ms@layout-038 -->2.48 ms<!-- /claim --> | <!-- claim:layout.attention.8.8448.row-speed@layout-039 -->1.54×<!-- /claim --> | <!-- claim:layout.attention.8.8448.blocked-speed@layout-040 -->1.63×<!-- /claim --> |
 | 8 | 16,640 | <!-- claim:layout.attention.8.16640.channel-ms@layout-041 -->5.24 ms<!-- /claim --> | <!-- claim:layout.attention.8.16640.row-speed@layout-042 -->1.83×<!-- /claim --> | <!-- claim:layout.attention.8.16640.blocked-speed@layout-043 -->2.03×<!-- /claim --> |
 
-No form is best everywhere. At 8 tokens per call, both alternatives are faster at every size, and they gain more as the keys grow. At 64, the channel-axis form is fastest up to 8,448 keys and slowest at 16,640. These exports have separate functions for reading the prompt and generating text, so each could use its own form. In a second session, no ratio changed by more than <!-- claim:layout.attention.second-session-change@layout-044 -->2.3%<!-- /claim -->.
+No form is best everywhere. At 8 tokens per call, both alternatives are faster at every size, and they gain more as the keys grow. At 64, the channel-axis form is fastest up to 8,448 keys and slowest at 16,640. These exports have separate functions for reading the prompt and generating text, so each could use its own form. Reports from an M3 Pro and an M4 Max show other crossover points, so time the forms on your own chip. In a second session, no ratio changed by more than <!-- claim:layout.attention.second-session-change@layout-044 -->2.3%<!-- /claim -->.
 
 The error against an FP32 reference grows with the keys: from <!-- claim:layout.attention.1280.apple-error@layout-045 -->0.4%<!-- /claim --> to <!-- claim:layout.attention.16640.apple-error@layout-046 -->5.2%<!-- /claim --> for the channel-axis form, and from <!-- claim:layout.attention.1280.blocked-error@layout-047 -->0.6%<!-- /claim --> to <!-- claim:layout.attention.16640.blocked-error@layout-048 -->1.1%<!-- /claim --> for the blocked one. Random inputs spread attention almost evenly over the keys, which is where [ANE loses precision](../ane-product-rounding/). With these random inputs, the blocked form is the more accurate one.
 
@@ -80,10 +80,4 @@ python scripts/summarize.py
 
 The first command checks that the graphs ran on ANE, their error, the order of the blocks and the clocks. It then recomputes every ratio from <!-- claim:layout.blocks@layout-053 -->296<!-- /claim --> blocks and <!-- claim:layout.timed-calls@layout-054 -->342,264<!-- /claim --> timed calls. [Running it on a Mac](repro/README.md) needs no model.
 
-## What this does not show
-
-- **A complete layer or model.** Each part was timed alone. Here the keys and values are plain inputs, while a model keeps them as state, so you cannot add the times up.
-- **Trained weights, real inputs, energy, temperature or another chip.** Reports from an M3 Pro and an M4 Max show other crossover points.
-- **Why the forms differ** inside the compiler or ANE.
-
-[Method and test conditions](METHOD.md) · [All tables](MEASUREMENTS.md) · [Records](repro/recorded/)
+[Method and test conditions](METHOD.md) · [All tables](MEASUREMENTS.md) · [Records](repro/recorded/) · [How to read the numbers](../../docs/SCOPE.md)

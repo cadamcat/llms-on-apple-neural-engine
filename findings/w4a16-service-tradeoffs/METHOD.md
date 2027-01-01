@@ -1,19 +1,18 @@
 # Method and test conditions
 
-[Finding](README.md) · [Full tables](MEASUREMENTS.md) · [Limits shared by every number](../../docs/SCOPE.md) · [Shared methods](../../docs/METHODS.md)
+[Finding](README.md) · [Full tables](MEASUREMENTS.md) · [How to read the numbers](../../docs/SCOPE.md) · [Shared methods](../../docs/METHODS.md)
 
 ## Test conditions and limits
 
 This is a separate imported native W4A16 experiment on one M5 Pro. It uses Gemma
 4 12B's first-layer full MLP (H3840/I15360), same-source Q4_0 weights and FP16
 I/O. Three saved inputs are cycled; some shapes repeat saved activations. N is
-MLP positions, not LLM context or tokens. Attention, KV cache, layer-to-layer
-transfer, full-model quality and application deployment are outside this run.
+MLP positions, not LLM context or tokens.
 
 Each backend has its own frozen numerical reference. Same source weights do not
 require cross-backend byte identity. Actual ANE participation was audited in
 same-target-PID control windows; the portable bundle retains that audit's
-metadata, not a new device replay or physical instruction counter.
+metadata.
 
 - **Two timing denominators.** Seven-size rates use N × 30 divided by accumulated client
   call time, then a median across three hosts. Saturated service uses completions

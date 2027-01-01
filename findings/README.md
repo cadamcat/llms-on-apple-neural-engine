@@ -1,8 +1,10 @@
 # Findings
 
-Each page covers one result: what happened, how to check it, and what is still a guess. Nearly everything was measured on one M5 Pro; an M1 Pro checked the arithmetic and the layouts. [SCOPE.md](../docs/SCOPE.md) says what the numbers can and cannot tell you. For things that do work, see [workarounds](../workarounds/).
+Each page covers one result: what happened, how to check it, and what is still a guess. Nearly everything was measured on one M5 Pro; an M1 Pro checked the arithmetic and the layouts. [SCOPE.md](../docs/SCOPE.md) explains how to read the numbers. Some tables include variants that failed their accuracy checks, so look at the error as well as the time. For things that do work, see [workarounds](../workarounds/).
 
 ## ANE or GPU?
+
+Most of these tests used different programs and graphs, so compare numbers within a page, not across pages.
 
 **[Qwen3-4B: the GPU is faster, and ANE saves energy on short prompts](qwen3-4b-graph-capacity/)** — The GPU ran at <!-- claim:g4a.decode-gpu-faster@g4a-001 -->2.0–3.9×<!-- /claim --> ANE's speed when generating text and <!-- claim:g4a.prefill-gpu-faster@g4a-002 -->2.9–15.9×<!-- /claim --> when reading the prompt. ANE read prompts of <!-- claim:g4a.short-contexts@g4a-004 -->500–2K<!-- /claim --> tokens for <!-- claim:g6.two-run.short-prefill-energy-share@g6-004 -->68–81%<!-- /claim --> of the GPU's energy, over two runs.
 
@@ -70,12 +72,3 @@ Each page covers one result: what happened, how to check it, and what is still a
 | [4-bit formula](execution-model/) | Two real models, every recorded output. One kind of graph, on one Mac | Yes, for the counts; the full outputs are not published |
 | [Memory growth from Python](iosurface-per-call-growth/) | Measured from Python. The cause is unknown, and long Swift runs were not tested | Yes, for the ratios and sizes |
 | [Compiler service and disk space](ane-compiler-service-disk/) | One machine and one macOS build. There is no small reproduction yet | Yes, for the sizes and free space |
-
-## What these results do not show
-
-- **The limits of the hardware.** The numbers describe particular programs. The Python, Swift and complete-model tests use different code and graphs, so do not compare across them to judge the chip.
-- **What runs inside ANE.** We did not establish that it computes in physical INT8, or that every operation of a graph runs there.
-- **Text quality.** It was not evaluated for a complete model.
-- **Other chips and versions.** An M1 Pro repeated the rounding, multiply and layout tests. Nothing else was repeated on another chip.
-
-Some tables include variants that failed their accuracy checks. A time in a table does not mean the output was right.

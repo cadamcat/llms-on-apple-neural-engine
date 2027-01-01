@@ -4,7 +4,7 @@ A Qwen3-4B graph that decodes one or two tokens per call fails on its first ANE 
 
 ## What happens
 
-coreai-models exports Qwen3-4B for ANE with one function per fixed number of tokens. We exported functions for 1, 8 and 64 tokens in one bundle. The 64- and 8-token calls ran on ANE, but the first 1-token call failed:
+coreai-models exports Qwen3-4B for ANE with one function per fixed number of tokens. By default these are 8, 16 and 64 tokens. We exported functions for 1, 8 and 64 tokens in one bundle, and changed two lines in the host program to allow other widths. The 64- and 8-token calls ran on ANE, but the first 1-token call failed:
 
 ```text
 ANE_ProgramSendRequest:1029 status=e00002c2
@@ -32,11 +32,7 @@ So the failure does not need the full model, a long prompt or an 8-token functio
 
 Tracing the graph with 1 token instead of the exporter's default 8 does not work either: `torch.export` reports that `seq_len` was marked dynamic but became the constant 1.
 
-## What this does not show
-
-By default the exporter makes functions for 8, 16 and 64 tokens. We added 1, 2 and 4 ourselves and changed two lines in the host program to allow them, so the failure is outside the exporter's normal settings. We do not know which operation ANE rejects, and did not try 3 tokens. A repeat of the complete-model runs used 4 tokens per call to see [whether fewer unused positions help](../qwen3-4b-graph-capacity/#repeat-and-decode-query-width).
-
-Environment: Apple M5 Pro, macOS 27.0 (26A428), coreai-models 7304c47, coreai-torch 0.4.2, Torch 2.9.0.
+A repeat of the complete-model runs used 4 tokens per call to see [whether fewer unused positions help](../qwen3-4b-graph-capacity/#repeat-and-decode-query-width).
 
 ## Reproduce
 
@@ -47,3 +43,5 @@ python findings/ane-short-decode-query/repro/verify.py
 ```
 
 This checks each case's functions, exit code, ANE request and failure counts, error message, and whether the outputs match. The [reproduction guide](repro/README.md) has the export and device commands. They need the pinned Qwen3-4B weights, coreai-models and its Swift host.
+
+M5 Pro, macOS 27.0 (26A428), coreai-models 7304c47, coreai-torch 0.4.2, Torch 2.9.0.

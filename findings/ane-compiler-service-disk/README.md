@@ -2,7 +2,7 @@
 
 Each time a new process loaded Qwen3-4B on ANE, free disk space fell by about the size of the model and did not come back when the process exited. `du` cannot find the missing space, because the files are already deleted: Apple's `ANECompilerService` still holds them open. In one run it held <!-- claim:g4a.disk.held-files@g4a-019 -->29<!-- /claim --> files, <!-- claim:g4a.disk.held@g4a-020 -->178.4 GiB<!-- /claim --> in total. Ending the service [frees the space](../../workarounds/#4-reclaim-disk-space-held-by-the-ane-compiler-service). We saw this on one M5 Pro with macOS <!-- claim:g4a.disk.macos@g4a-001 -->27.0 (26A428)<!-- /claim --> and Qwen3-4B FP16 only.
 
-**Where the files come from.** Each load through Core AI writes a file named `…ANE_region_0_0.bc.mlir` under `$TMPDIR/com.apple.MetalPerformanceShadersGraph/mpsgraph-<pid>-…/`; for this model it is <!-- claim:g4a.disk.file-size@g4a-002 -->6.77–6.79 GiB<!-- /claim -->. The service, which runs as root, opens it. The directory is removed when the loading process exits, but the space stays allocated until the service exits too.
+**Where the files come from.** Each load through Core AI writes a file named `…ANE_region_0_0.bc.mlir` under `$TMPDIR/com.apple.MetalPerformanceShadersGraph/mpsgraph-<pid>-…/`; for this model it is <!-- claim:g4a.disk.file-size@g4a-002 -->6.77–6.79 GiB<!-- /claim -->. The service, which runs as root, opens it. The directory is removed when the loading process exits, but the space stays allocated until the service exits too. On our Mac it ran for days without exiting. We have no small test case yet and have not reported this to Apple.
 
 ![Free disk space through the matched-graph run: a step down after each ANE host, none after GPU hosts, and a jump when the service ended.](../../docs/figures/ane-compiler-disk.svg)
 
@@ -21,14 +21,6 @@ The [evidence](evidence/) has both listings and the free-space readings. The tem
 ## What it means
 
 If you see the same thing, plan disk space for every ANE load since the service last started, not only for the models now running. Removing the `mpsgraph-*` directories does not help, because the files are already deleted. `sudo lsof -nP -a +L1 -c ANECompiler` lists what the service holds. Ending the service frees it, and macOS starts it again when needed.
-
-## What this does not show
-
-- Whether smaller models, Core ML or other macOS builds do the same. We saw this only with Qwen3-4B in FP16 on <!-- claim:g4a.disk.macos@g4a-018 -->27.0 (26A428)<!-- /claim -->.
-- Whether `ANECompilerService` itself keeps the file open, or the way the request hands it over. Both are closed software.
-- Whether the service would ever exit by itself. It ran for days without doing so.
-
-There is no small test case yet, and this has not been reported to Apple.
 
 ## Recompute
 

@@ -1,6 +1,6 @@
 # In Core ML, save 4-bit weights as direct INT4, not as a palette
 
-Core ML can store the same 4-bit weights in several ways, and on ANE the choice decides the speed. Saved as direct INT4, they ran at <!-- claim:g8.int4-over-coreai.same-phase.speed@g8-056 -->0.952–0.985×<!-- /claim --> Core AI's speed. Saved as a palette (a lookup table), they ran slower than Core ML's own FP16, and applying the scale to the palette in advance did not help.
+Core ML can store the same 4-bit weights in several ways, and on ANE the choice decides the speed. Saved as direct INT4, one projection and one MLP ran at <!-- claim:g8.int4-over-coreai.same-phase.speed@g8-056 -->0.952–0.985×<!-- /claim --> Core AI's speed. Saved as a palette (a lookup table), both ran slower than Core ML's own FP16, and applying the scale to the palette in advance did not help.
 
 This follows up on the [Core ML and Core AI comparison](../coreml-coreai-same-codes/), which found the slow palette. We stored the first gate projection (2560 → 10240) and the first MLP of [Gemma 4 E4B mobile QAT](https://huggingface.co/google/gemma-4-E4B-it-qat-mobile-ct) in four ways, from the same 4-bit codes and per-output-channel scales, and ran Core AI's palette again for comparison:
 
@@ -11,7 +11,7 @@ This follows up on the [Core ML and Core AI comparison](../coreml-coreai-same-co
 | FP16 palette | the same indices into a per-channel FP16 palette with the scale already applied |
 | Direct INT4 | the codes as signed INT4 plus the scale, no palette |
 
-All four decode to exactly the same FP16 weights. Activations stay FP16, and both runtimes prefer ANE. Each call handled <!-- claim:g8.positions-64@g8-001 -->64<!-- /claim --> or <!-- claim:g8.positions-1024@g8-002 -->1024<!-- /claim --> positions of random, normalized input, not text. Every configuration ran for 120 s in each of <!-- claim:g8.rounds@g8-003 -->3<!-- /claim --> new processes.
+All four decode to exactly the same FP16 weights, and all have one scale per output channel. With several scales per channel, [Core ML ran the graph on the CPU](../coreml-grouped-scale-cpu/). Activations stay FP16, and both runtimes prefer ANE. Each call handled <!-- claim:g8.positions-64@g8-001 -->64<!-- /claim --> or <!-- claim:g8.positions-1024@g8-002 -->1024<!-- /claim --> positions of random, normalized input, not text. Every configuration ran for 120 s in each of <!-- claim:g8.rounds@g8-003 -->3<!-- /claim --> new processes.
 
 ## Direct INT4 comes close to Core AI
 
@@ -50,15 +50,11 @@ python scripts/verify_g8.py
 
 This checks how each file stores its weights and that they decode to the same values, repeats the checks on the recorded outputs with each session's clock, recomputes the speed and energy of every block, and compares both with what the run recorded. Running it again on a device needs the checkpoint, and files that are not published.
 
-## What this does not show
-
-- **4-bit arithmetic.** A faster INT4 graph does not show that ANE computes in four bits; see [SCOPE.md](../../docs/SCOPE.md#what-it-does-not-establish).
-- **Other ways to save the weights.** We tested two palettes, with one scale per output channel. Core ML [runs weights with several scales per channel on the CPU](../coreml-grouped-scale-cpu/), and palettes for a whole tensor and other options were not tested.
-- **A model.** We ran one gate and one MLP on synthetic FP16 inputs, without 8-bit activations, attention, KV cache, text or a check of quality.
-- **Time on ANE alone.** Speed is the positions completed divided by the time that passed. We know ANE was used from the compute plan and the request counts, not from a trace of each operation.
-- **Other machines or versions.** M5 Pro, macOS 27.0 (26A428), coremltools 9.0, coreai-torch 0.4.1, coreai-core 1.0.0b2.
-
 ## Evidence
 
 - [g8-coreml-four-bit](../../results/historical/g8-coreml-four-bit/) — every configuration with its checks, the three refused in the first session, <!-- claim:g8.blocks@g8-051 -->60<!-- /claim --> blocks, <!-- claim:g8.calls@g8-052 -->6,018,688<!-- /claim --> calls, and <!-- claim:g8.power-samples@g8-053 -->10,625<!-- /claim --> power samples in <!-- claim:g8.captures@g8-054 -->19<!-- /claim --> recordings
 - [verify_g8.py](../../scripts/verify_g8.py) · [the importer](../../results/historical/import_g8.py) · [PROVENANCE.md](../../docs/PROVENANCE.md#storage-form-comparison)
+
+M5 Pro, macOS 27.0 (26A428), coremltools 9.0, coreai-torch 0.4.1, coreai-core 1.0.0b2.
+
+[Method and test conditions](METHOD.md) · [All tables](MEASUREMENTS.md) · [How to read the numbers](../../docs/SCOPE.md)

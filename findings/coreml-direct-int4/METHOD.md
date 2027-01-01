@@ -1,14 +1,12 @@
 # Method and test conditions
 
-[Finding](README.md) · [Full tables](MEASUREMENTS.md) · [Limits shared by every number](../../docs/SCOPE.md) · [Shared methods](../../docs/METHODS.md)
+[Finding](README.md) · [Full tables](MEASUREMENTS.md) · [How to read the numbers](../../docs/SCOPE.md) · [Shared methods](../../docs/METHODS.md)
 
 ## Test conditions and limits
 
-This comparison stores the [two-runtime comparison](../coreml-coreai-same-codes/)'s gate projection and MLP codes and per-output-channel scales four ways in Core ML — FP16 decoded from the codes, a palette built from INT8 and the scale (that comparison's W4A16), a palette with the scale already applied in FP16, and direct signed INT4 — and repeats its Core AI palette. The saved constants of the four Core ML forms decode to the same FP16 weights, so they differ in how the weights are stored, not in their values. Activations are FP16; inputs, references and the 0.005 relative-L2 screen are also from there. Its results are component speeds and energies, not model throughput or quality.
+This comparison stores the [two-runtime comparison](../coreml-coreai-same-codes/)'s gate projection and MLP codes and per-output-channel scales four ways in Core ML — FP16 decoded from the codes, a palette built from INT8 and the scale (that comparison's W4A16), a palette with the scale already applied in FP16, and direct signed INT4 — and repeats its Core AI palette. The saved constants of the four Core ML forms decode to the same FP16 weights, so they differ in how the weights are stored, not in their values. Activations are FP16; inputs, references and the 0.005 relative-L2 screen are also from there.
 
 Admission, timing and energy follow the two-runtime comparison: all <!-- claim:g8.configs@g8-061 -->20<!-- /claim --> configurations passed before timing, each ran in <!-- claim:g8.rounds@g8-062 -->3<!-- /claim --> new hosts, and all <!-- claim:g8.blocks@g8-063 -->60<!-- /claim --> blocks passed energy admission. The run has two phases. The original run's placement check rejected the first round of <!-- claim:g8.rejected@g8-064 -->3<!-- /claim --> configurations before timing and cancelled their later rounds; a follow-up timed only those blocks, with the same check mapped through Mach clocks instead of log wall time. A ratio across the phases pairs blocks from different capture periods, and the follow-up began with a higher idle power, so its energy is less comparable than its speed.
-
-Byte-identical outputs across representations show the same arithmetic result, not the same kernel or placement, and a faster direct-INT4 graph is not evidence of a four-bit datapath.
 
 [Measurements](MEASUREMENTS.md) · [Method](#procedure) · [Bundle](../../results/historical/g8-coreml-four-bit/)
 

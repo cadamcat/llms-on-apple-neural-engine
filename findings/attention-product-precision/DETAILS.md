@@ -72,12 +72,10 @@ python scripts/verify_g5.py
 
 This recomputes every time above from <!-- claim:g5.timed-operations@g5-035 -->54,930<!-- /claim --> recorded operations and checks the ratios. The errors are published as single values; the inputs and outputs behind them are not in the repository.
 
-## What this does not show
-
-The inputs are synthetic: even or random attention, and constants chosen to be small. The [later tests](../ane-product-rounding/) use the attention of a real model. Versions: coreai-torch 0.4.2, Torch 2.9.0.
-
 ## Evidence
 
 - [g5-attention/evidence.json](../../results/historical/g5-attention/evidence.json) — every error above; sources are listed in `provenance.json`
 - [g5-attention/timings.json.gz](../../results/historical/g5-attention/) — per-operation timings
 - [PROVENANCE.md](../../docs/PROVENANCE.md#e4b-qat-and-attention-runs) — sources and transformations
+
+Versions: coreai-torch 0.4.2, Torch 2.9.0.

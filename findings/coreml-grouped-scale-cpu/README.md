@@ -21,7 +21,7 @@ For a piece of a real Gemma model, a `[15360, 64, 1, 1]` weight with `[15360, 2,
 Unsupported op 4 (ios18.conv): ANE only support per-cout/per-tensor quantization
 ```
 
-In other words, the scale may differ per output channel or be one for the whole tensor, but it may not change along the inputs, as it does here. The message is about this direct form. It does not cover every checkpoint format, group size or way to write the graph.
+In other words, the scale may differ per output channel or be one for the whole tensor, but it may not change along the inputs, as it does here. Once split, this larger piece did run on ANE, unlike the small test above. The two differ in more than size, and we do not know which difference matters, so check where your own graph runs.
 
 One workaround is to split the weights so that each part has one scale per output channel. There may be others. It has [a cost](../split-decomposition-cost/).
 
@@ -33,10 +33,6 @@ One workaround is to split the weights so that each part has one scale per outpu
 ```
 
 Each run records the supported and preferred device of every convolution, and the system log of the process. Without a device, see the recorded plans in [smoke.json](../../results/fresh/smoke.json) and the summary in [MEASUREMENTS.md](../../docs/MEASUREMENTS.md).
-
-## What this does not show
-
-The compiler message came from a piece with 15,360 outputs and real Gemma weights and scales. The small test above has 64 outputs. **They differ in more than size**, and the larger one, once split, did run on ANE, while the small one did not. So we do not know that size is the reason, and this does not describe every Core ML INT4 graph. That Core ML chose the CPU for one graph does not mean that ANE cannot run it.
 
 ## Evidence
 

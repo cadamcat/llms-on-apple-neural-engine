@@ -63,7 +63,7 @@ The zeros make the difference, as a separate FP16 test shows. It ran six sets of
 | Sixteen codes, zeros set to ±2⁻¹⁴ | 0 | <!-- claim:g1w.density.fill-min.ms@g1w-044 -->14.74<!-- /claim --> | <!-- claim:g1w.density.fill-min.speed@g1w-045 -->1.88×<!-- /claim --> |
 | Sixteen codes, zeros set to ±scale/16 | 0 | <!-- claim:g1w.density.fill-16.ms@g1w-046 -->14.74<!-- /claim --> | <!-- claim:g1w.density.fill-16.speed@g1w-047 -->1.88×<!-- /claim --> |
 
-Replacing the zeros with the smallest normal FP16 number leaves all other weights unchanged and makes each row only <!-- claim:g1w.weights.norm-ppm@g1w-048 -->0.7<!-- /claim --> ppm larger, yet the time goes back to that of dense weights. Shuffling the weights changes nothing. So FP16 is faster because of the exact zeros, not because of where they are.
+Replacing the zeros with the smallest normal FP16 number leaves all other weights unchanged and makes each row only <!-- claim:g1w.weights.norm-ppm@g1w-048 -->0.7<!-- /claim --> ppm larger, yet the time goes back to that of dense weights. Shuffling the weights changes nothing. So FP16 is faster because of the exact zeros, not because of where they are. We do not know whether ANE compresses them, skips them or runs different code.
 
 This matters if you benchmark with synthetic weights. Weights with many exact zeros, whether from initialization, pruning or a codebook that contains 0, can run in FP16 at about 1.9× the speed of dense weights of the same shape. A quantized model then looks less impressive against FP16: <!-- claim:g1w.codebook.full.a8-over-w4a16@g1w-049 -->1.35×<!-- /claim --> instead of <!-- claim:g1w.codebook.old.a8-over-w4a16@g1w-050 -->1.88×<!-- /claim --> here. Our main 128-layer test uses dense weights, so it does not have this problem.
 
@@ -82,7 +82,7 @@ The exported graph hits [the multiply that uses the wrong scale](../coreai-qdq-m
 
 Too little work per call does not explain why. One call does <!-- claim:g1w.work.stack-gops@g1w-063 -->80.5<!-- /claim --> G operations, as much as <!-- claim:g1w.work.equivalent-layers@g1w-064 -->37.5<!-- /claim --> layers of the synthetic chain, and that chain already ran at <!-- claim:g1w.depth.both-32.speed@g1w-065 -->1.27×<!-- /claim --> the speed with 32 layers. The two also differ in the number of weights per layer (<!-- claim:g1w.work.e4b-million-weights@g1w-066 -->78.6<!-- /claim --> million against <!-- claim:g1w.work.synthetic-weights@g1w-067 -->262,144<!-- /claim -->), in GELU and the gated multiply, and in shape. We have not tested these one at a time.
 
-The eight MLPs are copies of one, and the inputs are synthetic, so the error column describes the calculation, not the quality of the model.
+The eight MLPs are copies of one, and the inputs are synthetic.
 
 ## Reproduce
 
@@ -93,13 +93,13 @@ python scripts/verify_g7.py
 
 The first command recomputes every time, ratio and fitted line of the synthetic and QAT tests from the recorded calls. The second recomputes the speed and energy of the real projection.
 
-## What this does not show
-
-A faster graph with 8-bit activations does not show that ANE computes in physical INT8. We do not know whether exact zeros help through compressed weights, skipped work or different code, or how many zeros it takes. We did not measure three to seven layers, sizes between 64 and 1024 positions, a real E4B MLP with 8-bit activations and correct output, or the quality of a full model. Versions: coreai-torch 0.4.1, macOS 27.0 (26A428).
-
 ## Evidence
 
 - [g1w-e4b-mobile-qat/timings.json.gz](../../results/historical/g1w-e4b-mobile-qat/) — <!-- claim:g1w.measured-calls@g1w-068 -->56,768<!-- /claim --> measured calls
 - [evidence.json](../../results/historical/g1w-e4b-mobile-qat/evidence.json) — how each test was built, its recorded summary, and the E4B errors
 - [g7-coreml-coreai](../../results/historical/g7-coreml-coreai/) — the runs of the real projection, with their checks and power samples
 - [PROVENANCE.md](../../docs/PROVENANCE.md#e4b-qat-and-attention-runs) — sources and transformations
+
+M5 Pro, macOS 27.0 (26A428), coreai-torch 0.4.1.
+
+[Method and test conditions](METHOD.md) · [All tables](MEASUREMENTS.md) · [How to read the numbers](../../docs/SCOPE.md)

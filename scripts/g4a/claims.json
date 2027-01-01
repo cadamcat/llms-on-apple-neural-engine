@@ -203,8 +203,7 @@
     "g4a-012": "g4a.disk.gate-waits",
     "g4a-015": "g4a.disk.after-restart",
     "g4a-016": "g4a.disk.reclaim-files",
-    "g4a-017": "g4a.disk.reclaim",
-    "g4a-018": "g4a.disk.macos"
+    "g4a-017": "g4a.disk.reclaim"
   },
   "findings/qwen3-4b-graph-capacity/README.md": {
     "g4a-175": "g4a.decode-gpu-faster",
@@ -314,6 +313,7 @@
     "g4a-102": "g4a.vs-g3.short-decode-speed",
     "g4a-103": "g4a.n.2048",
     "g4a-104": "g4a.vs-g3.prefill.2048.speed",
+    "g4a-174": "g4a.margin",
     "g4a-105": "g4a.n.500",
     "g4a-106": "g4a.prefill.500.ane-energy",
     "g4a-107": "g4a.prefill.500.gpu-energy",
@@ -382,8 +382,7 @@
     "g4a-170": "g4a.ane-total-tflops-span",
     "g4a-171": "g4a.weight-bytes",
     "g4a-172": "g4a.gpu-read-span",
-    "g4a-173": "g4a.ane-read-span",
-    "g4a-174": "g4a.margin"
+    "g4a-173": "g4a.ane-read-span"
   },
   "findings/qwen3-4b-graph-capacity/METHOD.md": {
     "g4a-001": "g4a.capacities",

@@ -29,6 +29,8 @@ Both 4-bit graphs give correct outputs, Core ML prefers ANE for every operation,
 
 **Corrected 2026-09-15.** This page first said that the lookup comes before the scaling, as in the code that builds the graph. In the saved graph, the scaling comes first.
 
+**Updated 2026-09-16.** This page tests only one way to save 4-bit weights in Core ML. A later test tried others: [direct INT4 runs at <!-- claim:g8.int4-over-coreai.same-phase.speed@g8-056 -->0.952–0.985×<!-- /claim --> Core AI's 4-bit speed, while an FP16 palette scaled in advance is as slow as the INT8 palette](../coreml-direct-int4/).
+
 ## A8 graphs of the full MLP fail in both runtimes
 
 All <!-- claim:g7.mlp.a8.configs@g7-025 -->8<!-- /claim --> MLP configurations with 8-bit activations (W8A8 and A8W4) are <!-- claim:g7.mlp.a8.l2@g7-026 -->338–339%<!-- /claim --> off on ordinary rows. Our limit was 5%, so <!-- claim:g7.mlp.a8.admitted@g7-027 -->0<!-- /claim --> were timed. The W8A8 outputs are byte-identical in Core ML and Core AI. This looks like [the multiply that uses the wrong scale](../coreai-qdq-multiply-scale/), which Core ML also shows on ANE: clamping the product removes most of the error. We tried that in <!-- claim:g7.mlp.clamp.configs@g7-108 -->4<!-- /claim --> configurations at <!-- claim:g7.mlp.clamp.positions@g7-109 -->64<!-- /claim --> positions, with W8A8 and A8W4 in both runtimes. It leaves <!-- claim:g7.mlp.clamp.l2@g7-028 -->5.6–5.8%<!-- /claim -->, still above the limit. We have not explained the rest, or compared these outputs with the wrong-scale rule value by value.
@@ -49,15 +51,11 @@ python scripts/verify_g7.py
 
 This repeats the checks on the recorded outputs, recomputes the speed and energy of every block, and compares both with what the run recorded. Running it again on a device needs the checkpoint, and files that are not published.
 
-## What this does not show
-
-- **Other ways to save 4-bit weights in Core ML.** We tested only one here, and another may run at Core AI's speed.
-  **Updated 2026-09-16.** A later test did: [direct INT4 runs at <!-- claim:g8.int4-over-coreai.same-phase.speed@g8-056 -->0.952–0.985×<!-- /claim --> Core AI's 4-bit speed, while an FP16 palette scaled in advance is as slow as the INT8 palette](../coreml-direct-int4/).
-- **A model.** We ran one gate and one MLP on synthetic inputs, without attention, KV cache, text or a check of quality.
-- **Time on ANE alone.** Speed is the positions completed divided by the time that passed, including the program's waiting. We know ANE was used from the compute plan and the request counts, not from a trace of each operation. This does not show that ANE computes in physical INT8.
-- **Other machines or versions.** M5 Pro, macOS 27.0 (26A428), coremltools 9.0, coreai-torch 0.4.1, coreai-core 1.0.0b2.
-
 ## Evidence
 
 - [g7-coreml-coreai](../../results/historical/g7-coreml-coreai/) — every configuration with its checks, <!-- claim:g7.blocks@g7-033 -->78<!-- /claim --> blocks, <!-- claim:g7.calls@g7-034 -->9,237,033<!-- /claim --> calls, and <!-- claim:g7.power-samples@g7-035 -->12,353<!-- /claim --> power samples in <!-- claim:g7.captures@g7-036 -->17<!-- /claim --> recordings
 - [verify_g7.py](../../scripts/verify_g7.py) · [the importer](../../results/historical/import_g7.py) · [PROVENANCE.md](../../docs/PROVENANCE.md#two-runtime-comparison-and-the-core-ml-qdq-probe)
+
+M5 Pro, macOS 27.0 (26A428), coremltools 9.0, coreai-torch 0.4.1, coreai-core 1.0.0b2.
+
+[Method and test conditions](METHOD.md) · [All tables](MEASUREMENTS.md) · [How to read the numbers](../../docs/SCOPE.md)

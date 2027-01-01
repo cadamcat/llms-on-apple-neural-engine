@@ -25,7 +25,7 @@ The same formula written as another graph rounds in other places. The split vers
 
 ![Two-layer wide and split graphs use the same K512 weights but different partial-sum and reduction boundaries.](../../docs/figures/split-structure.svg)
 
-Per layer, that is 16 convolutions and 15 additions instead of 1 convolution. The test has two layers with one 8-bit QDQ between them and none at the end, and one call runs the whole graph.
+Per layer, that is 16 convolutions and 15 additions instead of 1 convolution. We have not separated what makes it slower: the convolutions, the extra rounding, the additions, the code the compiler picks for small convolutions and the scheduling all change together. [RESEARCH.md](../../docs/RESEARCH.md) describes a test that would. The test has two layers with one 8-bit QDQ between them and none at the end, and one call runs the whole graph.
 
 ## Reproduce
 
@@ -39,14 +39,6 @@ This runs three pairs of processes, in forward, reverse and forward order, each 
 ```sh
 python scripts/summarize.py
 ```
-
-## What this does not show
-
-**Why it is slower.** The number of convolutions, the extra rounding, the additions, the compiler's choice of code for small convolutions and the scheduling all change together. The data show that the whole split graph is about four times slower on this Mac, not which part is responsible.
-
-Finding out would take a planned experiment that changes one thing at a time and repeats in reverse order. It is listed in [RESEARCH.md](../../docs/RESEARCH.md) and has not been done.
-
-**Real weights.** The weights are ±1 times one shared scale, and 16 input vectors repeat over 4096 positions. That makes the correct answer easy to compute, but real models have more varied scales.
 
 ## Evidence
 

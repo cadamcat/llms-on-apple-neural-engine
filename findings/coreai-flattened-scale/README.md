@@ -32,11 +32,9 @@ python findings/coreai-flattened-scale/repro/verify.py
 
 Its README lists the environment, the device commands and the status of the upstream report. We have not rerun its small device program; the outputs come from the original test.
 
-## What this does not show
+Core ML stores these weights differently and [fails in another way](../coreml-grouped-scale-cpu/).
 
-The match tells us what the result looks like, not where the mistake happens: we did not see inside the compiler or ANE. Core AI and Core ML store these weights differently and [fail in different ways](../coreml-grouped-scale-cpu/), so this does not point to a part they share.
-
-This was coreai-torch 0.4.1 on one Mac. Earlier results for 0.4.1 and 0.4.2 are in [quantization-expected-results.json](../../results/historical/quantization-expected-results.json); we have not repeated the 0.4.2 test.
+This was coreai-torch 0.4.1. Earlier results for 0.4.1 and 0.4.2 are in [quantization-expected-results.json](../../results/historical/quantization-expected-results.json).
 
 ## Evidence
 

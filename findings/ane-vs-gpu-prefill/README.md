@@ -4,7 +4,7 @@ This was our first test of whether to move a 4-bit model from the GPU to ANE. Fo
 
 ## The measurement
 
-We ran the MLP of one model's first layer in three ways: the gate and up projections, GELU, their product and the down projection. All three start from the **same Q4_0 weights** and take FP16 in and out. Speed is in positions per second:
+We ran the MLP of one model's first layer in three ways: the gate and up projections, GELU, their product and the down projection. All three start from the **same Q4_0 weights** and take FP16 in and out. The two larger sizes repeat saved activations. We planned nine processes, but memory kept growing, so we stopped after three, one for each version. Speed is in positions per second:
 
 | Positions | ANE · A8W4 | ANE · W4A16 | GPU · MLX Q4 | GPU speed / ANE speed |
 |---:|---:|---:|---:|---:|
@@ -16,13 +16,15 @@ In time per call, that is 12.22, 188.63 and 762.50 ms on ANE against 4.25, 37.07
 
 Three things stand out.
 
-**ANE stays near 5,300 positions/s at every size.** The GPU rises from 15,042 at 64 positions to 27,622 at 1024, then falls to 23,686 at 4096. Our ANE program always sends 64 positions at a time, so its flat speed does not show what ANE could do with larger calls.
+**ANE stays near 5,300 positions/s at every size.** The GPU rises from 15,042 at 64 positions to 27,622 at 1024, then falls to 23,686 at 4096. Our ANE program always sends 64 positions at a time, so this is the speed of 64-position calls. A later Swift program sent 256 at a time and took **582.19 ms** for 4096 positions, against **152.25 ms** for the GPU in the same test. [How the later versions progressed](../../results/historical/native-mlp-followup.json)
+
+**The GPU gets all positions at once.** We used MLX 0.32.2 with its Q4 kernel. Sending it 64 at a time took 281 ms, against 170 ms.
 
 **Communication between processes does not explain the gap.** Timed inside the worker process, 4096 positions take 747.02 ms and 756.76 ms on ANE against 157.30 ms on the GPU, which is still 4.75× as fast.
 
 **8-bit activations changed little here.** At 4096 positions, A8W4 ran at **1.013×** W4A16's speed. With one process each, this does not show that they are equal, and other graphs [can gain](../quantized-speedup-conditions/).
 
-Counting the work a dense model would need, ANE reaches about 1.94 TOP/s and the GPU 9.22. This is an estimate from the time, **not** a count of operations on the chip, and it says nothing about Apple's published TOPS figures.
+Counting the work a dense model would need, ANE reaches about 1.94 TOP/s and the GPU 9.22. This is an estimate from the time, not a count of operations on the chip, so it cannot be compared with Apple's published TOPS figures.
 
 ## Reproduce
 
@@ -33,16 +35,6 @@ python results/historical/tests/verify_prefill.py
 ```
 
 Running the measurement again needs files that are not published.
-
-## What this does not show
-
-**What the hardware can do.** These tests called ANE from Python, 64 positions at a time. A later Swift program sent 256 positions at a time and took **582.19 ms** for 4096 positions, against **152.25 ms** for the GPU in the same test. Both times include everything the program does around the call. That test had one process on each side and is separate from the one above. [How the later versions progressed](../../results/historical/native-mlp-followup.json)
-
-**Speed on a whole prompt.** The larger sizes repeat saved activations through one layer. There is no attention, no KV cache and no token rate.
-
-**A finished benchmark.** We planned nine processes and ran three, one for each version, then stopped because memory kept growing. Treat the ratios as a first look.
-
-**The fastest possible GPU.** We used one version, MLX 0.32.2 with its Q4 kernel. We chose to send all positions at once before the timed runs, because 64 at a time took 281 ms against 170 ms. Other GPU code may be faster or slower, and we did not trace which Metal kernels ran.
 
 ## What might explain the gap
 

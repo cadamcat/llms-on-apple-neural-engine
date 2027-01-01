@@ -15,4 +15,4 @@
 
 更短的专题页（英文）包括：[8-bit 激活什么时候有用](../../findings/quantized-speedup-conditions/)、[用错 scale 的乘法](../../findings/coreai-qdq-multiply-scale/)、[ANE 怎样舍入每个乘积](../../findings/ane-product-rounding/)，以及[加载 ANE 模型为什么会占满磁盘](../../findings/ane-compiler-service-disk/)。[全部发现](../../findings/)
 
-精确数值和不需要设备的核对方法见[测量表](../../docs/MEASUREMENTS.md)和[复算命令](../../docs/REPRODUCING.md)。[边界](../../docs/SCOPE.md)、[方法](../../docs/METHODS.md)和[来源](../../docs/PROVENANCE.md)说明测了什么、记录来自哪里。两种语言的图内均使用英文标签，来源列在[图表目录](../../scripts/figures/README.md)。[后续研究问题](../../docs/RESEARCH.md)。
+精确数值和不需要设备的核对方法见[测量表](../../docs/MEASUREMENTS.md)和[复算命令](../../docs/REPRODUCING.md)。[怎么读这些数字](../../docs/SCOPE.md)、[方法](../../docs/METHODS.md)和[来源](../../docs/PROVENANCE.md)说明测了什么、记录来自哪里。两种语言的图内均使用英文标签，来源列在[图表目录](../../scripts/figures/README.md)。[后续研究问题](../../docs/RESEARCH.md)。

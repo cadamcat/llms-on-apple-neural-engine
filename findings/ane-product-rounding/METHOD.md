@@ -1,6 +1,6 @@
 # Method and test conditions
 
-[Finding](README.md) · [Full tables](MEASUREMENTS.md) · [Limits shared by every number](../../docs/SCOPE.md) · [Shared methods](../../docs/METHODS.md)
+[Finding](README.md) · [Full tables](MEASUREMENTS.md) · [How to read the numbers](../../docs/SCOPE.md) · [Shared methods](../../docs/METHODS.md)
 
 ## Test conditions and limits
 

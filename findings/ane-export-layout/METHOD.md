@@ -1,6 +1,6 @@
 # Method and test conditions
 
-[Finding](README.md) · [Full tables](MEASUREMENTS.md) · [Limits shared by every number](../../docs/SCOPE.md) · [Shared methods](../../docs/METHODS.md)
+[Finding](README.md) · [Full tables](MEASUREMENTS.md) · [How to read the numbers](../../docs/SCOPE.md) · [Shared methods](../../docs/METHODS.md)
 
 ## Test conditions and limits
 
@@ -10,7 +10,7 @@ The MLP has Qwen3-4B's sizes, 2560 and 9728, with SiLU. The batch-axis layout is
 
 The attention graphs take queries, keys, values and a mask as inputs. The channel-axis form has the same forward pass at both revisions. Every key is visible. Keys and values are inputs, not a state that stays on the device.
 
-Every timed graph made one successful ANE request in each of its 20 control calls. That is participation, not exclusive per-operation placement. Relative L2 compares an output with an FP32 CPU reference of the same random inputs; it is implementation error, not model quality. MLP graphs had to stay below 0.01. The attention limit of 0.1 was set after a placement pass had shown errors up to 5.2%, so it only excludes broken outputs and is not a numerical admission.
+Every timed graph made one successful ANE request in each of its 20 control calls. Relative L2 compares an output with an FP32 CPU reference of the same random inputs. MLP graphs had to stay below 0.01. The attention limit of 0.1 was set after a placement pass had shown errors up to 5.2%, so it only excludes broken outputs and is not a numerical admission.
 
 ## Procedure
 

@@ -38,14 +38,6 @@ python scripts/verify_product_rounding.py
 
 The first command checks the counts of the first formula and its 13 wrong values, and that the new order gives the value of the one published dot product. The second checks the recount.
 
-## What this does and does not show
-
-A *specific, written-down* formula gives every one of ANE's recorded outputs for two real models, before and after the last rounding.
-
-It does **not** show that the hardware works this way; another procedure could give the same outputs. It covers only these weights, these inputs, groups of 32 and one software version on one M5 Pro.
-
-The outputs come from one projection, not a full model, so they say nothing about text quality, speed or energy.
-
 ## Evidence
 
 - [cross-model-validation.json](../../results/historical/cross-model-validation.json) — counts of the first formula, where its 13 wrong values are, and source paths

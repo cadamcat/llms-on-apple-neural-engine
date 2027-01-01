@@ -18,6 +18,8 @@ Memory of the process in a full measurement:
 
 Each ANE version made 161 calls from outside, 13,376 calls to its four models in total, and loaded each model once. On the GPU, MLX used at most 1.33 GiB and freed all of it at the end.
 
+These are the amounts macOS assigns to the process. The system as a whole still reported at least 78% free memory, and swap changed by at most 2.38 MiB. We have not explained how that fits with 20 GiB in one process.
+
 ## Four fixes that did not help
 
 We ran each in its own process, with the same 128 calls:
@@ -29,7 +31,7 @@ We ran each in its own process, with the same 128 calls:
 | Reusing the input NDArray | 1,966,080 bytes |
 | Reading the buffer directly, without DLPack | 1,966,080 bytes |
 
-Memory grows even if you never read the output into NumPy. After we closed the context and removed every Python reference, the last version still held about 242 MiB of IOSurface memory, in a process of about 294 MiB.
+Memory grows even if you never read the output into NumPy. Apple [recommends autorelease pools](https://developer.apple.com/library/archive/documentation/Cocoa/Conceptual/MemoryMgmt/Articles/mmAutoreleasePools.html) for long loops, but one did not help here. After we closed the context and removed every Python reference, the last version still held about 242 MiB of IOSurface memory, in a process of about 294 MiB.
 
 ## Reproduce
 
@@ -59,12 +61,6 @@ A [longer experiment](../w4a16-service-tradeoffs/) then served 512 requests of 4
 | ANE 2 | 33,728 | 596.3 MiB | 536.2 MiB |
 
 Both ANE processes ended 60–62 MiB smaller than they began. Had each gate call left one output behind, as from Python, those calls alone would have added about 61.8 GiB. The program, the structure of the model and the call size all differ from the Python test, so this does not prove that the bindings are to blame. It does show that not every way of calling ANE grows like this.
-
-## What this does not show
-
-The numbers are what macOS assigns to the process, not exclusive physical memory, and not the size of the weights. The system as a whole still reported at least 78% free memory, and swap changed by at most 2.38 MiB. That does not fit with 20 GiB in one process, and we have not explained it.
-
-We have not found the cause of the growth from Python, and the Swift results do not prove that Swift never leaks. Apple's [autorelease pool guidance](https://developer.apple.com/library/archive/documentation/Cocoa/Conceptual/MemoryMgmt/Articles/mmAutoreleasePools.html) recommends such pools for long loops; here one did not help.
 
 ## Why it matters
 

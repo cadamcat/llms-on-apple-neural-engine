@@ -12,7 +12,7 @@ The graphs hold <!-- claim:g4a.capacities@g4a-001 -->768 / 1,280 / 2,304 / 4,352
 
 ![Prefill and decode speed at six prompt lengths, with the earlier run dashed.](../../docs/figures/g4a-speed.svg)
 
-Prefill speed comes from a warmed-up series of requests that each generate one token. Decode speed comes from <!-- claim:g4a.repetitions@g4a-046 -->3<!-- /claim --> requests that each run <!-- claim:g4a.decode-steps@g4a-047 -->256<!-- /claim --> steps after the prompt, timed from the first to the last token. Both sides are fed the same tokens instead of choosing their own.
+Prefill speed comes from a warmed-up series of requests that each generate one token. Decode speed comes from <!-- claim:g4a.repetitions@g4a-046 -->3<!-- /claim --> requests that each run <!-- claim:g4a.decode-steps@g4a-047 -->256<!-- /claim --> steps after the prompt, timed from the first to the last token. Both sides are fed the same tokens instead of choosing their own. Before each measurement we checked that the outputs were finite, and at 1K that both sides matched an independent reference.
 
 | Prompt tokens | ANE prefill | GPU prefill | GPU / ANE | ANE decode | GPU decode | GPU / ANE |
 |---:|---:|---:|---:|---:|---:|---:|
@@ -42,7 +42,7 @@ Energy is per token. The decode comparison covers the first <!-- claim:g4a.decod
 
 ![Component energy per token by CPU, GPU and ANE counter, both paths.](../../docs/figures/g4a-energy.svg)
 
-The bars add up Apple's software counters for the CPU, GPU and ANE; idle power is not subtracted. They are not measurements at the wall. The whiskers show how much the timing of the samples could change the result, not how accurate the counters are. † marks blocks where the CPU drew more power than at neighbouring prompt lengths; see below.
+The bars add up Apple's software counters for the CPU, GPU and ANE; idle power is not subtracted. They are not measurements at the wall. Every energy block had to pass the same checks: a complete power recording that goes on for at least <!-- claim:g4a.margin@g4a-174 -->15 s<!-- /claim --> after the block, power that responds to the work, and full coverage when the samples are shifted by 0, 1, 2 and 5 s. The whiskers show how much the timing of the samples could change the result, not how accurate the counters are. † marks blocks where the CPU drew more power than at neighbouring prompt lengths; see below.
 
 | Prompt tokens | ANE prefill | GPU prefill | ANE / GPU | ANE decode | GPU decode | ANE / GPU |
 |---:|---:|---:|---:|---:|---:|---:|
@@ -74,13 +74,6 @@ We ran everything again a day later, with the same prompts, tokens and energy ru
 **Fewer positions per step.** Each decode step on these graphs processes eight positions, but only one holds a real token. We exported the graphs again with an added function for four positions and compared the two in the same process; they gave the same logits. With four, ANE generated at <!-- claim:g6.q4-q8-speed@g6-013 -->1.001–1.008×<!-- /claim --> the speed. The ANE counter fell to <!-- claim:g6.q4-q8-ane-energy@g6-014 -->0.86–0.93×<!-- /claim --> per token, and the GPU counter stayed at <!-- claim:g6.decode-gpu-energy@g6-015 -->0.257–0.265 J/token<!-- /claim --> for both. The total was <!-- claim:g6.q4-q8-components-energy@g6-016 -->0.84–1.02×<!-- /claim --> that of eight positions, so it did not fall at every length.
 
 So using fewer positions brought almost no speed. That does not tell us how much work it really saved: ANE may have a minimum size, or work that does not depend on it. One or two positions do not run on ANE at all with these tools ([details](../ane-short-decode-query/)).
-
-## What this does not show
-
-- **Text quality.** Both sides are fed the same 257 tokens instead of choosing their own, so this measures speed and energy only. Before each measurement, we checked that the outputs were finite, and at 1K that both sides matched an independent reference within our limits.
-- **That every operation runs on ANE.** The ANE counter recorded energy in every ANE block, and short checks logged ANE requests from the program. Neither shows where each operation ran. The system GPU counter also records some energy during these blocks, and we do not know what causes it. [Conditions](METHOD.md#matched-graphs-conditions-and-limits)
-- **How much results vary.** There are two runs. Within each, the three decode requests share one process, so they are not independent. Every energy block had to pass the same checks: a complete power recording that goes on for at least <!-- claim:g4a.margin@g4a-174 -->15 s<!-- /claim --> after the block, power that responds to the work, and full coverage when the samples are shifted by 0, 1, 2 and 5 s.
-- **A quiet disk.** Each ANE program left [a large deleted file](../ane-compiler-service-disk/) on the disk during the run. The wait this caused fell between the measured blocks.
 
 ## Recompute
 

@@ -2,7 +2,7 @@
 
 Standalone SVGs cover the fresh suites, imported component and complete-model
 measurements, and diagrams of the documented methods. Drawing them runs no
-device experiment. Boundaries that apply to every number are in [SCOPE.md](../../docs/SCOPE.md);
+device experiment. [SCOPE.md](../../docs/SCOPE.md) explains how to read the numbers;
 full tables are in [MEASUREMENTS.md](../../docs/MEASUREMENTS.md) and beside each finding, and the reasoning is in
 the [articles](../../articles/README.md).
 

@@ -27,6 +27,8 @@ Two kinds of graph do not fit:
 - **Multiplying element by element** does not use the rule, on either Mac.
 - **A 3×3 convolution** follows it on the M1 Pro but not on the M5 Pro. There the outputs still lie on the 2⁻¹⁶ steps, so the compiler may be using another algorithm. The two Macs also run different macOS versions, so we cannot say which of the two makes the difference.
 
+Another study reports that M1 drops very small numbers in matrix products and M5 keeps them ([arXiv 2606.22283](https://arxiv.org/abs/2606.22283)). We saw the same behaviour on both. It uses private interfaces, so the conditions differ.
+
 ## What it does to attention
 
 ![Left: attention error at 16K for three forms, before and after multiplying the values by 64. Right: the share of changed next tokens grows along the prompt and nearly vanishes with scaling.](../../docs/figures/product-rounding.svg)
@@ -42,7 +44,7 @@ We took queries, keys and values from three layers of Qwen3-0.6B, ran the whole 
 | Blocked (coreai-models `BlockedSDPA`) | 4K | <!-- claim:rounding.error.m5.4096.blocked.base@rounding-029 -->11.81%<!-- /claim --> | <!-- claim:rounding.error.m5.4096.blocked.v64@rounding-030 -->0.41%<!-- /claim --> | <!-- claim:rounding.error.m1.4096.blocked.base@rounding-031 -->11.81%<!-- /claim --> | <!-- claim:rounding.error.m1.4096.blocked.v64@rounding-032 -->0.41%<!-- /claim --> |
 | | 16K | <!-- claim:rounding.error.m5.16384.blocked.base@rounding-033 -->13.21%<!-- /claim --> | <!-- claim:rounding.error.m5.16384.blocked.v64@rounding-034 -->0.56%<!-- /claim --> | <!-- claim:rounding.error.m1.16384.blocked.base@rounding-035 -->13.21%<!-- /claim --> | <!-- claim:rounding.error.m1.16384.blocked.v64@rounding-036 -->0.56%<!-- /claim --> |
 
-The blocked form is the least accurate because it multiplies by the values before it normalizes the probabilities, so its products are smaller still. Early layers lose the most. In the last layer, the first two forms are only <!-- claim:rounding.error.last-layer.base@rounding-037 -->0.1–0.3%<!-- /claim --> off to begin with, and scaling does not help.
+The blocked form is the least accurate because it multiplies by the values before it normalizes the probabilities, so its products are smaller still. coreai-models uses it for Gemma 4 and Qwen3.5, which we have yet to measure. Early layers lose the most. In the last layer, the first two forms are only <!-- claim:rounding.error.last-layer.base@rounding-037 -->0.1–0.3%<!-- /claim --> off to begin with, and scaling does not help.
 
 ## What it does to the output
 
@@ -106,14 +108,4 @@ python scripts/verify_product_rounding.py --all    # every published output, nee
 
 [Run it on your own Mac](repro/README.md), no model needed.
 
-## What this does not show
-
-- **How the hardware is built.** The rule predicts the outputs. Another mechanism could give the same ones.
-- **Other chips.** We tested one M5 Pro and one M1 Pro, nothing in between.
-- **A complete model on ANE.** The effect on the output is a simulation of one small model. Softmax, normalization and other steps have errors of their own that it leaves out.
-- **Text quality.** We measured changed tokens and prediction loss, not a task.
-- **Models that use the blocked form.** In coreai-models these are Gemma 4 and Qwen3.5; we used inputs from Qwen3-0.6B.
-
-Another study reports that M1 drops very small numbers in matrix products and M5 keeps them ([arXiv 2606.22283](https://arxiv.org/abs/2606.22283)). We saw the same behaviour on both. It uses private interfaces, so the conditions differ.
-
-[Method and test conditions](METHOD.md) · [All tables](MEASUREMENTS.md) · [Records](repro/recorded/)
+[Method and test conditions](METHOD.md) · [All tables](MEASUREMENTS.md) · [Records](repro/recorded/) · [How to read the numbers](../../docs/SCOPE.md)
