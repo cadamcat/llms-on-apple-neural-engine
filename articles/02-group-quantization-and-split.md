@@ -38,13 +38,13 @@ The same formula does not give the same bits. The split version rounds to FP16 a
 
 In a chain of 128 layers with one shared scale, Core AI reaches 34.95–35.06 T ops/s with W8A8 and 35.07–35.09 with A8W4, about 1.86–1.87× the speed of FP16. All versions gave correct outputs and made ANE requests. [Every call](../results/fresh/throughput.json)
 
-So low-bit weights can run faster on ANE, at least for this graph, chip and software. The weights are only ±1 and their scale is simple, so this says nothing about real 4-bit checkpoints, tokens per second or energy. We also cannot see where each operation ran, or whether the hardware computed in INT8.
+So low-bit weights can run faster on ANE. The weights here are only ±1 and share one scale; for a real 4-bit checkpoint, see [when 8-bit activations help](../findings/quantized-speedup-conditions/).
 
 ## 4. What splitting costs
 
 We ran the same two-layer A8W4 graph through Core AI, once with 512-input convolutions and once split into groups of 32. Both gave correct outputs and ran on ANE. Each version ran in three processes with 10 warmup calls and 30 timed ones, and the order changed between rounds. The unsplit version ran at 4.10×, 4.05× and 3.96× the speed of the split one, a range of 3.96–4.10×. It took 0.432–0.446 ms per call, and the split one 1.764–1.772 ms. [Measurements](../docs/MEASUREMENTS.md)
 
-This does not mean that group quantization always costs a factor of four. Splitting adds convolutions and additions, and it also changes how the compiler combines and schedules them, which code runs for small convolutions, and where values are rounded. We have not separated these effects. We only know that the whole split graph is much slower on this Mac.
+Splitting adds convolutions and additions, and it also changes how the compiler combines and schedules them, which code runs for small convolutions, and where values are rounded. We have not separated these effects, so another graph may lose more or less.
 
 An earlier run, with one process per version, gave 4.44×. It is [a separate test](../results/historical/selected-evidence.json) and not part of the range above. We do not know why the two differ.
 

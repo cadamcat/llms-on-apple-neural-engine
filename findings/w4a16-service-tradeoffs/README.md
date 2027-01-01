@@ -17,7 +17,7 @@ We ran the MLP of Gemma 4 12B's first layer with the same Q4_0 weights on both s
 
 With 1024 positions per request, ANE handles about **<!-- claim:g2.ane-rate@ane-rate -->6,760 positions/s<!-- /claim -->** and the GPU **<!-- claim:g2.gpu-rate@gpu-rate -->27,300 positions/s<!-- /claim -->** (median of three processes). The figure shows all seven sizes, including one slow GPU process at 512; the exact numbers are in [MEASUREMENTS](MEASUREMENTS.md). N counts positions inside this MLP and is not the length of a prompt. Above 256 positions, ANE's speed is flat because every request is cut into pieces of 256. The [earlier test from Python](../ane-vs-gpu-prefill/) is separate.
 
-Pieces of 256 positions ran at **1.075–1.081×** the speed of pieces of 64, tested at 1024 positions in the same process, three times. That is a useful choice for a program; it does not show the most ANE can do.
+Pieces of 256 positions ran at **1.075–1.081×** the speed of pieces of 64, tested at 1024 positions in the same process, three times.
 
 ![Three comparisons of 64- and 256-position pieces, each within one process.](../../docs/figures/g2-tile.svg)
 
@@ -31,7 +31,7 @@ The ratio changes when requests come nonstop. ANE completed **6.4** requests/s a
 
 ![Six pairs at equal load and their mean temperature differences.](../../docs/figures/g2-matched-rate-thermal.svg)
 
-**At full load**, they did on the GPU. ANE, at **<!-- claim:g2.ane-saturated@ane-saturated -->6.4 requests/s<!-- /claim -->**, left them idle. The GPU, at **<!-- claim:g2.gpu-saturated@gpu-saturated -->23.7 requests/s<!-- /claim -->**, ran fan 0 at **<!-- claim:g2.fan-saturated@fan-saturated -->3,100–3,500 RPM<!-- /claim -->**. Over the last five minutes, the median GPU sensor reading was 70.0–72.0°C with the GPU and 57.5–58.8°C with ANE. By then, temperatures were steady by our rule in all four blocks, and both pairs had started at matching temperatures. But the GPU did about 3.7 times the work, so this does not show an advantage for ANE at equal work. We did not test the GPU between 4.9 and 23.7 requests/s, so we do not know where its fans start to speed up.
+**At full load**, they did on the GPU. ANE, at **<!-- claim:g2.ane-saturated@ane-saturated -->6.4 requests/s<!-- /claim -->**, left them idle. The GPU, at **<!-- claim:g2.gpu-saturated@gpu-saturated -->23.7 requests/s<!-- /claim -->**, ran fan 0 at **<!-- claim:g2.fan-saturated@fan-saturated -->3,100–3,500 RPM<!-- /claim -->**. Over the last five minutes, the median GPU sensor reading was 70.0–72.0°C with the GPU and 57.5–58.8°C with ANE. By then, temperatures were steady by our rule in all four blocks, and both pairs had started at matching temperatures. But the GPU did about 3.7 times the work. We did not test the GPU between 4.9 and 23.7 requests/s, so we do not know where its fans start to speed up.
 
 ![Four blocks at full load, with both temperature sensors and both fans.](../../docs/figures/g2-saturated-thermal.svg)
 
@@ -49,9 +49,9 @@ Our guess is that moving the MLP to ANE leaves more of the GPU for other work. T
 
 ## Memory stays flat
 
-Four new processes each completed 512 requests of 4096 positions. The two on ANE made **<!-- claim:g2.native-calls@native-calls -->33,728 calls<!-- /claim -->** each and ended **<!-- claim:g2.native-shrink@native-shrink -->60–62 MiB<!-- /claim -->** smaller than they started. If each gate call had left one output behind, as [from Python](../iosurface-per-call-growth/), those calls alone would have added about **61.8 GiB**. The program, the structure of the model and the call size all differ from the Python test, so this does not prove that the Python bindings are to blame. It does show that not every way of calling ANE grows like this.
+Four new processes each completed 512 requests of 4096 positions. The two on ANE made **<!-- claim:g2.native-calls@native-calls -->33,728 calls<!-- /claim -->** each and ended **<!-- claim:g2.native-shrink@native-shrink -->60–62 MiB<!-- /claim -->** smaller than they started. If each gate call had left one output behind, as [from Python](../iosurface-per-call-growth/), those calls alone would have added about **61.8 GiB**. So not every way of calling ANE grows like this. The program, the structure of the model and the call size all differ from the Python test, and we do not know which makes the difference.
 
-Over the whole experiment (23,183 samples), the MLP programs used at most **2.928 GiB**, all our processes together had at most **2.419 GiB** resident, and swap did not grow. The second figure is measured in another way, which is why it is smaller. Its rises and falls while the GPU was shared come from the memory task. With 4096 positions, MLX processes ended at 1.55–2.32 GiB and ANE processes at 536 MiB. We restarted processes between parts of the experiment, so this does not show what happens over days.
+Over the whole experiment (23,183 samples), the MLP programs used at most **2.928 GiB**, all our processes together had at most **2.419 GiB** resident, and swap did not grow. The second figure is measured in another way, which is why it is smaller. Its rises and falls while the GPU was shared come from the memory task. With 4096 positions, MLX processes ended at 1.55–2.32 GiB and ANE processes at 536 MiB. We restarted processes between parts of the experiment.
 
 ![All memory samples, with separate limits for resident memory and footprint.](../../docs/figures/g2-memory.svg)
 

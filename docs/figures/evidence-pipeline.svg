@@ -64,6 +64,6 @@
 <text x="56" y="571" font-size="11.5" class="t-ink">Retain controls, output hashes, duration rows and source identity.</text>
 <text x="56" y="587" font-size="11.5" class="t-ink">Copying, checking, hashing, writing and log capture all sit outside the timer.</text>
 <rect x="40" y="626" width="820" height="46" rx="8" class="tint-amber s-amber" stroke-width="1" stroke-opacity=".35"/>
-<text x="58" y="646" font-size="11.5" class="t-amber sb">ANE participation is not exclusive placement, and neither is a physical INT8 instruction count.</text>
-<text x="58" y="663" font-size="10.5" class="t-muted">A synthetic graph rate says nothing on its own about model quality, token throughput or energy.</text>
+<text x="58" y="646" font-size="11.5" class="t-amber sb">The time covers the whole synchronous call, as the Swift program sees it.</text>
+<text x="58" y="663" font-size="10.5" class="t-muted">Speed counts the source convolutions only, not the QDQ, slice and add operations around them.</text>
 </svg>

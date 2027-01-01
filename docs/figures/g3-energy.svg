@@ -168,5 +168,5 @@
 <path d="M800.175 183.734 L808.175 183.734" fill="none" class="s-ink" stroke-width="1"/>
 <path d="M800.175 181.618 L808.175 181.618" fill="none" class="s-ink" stroke-width="1"/>
 <text x="40" y="405" font-size="10.5" class="t-muted">CPU + GPU + ANE software energy; no idle subtraction. Model load, warmup and recovery excluded.</text>
-<text x="40" y="421" font-size="10.5" class="t-muted">Whiskers are timing bounds on the energy window, not confidence intervals. Sensor accuracy uncalibrated.</text>
+<text x="40" y="421" font-size="10.5" class="t-muted">Whiskers show how much the timing of the power samples could change the result.</text>
 </svg>

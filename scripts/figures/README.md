@@ -165,7 +165,7 @@ These figures use the same Canvas, ANE teal and GPU blue as the component plots.
 | [g3-coverage-speed.svg](../../docs/figures/g3-coverage-speed.svg) | Separate single-request coverage with prefill and subsequent decode |
 | [g3-decode-kv.svg](../../docs/figures/g3-decode-kv.svg) | Consecutive decode segments against actual KV length |
 
-Context ticks are the measured sizes; lines connect observations without claiming measurements between them. All rate and energy axes start at zero. Model loading, separate warmup and recovery are outside the main blocks. Whiskers are sample-timing bounds, not confidence intervals or calibrated sensor accuracy. The implied rates assume two FLOPs per projection weight per token and one full weight and existing-KV read per decode step, including cache growth; they exclude current-token writes and fixed-graph padding and measure no device counter. [Full scope](../../findings/qwen3-4b-prefill-decode/METHOD.md#test-conditions-and-limits).
+Context ticks are the measured sizes; lines connect the measured points. All rate and energy axes start at zero. Model loading, separate warmup and recovery are outside the main blocks. Whiskers are sample-timing bounds. The implied rates assume two FLOPs per projection weight per token and one full weight and existing-KV read per decode step, including cache growth; they exclude current-token writes and fixed-graph padding and measure no device counter. [Full scope](../../findings/qwen3-4b-prefill-decode/METHOD.md#test-conditions-and-limits).
 
 ## Matched-graph figures
 
@@ -178,5 +178,5 @@ These figures reuse the Canvas and colours. Their footnotes use larger type and 
 | [g4a-energy.svg](../../docs/figures/g4a-energy.svg) | Component energy per token stacked by CPU, GPU and ANE counter for both paths, with timing bounds on the total; † marks a block whose CPU median power exceeds 1.35× both neighbouring inputs |
 | [ane-compiler-disk.svg](../../docs/figures/ane-compiler-disk.svg) | Free space through the matched-graph run with host sessions shaded, and the release when the compiler service ended |
 
-Ticks are the measured inputs; lines connect observations without claiming values between them. Rate axes start at zero except the prefill panel of g4a-speed, which is logarithmic so the ANE curves remain readable. The implied rates exclude fixed-graph padding and current-token writes and measure no device counter. [Full scope](../../findings/qwen3-4b-graph-capacity/METHOD.md#matched-graphs-conditions-and-limits).
+Ticks are the measured inputs; lines connect the measured points. Rate axes start at zero except the prefill panel of g4a-speed, which is logarithmic so the ANE curves remain readable. The implied rates exclude fixed-graph padding and current-token writes and measure no device counter. [Full scope](../../findings/qwen3-4b-graph-capacity/METHOD.md#matched-graphs-conditions-and-limits).
 

@@ -51,7 +51,7 @@ RZA 是舍入到最近的整数，正好在中间时取离零更远的那个，�
 
 Core ML 和 Core AI 都是这个结果，Core AI 的 A8W4 也一样。在 [`throughput.json`](../../results/fresh/throughput.json) 里，`numerical.comparisons` 和 `RNE-not-gate.comparisons` 记录的输出哈希相同，说明两行比的是同一份输出。RNE 不决定是否通过。
 
-这只说明哪条规则适合这条链，不代表 ANE 处处都这样舍入。这条链的参考答案在转成 FP16 时仍然用 RNE，拆分卷积的参考答案在那里也用 RZA。而且还剩 0.000109 的差异没有解释。[各份参考答案在哪里舍入](../../docs/METHODS.md)
+这条链的参考答案在转成 FP16 时仍然用 RNE，拆分卷积的参考答案在那里也用 RZA。而且还剩 0.000109 的差异没有解释。[各份参考答案在哪里舍入](../../docs/METHODS.md)
 
 后来又对单独一步测了所有可能的输入：在 scale 为 1 时，把全部 <!-- claim:g1w.qdq.finite-values@g1w-003 -->63,488<!-- /claim --> 个有限 FP16 值交给 ANE 上的一个 Core AI QDQ，结果全部符合 RZA。如果用 RNE，其中 <!-- claim:g1w.qdq.ties-even-mismatches@g1w-004 -->128<!-- /claim --> 个会不同，也就是 ±0.5、±2.5 这样正好在中间的值。[统计记录](../../results/historical/g1w-e4b-mobile-qat/evidence.json)
 
@@ -84,11 +84,11 @@ scale 为 0.5 和 2 时，两个输入都正好变成 4，离 INT8 的边界很�
 
 `reverse_order` 只是调换了两个输入的构造顺序，答案仍应是 16。`explicit_q` 把量化写成除法、舍入、截断和类型转换四步，反量化不变。它在这里是对的，说明换一种写法可以避开这个错误。其他输入和速度都没有测过。[代码](../../src/ane_scope/_coreai.py) · [四组结果](../../results/fresh/smoke.json)
 
-所以会不会出错取决于图怎么写，用舍入解释不通。调换构造顺序，错误也会跟着变，说明编译时很可能把 scale 弄错了。但仅凭这些结果，还看不出具体是哪里。
+所以会不会出错取决于图怎么写，用舍入解释不通。调换构造顺序，错误也会跟着变，说明编译时很可能把 scale 弄错了。具体是哪里，我们还不知道。
 
 后来的测试找到了规律。两个错误的输出是 4 和 64：每份输出里的值全都相等，所以用记录里的哈希就能确定。两个输入的整数码都是 4，反量化时却用了同一个 scale：先构造 `g` 时是 0.5，先构造 `u` 时是 2。另一张小图在全 1 输入上计算 `Q_out(a × Q_1/16(b))`，输出的 scale 从 1/16 升到 1/2 时，依次返回 1、2、4、8，正好是 `b` 的整数码用输出的 scale 反量化的结果。把乘积限制在输出那一步能表示的范围内，四个结果就都对了。一条规律可以解释两个测试里的所有错值：某个输入反量化时，用了另一步的 scale。这是从输出推断的，我们没有看到内部。[详细页面](../../findings/coreai-qdq-multiply-scale/)还包括一个有同样问题的已发布 QAT 模型、两种办法各自的局限，以及 Core ML 的测试：在 ANE 上错得一样，在 CPU 上正确（2026-09-15 补充）。
 
-日志只能说明 ANE 参与了这些调用，不能说明是硬件还是软件的哪一部分出了错。这里只测了 coreai-torch 0.4.1。更早对 0.4.1 和 0.4.2 的比较见[版本对照表](../../results/historical/quantization-expected-results.json)和它的[来源](../../results/historical/quantization-provenance.json)。
+这里只测了 coreai-torch 0.4.1。更早对 0.4.1 和 0.4.2 的比较见[版本对照表](../../results/historical/quantization-expected-results.json)和它的[来源](../../results/historical/quantization-provenance.json)。
 
 ![乘法测试的四种情况：scale 相同、scale 不同、调换构造顺序、把量化步骤写开。](../../docs/figures/qdq-scale-controls.svg)
 
@@ -100,7 +100,7 @@ scale 为 0.5 和 2 时，两个输入都正好变成 4，离 INT8 的边界很�
 
 用 Core AI 保存的 4-bit 索引、查找表、scale 和连接关系都是对的，但输出有 **1921 / 4096** 个值是错的，相对 L2 误差为 **0.450247**。我们猜测：二维的 scale 表被当成一长串来读，前 64 个值被当成了每行的 scale。按这个猜测算出的结果，和 ANE 的输出完全一致。把权重拆开的版本则完全正确。[两种比较](../../results/fresh/smoke.json)
 
-也就是说，这个猜测能说中每一个错值，而正确的版本和它对不上。但这仍不等于看到了内部发生的事。Core ML 用另一种方式保存这些权重，算得对，却是在 CPU 上算的，所以还不知道那种方式在 ANE 上对不对。哪种权重在哪里跑，见[第二篇](02-分组量化如何改变ANE的执行图.md)。
+也就是说，这个猜测能说中每一个错值，而正确的版本和它对不上。Core ML 用另一种方式保存这些权重，算得对，却是在 CPU 上算的。哪种权重在哪里跑，见[第二篇](02-分组量化如何改变ANE的执行图.md)。
 
 ## 6. 自己核对
 

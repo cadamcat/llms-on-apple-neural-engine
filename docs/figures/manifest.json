@@ -15,7 +15,7 @@
         "Frozen reference before observation",
         "All admission evidence precedes timing",
         "Failed admission has no timing",
-        "Device participation does not imply physical INT8"
+        "The time covers the whole synchronous call"
       ]
     },
     {

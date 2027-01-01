@@ -33,5 +33,5 @@
 <text x="380.8" y="100" font-size="10.5" class="t-muted">Component footprint</text>
 <text x="40" y="410" font-size="10.5" class="t-muted">Limits: all-owned RSS 8 GiB; component footprint 4 GiB (dashed). Gaps above two seconds are not joined.</text>
 <text x="40" y="426" font-size="10.5" class="t-muted">Minutes 65–185: the rise-and-reset is the memory-access foreground (1.70 of 2.42 GiB at peak). Native ANE P0 hosts ended at 536 MiB.</text>
-<text x="40" y="442" font-size="10.5" class="t-muted">No observed swap growth; initial swap was nonzero. Finite sampling does not establish indefinite residency.</text>
+<text x="40" y="442" font-size="10.5" class="t-muted">No observed swap growth; initial swap was nonzero.</text>
 </svg>

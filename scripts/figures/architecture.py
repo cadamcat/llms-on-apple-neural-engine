@@ -64,9 +64,9 @@ def evidence_pipeline():
             'Copying, checking, hashing, writing and log capture all sit outside the timer.'])
 
     c.tint(LEFT, 626, FULL, 46, 'amber')
-    c.text(58, 646, 'ANE participation is not exclusive placement, and neither is a physical INT8 instruction count.',
+    c.text(58, 646, 'The time covers the whole synchronous call, as the Swift program sees it.',
            T_BODY, 'amber', 'sb')
-    c.text(58, 663, 'A synthetic graph rate says nothing on its own about model quality, token throughput or energy.',
+    c.text(58, 663, 'Speed counts the source convolutions only, not the QDQ, slice and add operations around them.',
            T_SMALL, 'muted')
     return title, desc, c.finish()
 
@@ -174,7 +174,7 @@ FIGURES = [
      ['Frozen reference before observation',
       'All admission evidence precedes timing',
       'Failed admission has no timing',
-      'Device participation does not imply physical INT8']),
+      'The time covers the whole synchronous call']),
     ('split-structure.svg', split_structure,
      ['docs/METHODS.md', 'articles/02-group-quantization-and-split.md',
       'src/ane_scope/_coreai.py', 'src/ane_scope/references/prepare.py'],

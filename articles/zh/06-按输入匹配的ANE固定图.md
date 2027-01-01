@@ -28,9 +28,9 @@ decode 使用强制续写：每次请求都接同一组 257 个 token ID，取�
 
 虚线是三档图测试。从 <!-- claim:g4a.n.2048@g4a-022 -->2K<!-- /claim --> 开始的 decode 越过它的 2K 图，在 32K 图上为 <!-- claim:g4a.g3.decode.2048.ane-rate@g4a-023 -->3.11 token/s<!-- /claim -->；换成匹配容量的图后为 <!-- claim:g4a.decode.2048.ane-rate@g4a-024 -->13.70 token/s<!-- /claim -->，是原来的 <!-- claim:g4a.vs-g3.decode.2048.speed@g4a-025 -->4.40 倍<!-- /claim -->。<!-- claim:g4a.n.4096@g4a-026 -->4K<!-- /claim --> 的 prefill 在三档图中进入 32K 图，为 <!-- claim:g4a.g3.prefill.4096.ane-rate@g4a-027 -->84.9 token/s<!-- /claim -->；现在为 <!-- claim:g4a.prefill.4096.ane-rate@g4a-028 -->543.5 token/s<!-- /claim -->。从 <!-- claim:g4a.n.2048@g4a-029 -->2K<!-- /claim --> 起，decode 速度是原来的 <!-- claim:g4a.vs-g3.long-decode-speed@g4a-030 -->1.80–4.40 倍<!-- /claim -->，每 token 能量为原来的 <!-- claim:g4a.vs-g3.long-decode-energy@g4a-031 -->0.42–0.68 倍<!-- /claim -->；从 <!-- claim:g4a.n.4096@g4a-032 -->4K<!-- /claim --> 起，prefill 速度是原来的 <!-- claim:g4a.vs-g3.long-prefill-speed@g4a-033 -->2.76–6.40 倍<!-- /claim -->，能量为原来的 <!-- claim:g4a.vs-g3.long-prefill-energy@g4a-034 -->0.42–0.55 倍<!-- /claim -->。
 
-原本就能放进 2K 图的输入变化不大：<!-- claim:g4a.n.500@g4a-035 -->500<!-- /claim --> 和 <!-- claim:g4a.n.1024@g4a-036 -->1K<!-- /claim --> 的 decode 速度是原来的 <!-- claim:g4a.vs-g3.short-decode-speed@g4a-037 -->1.06–1.09 倍<!-- /claim -->；<!-- claim:g4a.n.2048@g4a-038 -->2K<!-- /claim --> 的 prefill 速度为三档图中 2K prompt 图的 <!-- claim:g4a.vs-g3.prefill.2048.speed@g4a-039 -->0.94 倍<!-- /claim -->。本轮 GPU 速度为那次运行的 <!-- claim:g4a.vs-g3.gpu-speed@g4a-040 -->0.97–1.02 倍<!-- /claim -->，支持图容量是主要解释。两轮没有匹配热起始，也没有隔离 ANE 路径上的其他变化。
+原本就能放进 2K 图的输入变化不大：<!-- claim:g4a.n.500@g4a-035 -->500<!-- /claim --> 和 <!-- claim:g4a.n.1024@g4a-036 -->1K<!-- /claim --> 的 decode 速度是原来的 <!-- claim:g4a.vs-g3.short-decode-speed@g4a-037 -->1.06–1.09 倍<!-- /claim -->；<!-- claim:g4a.n.2048@g4a-038 -->2K<!-- /claim --> 的 prefill 速度为三档图中 2K prompt 图的 <!-- claim:g4a.vs-g3.prefill.2048.speed@g4a-039 -->0.94 倍<!-- /claim -->。本轮 GPU 速度为那次运行的 <!-- claim:g4a.vs-g3.gpu-speed@g4a-040 -->0.97–1.02 倍<!-- /claim -->，支持图容量是主要解释。两轮开始时的温度没有对齐。
 
-匹配容量图消除了已观察到的长输入减速中的大部分；这组对照没有把图阶梯与两轮之间的所有其他变化逐一隔离。剩下的是随上下文变慢，匹配容量的图没有消除它，GPU 上也没有同等程度的变化。
+匹配容量图消除了已观察到的长输入减速中的大部分。剩下的是随上下文变慢，匹配容量的图没有消除它，GPU 上也没有同等程度的变化。
 
 ## 4. GPU 保持工作速率，ANE 没有
 
@@ -40,7 +40,7 @@ decode 使用强制续写：每次请求都接同一组 257 个 token ID，取�
 
 prefill 每个 token 要过 <!-- claim:g4a.projection-parameters-cn@g4a-041 -->36.3 亿<!-- /claim --> 个投影权重，每个权重两个 FLOP。再加上平均 N/2 个 key 的因果注意力，GPU 在每档输入都保持 <!-- claim:g4a.gpu-total-tflops-span@g4a-042 -->20.5–27.2 TFLOP/s<!-- /claim -->：注意力变多时，每秒的投影工作大致减少同样多。ANE 则在 <!-- claim:g4a.ane-total-tflops-span@g4a-043 -->1.7–7.0 TFLOP/s<!-- /claim --> 之间下降。作为参照，同一台机器的 ANE 在一个固定形状的合成 FP16 卷积链上约为 <!-- claim:g4a.synthetic-fp16@g4a-044 -->18.8 T 源图等效 ops/s<!-- /claim -->。
 
-decode 也是这样分开的。如果每一步读取一次 <!-- claim:g4a.weight-bytes@g4a-045 -->8.04 GB<!-- /claim --> 的 FP16 权重和已有 KV，GPU 的推算读取速率从 <!-- claim:g4a.n.500@g4a-046 -->500<!-- /claim --> 到 <!-- claim:g4a.n.16384@g4a-047 -->16K<!-- /claim --> 都在 <!-- claim:g4a.gpu-read-span@g4a-048 -->227–250 GB/s<!-- /claim --> 之间：每秒 token 变少，但每个 token 要读的 KV 变多。受带宽限制的 decode 会呈现这种形态，但这并不证明瓶颈就在带宽。ANE 的推算速率在 <!-- claim:g4a.ane-read-span@g4a-049 -->59–122 GB/s<!-- /claim --> 之间下降。
+decode 也是这样分开的。如果每一步读取一次 <!-- claim:g4a.weight-bytes@g4a-045 -->8.04 GB<!-- /claim --> 的 FP16 权重和已有 KV，GPU 的推算读取速率从 <!-- claim:g4a.n.500@g4a-046 -->500<!-- /claim --> 到 <!-- claim:g4a.n.16384@g4a-047 -->16K<!-- /claim --> 都在 <!-- claim:g4a.gpu-read-span@g4a-048 -->227–250 GB/s<!-- /claim --> 之间：每秒 token 变少，但每个 token 要读的 KV 变多。受带宽限制的 decode 会呈现这种形态。ANE 的推算速率在 <!-- claim:g4a.ane-read-span@g4a-049 -->59–122 GB/s<!-- /claim --> 之间下降。
 
 也就是说，在 ANE 上，每 token 的代价随上下文增长得比投影工作、因果注意力或 KV 读取所能解释的更快。一个候选原因在图本身：每一步 decode 计算 8 个查询位置，其中只有 1 个是真实 token，因此随 KV 增长的注意力也要为另外 7 个填充位置计算。其他候选是 ANE 上注意力每 FLOP 的代价高于投影，以及每一步的宿主工作。这些都尚未区分。
 
@@ -52,7 +52,7 @@ decode 也是这样分开的。如果每一步读取一次 <!-- claim:g4a.weight
 
 ![每 token 组件能量，按 CPU、GPU、ANE 计数器分段，两侧并排。](../../docs/figures/g4a-energy.svg)
 
-柱状图为 CPU＋GPU＋ANE 的软件组件能量，不扣空载。须线描述采样时间边界，不代表传感器精度；这里没有测量整机输入电量。† 标记 CPU 功率高于相邻档的块，受影响的块见下文。
+柱状图为 CPU＋GPU＋ANE 的软件组件能量，不扣空载。须线描述采样时间边界。† 标记 CPU 功率高于相邻档的块，受影响的块见下文。
 
 <!-- claim:g4a.short-contexts@g4a-050 -->500–2K<!-- /claim --> prefill 时，ANE 每输入 token 能量为 GPU 的 <!-- claim:g4a.short-prefill-energy-x@g4a-051 -->0.69–0.79 倍<!-- /claim -->。<!-- claim:g4a.long-contexts@g4a-052 -->4K–16K<!-- /claim --> 时为 <!-- claim:g4a.long-prefill-energy-x@g4a-053 -->1.05–1.24 倍<!-- /claim -->：匹配容量的图把长输入 prefill 从三档图约两倍的能耗拉回到与 GPU 接近。decode 为 <!-- claim:g4a.decode-energy-x@g4a-054 -->0.96–1.18 倍<!-- /claim -->；去掉 CPU 计数器后为 <!-- claim:g4a.decode-energy-x-without-cpu@g4a-055 -->1.07–1.26 倍<!-- /claim -->，因为 ANE 路径的 CPU 功耗更低。重复测试在新宿主会话中重复了全部测点：重复运行的速度为首次的 <!-- claim:g6.repeat.speed@g6-002 -->0.97–1.02 倍<!-- /claim -->，decode 每 token 能量却为第一次的 <!-- claim:g6.repeat.decode-energy@g6-003 -->0.89–1.15 倍<!-- /claim -->。汇总两次运行的各输入测点，<!-- claim:g6.short-contexts@g6-004 -->500–2K<!-- /claim --> prefill 仍为 <!-- claim:g6.two-run.short-prefill-energy-x@g6-005 -->0.68–0.81 倍<!-- /claim -->，<!-- claim:g6.long-contexts@g6-006 -->4K–16K<!-- /claim --> prefill 为 <!-- claim:g6.two-run.long-prefill-energy-x@g6-007 -->0.90–1.33 倍<!-- /claim -->，decode 为 <!-- claim:g6.two-run.decode-energy-x@g6-008 -->0.86–1.18 倍<!-- /claim -->；这些是跨输入、跨运行的观测范围，不能作为固定输入下未来波动的边界。
 
@@ -70,4 +70,4 @@ ANE 路径的 decode 窗口内，整机 GPU 计数器每 decode token 记录 <!-
 
 重复测试保持这些图不变，每次只改一处。4 个位置的 decode 查询检验了第 4 节的第一个候选，但尚未隔离编译后填充工作的成本。4-bit decode 权重没有在 ANE 上测到：上游 iOS 4-bit palettization 预设整图在 GPU 上执行，<!-- claim:g6.n.1024@g6-009 -->1K<!-- /claim --> decode 为 <!-- claim:g6.w4.decode.1024.rate@g6-010 -->2.87 token/s<!-- /claim -->，ANE 上 FP16 的速度是它的 <!-- claim:g6.w4.fp16-faster-decode@g6-011 -->5.1–8.1 倍<!-- /claim -->；每步读取字节变少能否让 ANE 受益，还需要一种能在 ANE 上执行的 4-bit 表示。ANE 路径上的 GPU 计数器能量在两种查询宽度下都是 <!-- claim:g6.decode-gpu-energy@g6-012 -->0.257–0.265 J/token<!-- /claim -->；把它归属到具体进程和算子后，才能选择要测试移除的工作。在用这些曲线预测应用表现之前，还需要第二颗芯片和质量评测。
 
-[边界](../../findings/qwen3-4b-graph-capacity/METHOD.md#matched-graphs-conditions-and-limits) · [可移植证据](../../results/historical/g4a-qwen3-4b/) · [精确数值](../../findings/qwen3-4b-graph-capacity/MEASUREMENTS.md) · [重算方法](../../findings/qwen3-4b-graph-capacity/METHOD.md#rebuild-the-matched-graph-records)
+[测试条件](../../findings/qwen3-4b-graph-capacity/METHOD.md#matched-graphs-conditions-and-limits) · [可移植证据](../../results/historical/g4a-qwen3-4b/) · [精确数值](../../findings/qwen3-4b-graph-capacity/MEASUREMENTS.md) · [重算方法](../../findings/qwen3-4b-graph-capacity/METHOD.md#rebuild-the-matched-graph-records)

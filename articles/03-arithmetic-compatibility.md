@@ -51,7 +51,7 @@ The new test agreed with RZA. So do the [main speed tests](../results/fresh/thro
 
 Core ML and Core AI both give these values, and so does A8W4 through Core AI. In [`throughput.json`](../results/fresh/throughput.json), `numerical.comparisons` and `RNE-not-gate.comparisons` carry the same output hash, which shows that both rows are about one output. RNE does not decide whether a run passes.
 
-This tells us which rule fits this chain, not that ANE always rounds this way. Our reference for the chain still uses RNE when it converts to FP16, while the one for split convolutions uses RZA there too. And a small difference of 0.000109 remains. [Where each reference rounds](../docs/METHODS.md)
+Our reference for the chain still uses RNE when it converts to FP16, while the one for split convolutions uses RZA there too. And a small difference of 0.000109 remains. [Where each reference rounds](../docs/METHODS.md)
 
 A later test covered every possible input for a single step. We gave one Core AI QDQ on ANE all <!-- claim:g1w.qdq.finite-values@g1w-003 -->63,488<!-- /claim --> finite FP16 values at scale 1. Every result matched RZA. RNE would have differed for <!-- claim:g1w.qdq.ties-even-mismatches@g1w-004 -->128<!-- /claim --> of them, the ties such as ±0.5 and ±2.5. [Recorded counts](../results/historical/g1w-e4b-mobile-qat/evidence.json)
 
@@ -84,11 +84,11 @@ Each version got the normal input, zeros, the flipped sign and a repeat. For the
 
 `reverse_order` builds the two inputs in the other order and should still give 16. `explicit_q` writes the quantize step out as divide, round, clamp and cast, and keeps the dequantize step. It is correct here, so another way of writing the graph can avoid the error. We did not test it with other inputs or measure its speed. [The code](../src/ane_scope/_coreai.py) · [All four results](../results/fresh/smoke.json)
 
-So the error depends on how the graph is written, and rounding cannot explain it. That it changes with the build order suggests that something goes wrong with the scales during compilation, but these results alone do not show what.
+So the error depends on how the graph is written, and rounding cannot explain it. That it changes with the build order suggests that something goes wrong with the scales during compilation. We do not know what.
 
 A later test found the rule. The wrong outputs are 4 and 64; the recorded hashes identify them, because all values in each output are equal. Both inputs have the code 4, and both were converted back with one scale: 0.5 if `g` was built first, 2 if `u` was. Another small graph computes `Q_out(a × Q_1/16(b))` for an input of ones. It returns 1, 2, 4 and 8 as the output scale goes from 1/16 to 1/2, which is `b`'s code converted back with the output scale. Limiting the product to the range of the output step makes all four correct. One rule covers every wrong value in both tests: an input is converted back with another step's scale. We found it from the outputs, not by looking inside. [The finding](../findings/coreai-qdq-multiply-scale/) adds a released QAT model with the same problem, the limits of both workarounds, and a Core ML test that gives the same wrong values on ANE and correct ones on the CPU (added 2026-09-15).
 
-The log shows that ANE took part in these calls, not which part of the hardware or software made the mistake. We tested only coreai-torch 0.4.1 here. An earlier comparison of 0.4.1 and 0.4.2 is in the [version table](../results/historical/quantization-expected-results.json), with its [sources](../results/historical/quantization-provenance.json).
+We tested only coreai-torch 0.4.1 here. An earlier comparison of 0.4.1 and 0.4.2 is in the [version table](../results/historical/quantization-expected-results.json), with its [sources](../results/historical/quantization-provenance.json).
 
 ![The multiply test with equal scales, different scales, the inputs built in reverse order, and the quantize step written out.](../docs/figures/qdq-scale-controls.svg)
 
@@ -100,7 +100,7 @@ Another small test has 64 inputs and 64 outputs, two scales per output row, and 
 
 Through Core AI, the saved 4-bit indices, lookup table, scales and connections are all correct. Yet **1921 / 4096** output values are wrong, with a relative L2 error of **0.450247**. We guessed what might have happened: the two-dimensional scale table is read as one flat list, and its first 64 values are used as one scale per row. We computed what that would give, and it matches ANE's output exactly. The version with split weights is exactly right. [Both comparisons](../results/fresh/smoke.json)
 
-So the guess predicts every wrong value, and a correct version does not match it. That still does not show us what happens inside. Core ML stores these weights in another way and computes them correctly, but on the CPU, so it does not tell us whether that form would be right on ANE. The [second article](02-group-quantization-and-split.md) covers which device runs what.
+So the guess predicts every wrong value, and a correct version does not match it. Core ML stores these weights in another way and computes them correctly, but on the CPU. The [second article](02-group-quantization-and-split.md) covers which device runs what.
 
 ## 6. Check it yourself
 

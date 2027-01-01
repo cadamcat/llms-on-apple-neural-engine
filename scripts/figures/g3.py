@@ -120,7 +120,7 @@ def energy_bars(data):
                      'Input context (tokens)' if mode == 'prefill' else 'Initial KV (tokens)', places,
                      paired_labels=True)
     c.footnote(405, 'CPU + GPU + ANE software energy; no idle subtraction. Model load, warmup and recovery excluded.',
-               'Whiskers are timing bounds on the energy window, not confidence intervals. Sensor accuracy uncalibrated.')
+               'Whiskers show how much the timing of the power samples could change the result.')
     return c, points
 
 

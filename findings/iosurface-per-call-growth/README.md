@@ -60,7 +60,7 @@ A [longer experiment](../w4a16-service-tradeoffs/) then served 512 requests of 4
 | MLX 2 | — | 2,401.2 MiB | 2,371.3 MiB |
 | ANE 2 | 33,728 | 596.3 MiB | 536.2 MiB |
 
-Both ANE processes ended 60–62 MiB smaller than they began. Had each gate call left one output behind, as from Python, those calls alone would have added about 61.8 GiB. The program, the structure of the model and the call size all differ from the Python test, so this does not prove that the bindings are to blame. It does show that not every way of calling ANE grows like this.
+Both ANE processes ended 60–62 MiB smaller than they began. Had each gate call left one output behind, as from Python, those calls alone would have added about 61.8 GiB. So not every way of calling ANE grows like this. The program, the structure of the model and the call size all differ from the Python test, and we do not know which makes the difference.
 
 ## Why it matters
 

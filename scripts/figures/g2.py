@@ -148,7 +148,7 @@ def memory(d):
                f'Minutes {min(span):.0f}–{max(span):.0f}: the rise-and-reset is the memory-access foreground '
                f'({peak["foreground_rss_bytes"]/2**30:.2f} of {peak["all_owned_rss_bytes"]/2**30:.2f} GiB at peak). '
                f'Native ANE P0 hosts ended at {native/2**20:.0f} MiB.',
-               'No observed swap growth; initial swap was nonzero. Finite sampling does not establish indefinite residency.')
+               'No observed swap growth; initial swap was nonzero.')
     return c,{'source':'resources.jsonl.gz','fields':['all_owned_rss_bytes','component_footprint_bytes'],'gap_seconds':2}
 
 
