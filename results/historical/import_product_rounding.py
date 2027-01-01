@@ -156,6 +156,17 @@ def extract(workspace, output):
     writer.dump('speed.json', {'runs': speed, 'not_timed': [
         {'machine': 'm5', 'graph': 'blocked p64, 16,640 keys', 'reason': 'ANE compile failed; no ANE request'},
         {'machine': 'm1', 'graph': 'row base and v64, 16,640 keys, 8 tokens per call', 'reason': 'the first ANE request fails with 0xe00002bc and the process aborts'}]})
+    later = Path('workplans/upstream-blocked-sdpa-20270101')
+    report = reader.json(later / 'runs/real/REPORT.json')['controls']
+    linear = Path('workplans/coremltools-2625-20270101')
+    requests = reader.raw(linear / 'run/log.txt').decode(errors='replace').count(REQUEST)
+    row = next(r for r in reader.json(linear / 'run/controls.json') if r['name'] == 'linear-1024')
+    writer.dump('later.json', {
+        'blocked_after_745': [{'layer': 1, 'keys': int(r['arm'].split('-')[0][4:]), 'block_size': int(r['arm'].split('-')[1][1:]), 'fix': 'v64' if r['arm'].endswith('v64') else 'base',
+                               'relative_l2': r['relative_l2'], 'calls': r['calls'], 'ane_requests': r['ane_requests']} for r in report],
+        'linear_layer': {'inputs': 4096, 'weight': 1 / 4096, 'calls': row['calls'], 'ane_requests': requests,
+                         'x': [float(v) for v in half(reader.raw(linear / 'assets/linear-1024/x.raw'), (1024, 4096))[:, 0]],
+                         'y': [float(v) for v in half(reader.raw(linear / 'run/linear-1024.raw'))]}})
     writer.dump('impact.json', reader.json(IMPACT / 'impact.json'))
     writer.dump('codes.json', [reader.json(CODES / f'result-{m}.json') for m in ('e2b', 'qwen8b')])
     writer.dump('protocol.json', {
@@ -163,6 +174,7 @@ def extract(workspace, output):
         'machines': {'m5': {'chip': 'Apple M5 Pro', 'memory_GiB': 48, 'macOS': '27.2.1 (26B131)'}, 'm1': {'chip': 'Apple M1 Pro', 'memory_GiB': 16, 'macOS': '27.3.1 (26C91)'}},
         'software': {'coreai-torch': '0.4.4; 0.4.1 for the QDQ graphs', 'coremltools': '9.0', 'coreai-models': '0e529316403111cc940ed376d979a4b72c9c9e0e'},
         'rule': 'product = 0 if the FP16 exponent fields of the operands sum below -16, subnormals counting as -14; otherwise nearest multiple of 2^-16, ties away; exact sum; nearest FP16, ties away',
+        'later': 'blocked_after_745 uses coreai-models f18033e on the M5 Pro; linear_layer is the example of apple/coremltools #2625 through Core ML on the M5 Pro',
         'order': 'The rule and every predicted output were written before the second round ran on the M5 Pro and before any graph ran on the M1 Pro.',
         'simulation': 'Qwen3-0.6B with FP32 elsewhere; pv = only probabilities x values, all = every matrix product except the output head; std = exact sum rounded once to FP16; ane = the rule; 64 = probabilities multiplied by 64 first'})
     writer.dump('provenance.json', {'importer': 'results/historical/import_product_rounding.py', 'sources': sorted(reader.sources), 'transformations': [

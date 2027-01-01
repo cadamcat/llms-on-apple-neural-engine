@@ -49,9 +49,17 @@ def quantities(data):
             for form in ('channel', 'row', 'blocked'):
                 for fix in ('base', 'v64'):
                     add(f'error.{m}.{keys}.{form}.{fix}', f'{worst(m, keys, form, fix):.2f}%', 'accuracy.json')
-    add('error.base', span([worst('m5', k, f, 'base') for k in (4096, 16384) for f in ('channel', 'row', 'blocked')], 0, '%'), 'accuracy.json')
-    add('error.v64', f"{max(worst(m, k, f, 'v64') for m in ('m5', 'm1') for k in (4096, 16384) for f in ('channel', 'row', 'blocked')):.1f}%", 'accuracy.json')
-    add('error.max', f"{worst('m5', 16384, 'blocked', 'base'):.0f}%", 'accuracy.json')
+    later = {fix: [100 * v for (_, _, x), v in data['later'].items() if x == fix] for fix in ('base', 'v64')}
+    base = [worst('m5', k, f, 'base') for k in (4096, 16384) for f in ('channel', 'row', 'blocked')] + later['base']
+    add('error.base', span(base, 0, '%'), 'accuracy.json')
+    fixed = [worst(m, k, f, 'v64') for m in ('m5', 'm1') for k in (4096, 16384) for f in ('channel', 'row', 'blocked')] + later['v64']
+    add('error.v64', f'{max(fixed):.1f}%', 'accuracy.json')
+    add('error.max', f'{max(base):.0f}%', 'accuracy.json')
+    for (keys, block, fix), value in data['later'].items():
+        add(f'later.{keys}.{block}.{fix}', f'{100 * value:.1f}%', 'later.json')
+    x, y = data['linear']['x'], data['linear']['y']
+    add('linear.outputs', f'{len(y):,}', 'later.json')
+    add('linear.error', f'{max(abs(a - b) for a, b in zip(x, y)):.2f}', 'later.json')
     add('error.last-layer.base', span([100 * r['relative_l2'] for (m, l, _, f, x), r in A.items() if (m, l, x) == ('m5', 27, 'base') and f != 'blocked'], 1, '%'), 'accuracy.json')
     for m in ('m5', 'm1'):
         add(f'speed.{m}.v64', span([100 * r['speed'] for k, r in data['fixes'].items() if k[0] == m and k[4] == 'v64'], 0, '%'), 'speed.json')

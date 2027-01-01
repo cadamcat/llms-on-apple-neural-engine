@@ -60,6 +60,9 @@ class ProductRounding(unittest.TestCase):
     def test_repaired_multiply_is_noticed(self):
         self.fails('rounding_qdq', 'qdq.json', lambda q: next(r for r in q if not r['clamped'] and r['output_scale'] == '1/2').update(values=[1.0]))
 
+    def test_linear_layer_steps(self):
+        self.fails('rounding_linear:512', 'later.json', lambda d: d['linear_layer']['y'].__setitem__(512, d['linear_layer']['x'][512] + 0.03))
+
     def test_dropped_block(self):
         self.fails('rounding_schedule:speed-1', 'speed.json', lambda s: s['runs'][0]['blocks'].pop())
 

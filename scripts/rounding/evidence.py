@@ -113,6 +113,13 @@ def derive(bundle=None):
             elif arm.startswith(('att-row', 'att-blocked')):
                 _, form, keys, tokens = arm.split('-')
                 forms[form, int(keys[1:]), int(tokens[1:])] = compare(run, f'att-apple-{keys}-{tokens}', arm)
+    later = load('later.json')
+    if any(r['ane_requests'] != r['calls'] for r in [*later['blocked_after_745'], later['linear_layer']]):
+        raise ValueError('rounding_placement:later')
+    linear = later['linear_layer']
+    for i, (x, y) in enumerate(zip(linear['x'], linear['y'], strict=True)):
+        if i % 16 == 0 and dot([x] * linear['inputs'], [linear['weight']] * linear['inputs']) != y:
+            raise ValueError(f'rounding_linear:{i}')
     impact = load('impact.json')
     bands = {(r['text'], r['arithmetic'], r['from']): r for r in impact['bands']}
     codes = {r['model']: dict(zip(('outputs', 'old_fp16', 'new_fp16', 'old_q8', 'new_q8'), r['total'], strict=True)) for r in load('codes.json')}
@@ -121,6 +128,7 @@ def derive(bundle=None):
             raise ValueError('rounding_codes:' + model)
     return {'graphs': table, 'first': graphs['first_round'], 'coreml': graphs['coreml'], 'qdq': qdq, 'accuracy': accuracy, 'fixes': fixes, 'forms': forms,
             'not_timed': speed['not_timed'], 'bands': bands, 'heads': impact['heads'], 'codes': codes, 'protocol': load('protocol.json'),
+            'later': {(r['keys'], r['block_size'], r['fix']): r['relative_l2'] for r in later['blocked_after_745']}, 'linear': linear,
             'blocks': sum(len(r['blocks']) for r in speed['runs'])}
 
 

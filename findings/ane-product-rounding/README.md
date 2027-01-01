@@ -2,7 +2,7 @@
 
 When ANE multiplies two FP16 matrices, it first rounds each single product to a multiple of 2⁻¹⁶ and drops the smallest ones. Only then does it add them up. With this rule we predicted ANE's output bit for bit on an M5 Pro and an M1 Pro, before running the tests.
 
-It matters for attention. The longer the prompt, the smaller the probabilities, and the more of `probabilities × values` is lost. With real inputs, attention came out <!-- claim:rounding.error.base@rounding-001 -->4–13%<!-- /claim --> off on ANE, depending on its form and length. **Multiplying the values by 64 before they enter the cache, and dividing the attention output by 64, brought that down to <!-- claim:rounding.error.v64@rounding-002 -->0.6%<!-- /claim --> or less at almost no cost in speed.**
+It matters for attention. The longer the prompt, the smaller the probabilities, and the more of `probabilities × values` is lost. With real inputs, attention came out <!-- claim:rounding.error.base@rounding-001 -->4–17%<!-- /claim --> off on ANE, depending on its form and length. **A workaround costs almost no speed: multiply the values by 64 before they enter the cache, and divide the attention output by 64. That left an error of about <!-- claim:rounding.error.v64@rounding-062 -->1.0%<!-- /claim --> at most.** It avoids the range where ANE is inaccurate. It does not change how ANE rounds.
 
 ## The rule
 
@@ -60,7 +60,7 @@ The effect grows with the length of the prompt and is close to nothing below 1K.
 
 Nearly all of it comes from `probabilities × values`. Applying the rule to every other matrix product as well changes the share for *Pride and Prejudice* from <!-- claim:rounding.change.pride.pv-ane@rounding-054 -->2.21%<!-- /claim --> to only <!-- claim:rounding.change.pride.all-ane@rounding-055 -->2.30%<!-- /claim -->.
 
-## How to avoid it
+## A workaround for attention
 
 Multiply the values by 64 when you write them to the KV cache, and divide the attention output by 64:
 
@@ -69,9 +69,27 @@ value = value * 64.0                        # once, when the cache is written
 out = attention(query, key, value, mask) / 64.0
 ```
 
-The values must stay below about 1,000, or they overflow FP16. The largest in our test was 124. The blocked form also adds unnormalized products, so check its range with your own model.
+With this change, the three forms ran at <!-- claim:rounding.speed.m5.v64@rounding-063 -->98–103%<!-- /claim --> of their old speed on the M5 Pro and <!-- claim:rounding.speed.m1.v64@rounding-064 -->98–108%<!-- /claim --> on the M1 Pro. Scaling the probabilities instead is as accurate, but cost the channel-axis form more time (it ran at <!-- claim:rounding.speed.m5.p64.channel@rounding-065 -->84–95%<!-- /claim -->), and the blocked form then failed to compile for ANE at 16K.
 
-With this change, the three forms ran at <!-- claim:rounding.speed.m5.v64@rounding-056 -->98–103%<!-- /claim --> of their old speed on the M5 Pro and <!-- claim:rounding.speed.m1.v64@rounding-057 -->98–108%<!-- /claim --> on the M1 Pro. Scaling the probabilities instead is as accurate, but cost the channel-axis form more time (it ran at <!-- claim:rounding.speed.m5.p64.channel@rounding-058 -->84–95%<!-- /claim -->), and the blocked form then failed to compile for ANE at 16K.
+It has limits:
+
+- **Some error stays.** ANE still rounds the scaled products, and some are still too small. With blocks of 16,384 keys, the size coreai-models uses for Qwen3.5, the blocked form went from <!-- claim:rounding.later.16384.16384.base@rounding-066 -->17.0%<!-- /claim --> to <!-- claim:rounding.later.16384.16384.v64@rounding-067 -->1.0%<!-- /claim -->.
+- **The values can overflow.** They must stay below about 1,000. The largest in our test was 124. The blocked form also adds unnormalized products, so check its range with your own model.
+- **The cause stays.** An M1 Pro and an M5 Pro round alike, so this is probably how the hardware works. Apple could scale automatically in the compiler, or document the limit.
+
+The blocked form could do better by normalizing the probabilities before it multiplies by the values. We have not tried that. We reported it as [coreai-models #778](https://github.com/apple/coreai-models/issues/778), with a script that needs no model and the coreai-models version of 2026-12-31, which still has the error.
+
+## Ordinary linear layers show it too
+
+An open question in [coremltools #2625](https://github.com/apple/coremltools/issues/2625) has a very simple example: a linear layer with 4,096 inputs and every weight 1/4096. If all inputs are equal, the output should equal the input. On ANE it is a little off, and the discussion suspects the precision of the sum.
+
+The rule gives another reason. Each product is rounded before the sum, so the output can only be a multiple of 1/16. We ran the example through Core ML on the M5 Pro, and all <!-- claim:rounding.linear.outputs@rounding-068 -->1,024<!-- /claim --> outputs matched that prediction:
+
+| Input, and the right answer | 1.002 | 1.021 | 1.031 | 1.051 | 1.080 |
+|---|---:|---:|---:|---:|---:|
+| ANE | 1.0 | 1.0 | 1.0625 | 1.0625 | 1.0625 |
+
+The same discussion shows larger errors on the CPU. Those have another cause.
 
 ## 4-bit weights work differently
 

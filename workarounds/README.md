@@ -121,7 +121,7 @@ Because root runs the script, the installer copies it to `/usr/local/libexec/`, 
 
 ## 5. Scale the values before attention
 
-**The problem.** In FP16, ANE [rounds every product to a multiple of 2⁻¹⁶ and drops the smallest](../findings/ane-product-rounding/). Over a long prompt most attention probabilities are small, so much of `probabilities × values` is lost. With real inputs, attention came out <!-- claim:rounding.error.base@rounding-001 -->4–13%<!-- /claim --> off.
+**The problem.** In FP16, ANE [rounds every product to a multiple of 2⁻¹⁶ and drops the smallest](../findings/ane-product-rounding/). Over a long prompt most attention probabilities are small, so much of `probabilities × values` is lost. With real inputs, attention came out <!-- claim:rounding.error.base@rounding-001 -->4–17%<!-- /claim --> off.
 
 **What to do.** Multiply the values by 64 when you write them to the KV cache, and divide the attention output by 64:
 
@@ -130,11 +130,11 @@ value = value * 64.0                        # once, when the cache is written
 out = attention(query, key, value, mask) / 64.0
 ```
 
-**What you get.** An error of <!-- claim:rounding.error.v64@rounding-002 -->0.6%<!-- /claim --> or less in three forms of attention, on an M5 Pro and an M1 Pro.
+**What you get.** An error of about <!-- claim:rounding.error.v64@rounding-002 -->1.0%<!-- /claim --> at most, in three forms of attention. We checked this on an M5 Pro and, except for blocks of 16,384 keys, on an M1 Pro.
 
 **What it costs.** Almost nothing: <!-- claim:rounding.speed.m5.v64@rounding-003 -->98–103%<!-- /claim --> of the old speed on the M5 Pro and <!-- claim:rounding.speed.m1.v64@rounding-004 -->98–108%<!-- /claim --> on the M1 Pro.
 
-**Where it stops working.** The values must stay below about 1,000, or they overflow FP16; the largest we saw was 124. We timed attention alone, not a complete model with its cache. Scaling the probabilities instead is slower in one form and did not compile for ANE in another.
+**Where it stops working.** This avoids the problem; it does not remove it. ANE still rounds the scaled products, so some error stays: with blocks of 16,384 keys, the blocked form still came out <!-- claim:rounding.later.16384.16384.v64@rounding-005 -->1.0%<!-- /claim --> off. The values must stay below about 1,000, or they overflow; the largest we saw was 124. We timed attention alone, not a complete model with its cache. Scaling the probabilities instead is slower in one form and did not compile for ANE in another.
 
 **Check it:** [the scripts](../findings/ane-product-rounding/repro/README.md) show the rounding on your own Mac.
 

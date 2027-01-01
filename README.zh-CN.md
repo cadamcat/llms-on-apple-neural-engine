@@ -6,13 +6,13 @@
 
 完整的 Qwen3-4B 在 M5 Pro 上，GPU 始终比 ANE 快：生成文本的速度是 ANE 的 <!-- claim:g4a.decode-gpu-faster@g4a-051 -->2.0–3.9 倍<!-- /claim -->，读提示词是 <!-- claim:g4a.prefill-gpu-faster@g4a-052 -->2.9–15.9 倍<!-- /claim -->。ANE 只在读短提示词时明显省电，约为 GPU 的 <!-- claim:g6.two-run.short-prefill-energy-share@g6-018 -->68–81%<!-- /claim -->。
 
-更需要留意的是结果对不对。ANE 会把矩阵乘里的每个乘积舍入到固定的刻度，提示词到 16K 时，attention 的误差可达 <!-- claim:rounding.error.max@rounding-007 -->13%<!-- /claim -->。把 V 放大 64 倍就能降到 <!-- claim:rounding.error.v64@rounding-002 -->0.6%<!-- /claim --> 以内，几乎不影响速度。
+更需要留意的是结果对不对。ANE 会把矩阵乘里的每个乘积舍入到固定的刻度，提示词到 16K 时，attention 的误差可达 <!-- claim:rounding.error.max@rounding-007 -->17%<!-- /claim -->。目前只能绕开：把 V 放大 64 倍，误差最多约 <!-- claim:rounding.error.v64@rounding-002 -->1.0%<!-- /claim -->，几乎不影响速度。
 
 <table>
 <tr>
 <td><b><!-- claim:g4a.decode-gpu-faster@g4a-053 -->2.0–3.9 倍<!-- /claim --></b><br><sub>跑完整的 Qwen3-4B，生成文本时 GPU 与 ANE 的速度之比</sub></td>
 <td><b><!-- claim:g6.two-run.short-prefill-energy-share@g6-019 -->68–81%<!-- /claim --></b><br><sub>读 <!-- claim:g4a.short-contexts@g4a-054 -->500–2K<!-- /claim --> token 的提示词时，ANE 的能量占 GPU 的比例</sub></td>
-<td><b><!-- claim:rounding.error.max@rounding-008 -->13%<!-- /claim --> → <!-- claim:rounding.error.v64@rounding-009 -->0.6%<!-- /claim --></b><br><sub>16K 时 attention 的误差，<a href="workarounds/#5-scale-the-values-before-attention">放大 V</a> 之前和之后</sub></td>
+<td><b><!-- claim:rounding.error.max@rounding-008 -->17%<!-- /claim --> → <!-- claim:rounding.error.v64@rounding-009 -->1.0%<!-- /claim --></b><br><sub>16K 时 attention 的误差，<a href="workarounds/#5-scale-the-values-before-attention">放大 V</a> 之前和之后</sub></td>
 <td><b><!-- claim:layout.mlp.64.speeds@layout-006 -->1.59–2.07 倍<!-- /claim --></b><br><sub>MLP 换一种 token 排布后在 ANE 上的速度，与原来相比（M5 Pro，每次 64 个）；<a href="findings/ane-export-layout/">更多写法</a></sub></td>
 </tr>
 </table>
@@ -29,7 +29,7 @@
 
 | 你的情况 | 我们测到的结果 |
 |---|---|
-| **长提示词下的 attention** | [ANE 会丢掉太小的乘积](findings/ane-product-rounding/)，用真实数据测，attention 的误差为 <!-- claim:rounding.error.base@rounding-005 -->4–13%<!-- /claim -->。把 V 放大 64 倍再写入缓存，误差降到 <!-- claim:rounding.error.v64@rounding-006 -->0.6%<!-- /claim --> 以内，速度几乎不变 |
+| **长提示词下的 attention** | [ANE 会丢掉太小的乘积](findings/ane-product-rounding/)，用真实数据测，attention 的误差为 <!-- claim:rounding.error.base@rounding-005 -->4–17%<!-- /claim -->。可以绕开：把 V 放大 64 倍再写入缓存，误差最多约 <!-- claim:rounding.error.v64@rounding-006 -->1.0%<!-- /claim -->，速度几乎不变 |
 | **用 Gemma 4 E4B 的移动端 QAT 模型** | [第一个 MLP 在 ANE 上就算错了](findings/quantized-speedup-conditions/#a-released-qat-checkpoint)，偏差 <!-- claim:g1w.e4b.1.native.l2@g1w-004 -->339%<!-- /claim -->，因为[有一步乘法用错了 scale](findings/coreai-qdq-multiply-scale/)，Core ML 和 Core AI 都一样。加一步截断能消除大部分误差，但不会更快 |
 | **4-bit 权重，每个输出通道有多个 scale** | 在一个小测试图上，Core ML [放在 CPU 上跑](findings/coreml-grouped-scale-cpu/)，结果正确。Core AI [放在 ANE 上跑，4096 个值算错 1921 个](findings/coreai-flattened-scale/)。把权重拆开，在 Core AI 上能算对，但合成测试里耗时[约为原来的 4 倍](findings/split-decomposition-cost/) |
 

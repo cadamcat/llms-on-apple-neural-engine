@@ -38,7 +38,7 @@ Each page covers one result: what happened, how to check it, and what is still a
 
 ## Arithmetic and precision
 
-**[ANE rounds every product in a matrix multiply, and attention over long prompts loses the small ones](ane-product-rounding/)** — A rule written down in advance gives ANE's outputs bit for bit on an M5 Pro and an M1 Pro. Attention with real inputs came out <!-- claim:rounding.error.base@rounding-001 -->4–13%<!-- /claim --> off. Scaling the values by 64 brings that to <!-- claim:rounding.error.v64@rounding-002 -->0.6%<!-- /claim --> or less, at almost no cost in speed.
+**[ANE rounds every product in a matrix multiply, and attention over long prompts loses the small ones](ane-product-rounding/)** — A rule written down in advance gives ANE's outputs bit for bit on an M5 Pro and an M1 Pro. Attention with real inputs came out <!-- claim:rounding.error.base@rounding-001 -->4–17%<!-- /claim --> off. As a workaround, scaling the values by 64 brings that to about <!-- claim:rounding.error.v64@rounding-002 -->1.0%<!-- /claim --> at most, at almost no cost in speed.
 
 **[A formula that predicts ANE's 4-bit gate outputs exactly](execution-model/)** — ANE adds up the integer codes first and applies the scale last. That gives all 7,163,904 recorded outputs from two real models. Our first version had the order reversed and missed 13 final outputs.
 

@@ -28,6 +28,8 @@ Queries, keys and values come from layers 1, 9 and 27 of Qwen3-0.6B (16 heads, 8
 
 `P ×64` multiplies the probabilities by 64 and divides the product by 64 inside the graph. `V ×64` takes values that are already multiplied by 64 and divides the output by 64. Writing the cache is not part of the graph.
 
+On 2026-12-28, coreai-models changed how `BlockedSDPA` starts its sum (#745). We measured layer 1 again with the version of 2026-12-31 (`f18033e`): <!-- claim:rounding.later.4096.8192.base@rounding-001 -->11.8%<!-- /claim --> at 4K and <!-- claim:rounding.later.16384.8192.base@rounding-002 -->13.2%<!-- /claim --> at 16K with blocks of 8,192 keys, as before, and <!-- claim:rounding.later.16384.16384.base@rounding-003 -->17.0%<!-- /claim --> with blocks of 16,384.
+
 ## Speed
 
 Speed uses Qwen3-4B sizes (32 heads, 8 key/value heads) with random inputs, at 4,352 and 16,640 keys and 8 and 64 tokens per call. Each block discards 1 s of calls and times 2 s. The versions of one form run forward, then backward, in three rounds, and a round's speed is the ratio of summed times. The criterion set in advance was: at least 98% is nearly free, 95–98% a small cost. On the M1 Pro, one case fell just below: the row form with 4,352 keys and 8 tokens per call ran at 97.8%.

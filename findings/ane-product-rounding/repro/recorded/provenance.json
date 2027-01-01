@@ -326,7 +326,12 @@
     "workplans/ane-pv-scale-fix-20261222/runs/speed-1/config.json",
     "workplans/ane-pv-scale-fix-20261222/runs/speed-1/controls.json",
     "workplans/ane-q4-codes-20270101/result-e2b.json",
-    "workplans/ane-q4-codes-20270101/result-qwen8b.json"
+    "workplans/ane-q4-codes-20270101/result-qwen8b.json",
+    "workplans/coremltools-2625-20270101/assets/linear-1024/x.raw",
+    "workplans/coremltools-2625-20270101/run/controls.json",
+    "workplans/coremltools-2625-20270101/run/linear-1024.raw",
+    "workplans/coremltools-2625-20270101/run/log.txt",
+    "workplans/upstream-blocked-sdpa-20270101/runs/real/REPORT.json"
   ],
   "transformations": [
     "Recompute each frozen prediction from the stored operands and refuse a difference; count matching outputs.",

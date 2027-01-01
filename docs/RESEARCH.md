@@ -35,6 +35,7 @@ What the [findings](../findings/) have not answered, and what would answer it. E
 | How does the A8 gain grow between 64 and 1024 positions, and why does Core ML's 128-layer A8W4 chain miss its reference? | Intermediate positions on the same projection; the same chain at intermediate depths |
 | Why is the 1024-position MLP so slow as FP16 in both runtimes? | The MLP's three projections timed alone and together |
 | How much does the [rounding of products](../findings/ane-product-rounding/) change a complete model on ANE, with its softmax, cache and generated text? So far it is a simulation of one small model | The model on ANE with and without scaled values, on the same prompts, against a reference |
+| Does blocked attention stay accurate without scaled values if it normalizes before it multiplies by them, and what does that cost? | The blocked form with that change, on ANE, against the one in coreai-models |
 | Do Gemma 4 and Qwen3.5, which use the blocked attention form, lose as much as the inputs tested here? | The same error measured on their own queries, keys and values |
 | Why does a 3×3 convolution follow the rounding rule on an M1 Pro and not on an M5 Pro? | The same graph on both chips with the same macOS version |
 

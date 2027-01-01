@@ -1,7 +1,7 @@
 {
   "findings/ane-product-rounding/README.md": {
     "rounding-001": "rounding.error.base",
-    "rounding-002": "rounding.error.v64",
+    "rounding-062": "rounding.error.v64",
     "rounding-003": "rounding.graphs",
     "rounding-004": "rounding.m5.graphs",
     "rounding-005": "rounding.m1.graphs",
@@ -55,9 +55,12 @@
     "rounding-053": "rounding.nll.max",
     "rounding-054": "rounding.change.pride.pv-ane",
     "rounding-055": "rounding.change.pride.all-ane",
-    "rounding-056": "rounding.speed.m5.v64",
-    "rounding-057": "rounding.speed.m1.v64",
-    "rounding-058": "rounding.speed.m5.p64.channel",
+    "rounding-063": "rounding.speed.m5.v64",
+    "rounding-064": "rounding.speed.m1.v64",
+    "rounding-065": "rounding.speed.m5.p64.channel",
+    "rounding-066": "rounding.later.16384.16384.base",
+    "rounding-067": "rounding.later.16384.16384.v64",
+    "rounding-068": "rounding.linear.outputs",
     "rounding-059": "rounding.codes.old-fp16",
     "rounding-060": "rounding.codes.outputs",
     "rounding-061": "rounding.codes.new"
@@ -85,7 +88,8 @@
   "findings/ane-export-layout/README.md": {
     "rounding-001": "rounding.error.m5.16384.blocked.base",
     "rounding-002": "rounding.error.m5.16384.channel.base",
-    "rounding-003": "rounding.error.v64",
+    "rounding-015": "rounding.error.m5.16384.blocked.v64",
+    "rounding-016": "rounding.error.m5.16384.channel.v64",
     "rounding-004": "rounding.m1.mlp.fp16.64",
     "rounding-005": "rounding.m1.mlp.w4.64",
     "rounding-006": "rounding.m1.mlp.fp16.8",
@@ -106,6 +110,12 @@
     "rounding-001": "rounding.error.base",
     "rounding-002": "rounding.error.v64",
     "rounding-003": "rounding.speed.m5.v64",
-    "rounding-004": "rounding.speed.m1.v64"
+    "rounding-004": "rounding.speed.m1.v64",
+    "rounding-005": "rounding.later.16384.16384.v64"
+  },
+  "findings/ane-product-rounding/METHOD.md": {
+    "rounding-001": "rounding.later.4096.8192.base",
+    "rounding-002": "rounding.later.16384.8192.base",
+    "rounding-003": "rounding.later.16384.16384.base"
   }
 }
