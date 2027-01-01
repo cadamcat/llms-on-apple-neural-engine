@@ -7,6 +7,7 @@ These are the synthetic suites. Each imported experiment has its tables beside i
 - [Qwen3-4B with an ANE graph sized to each input, its repeat and the decode query width](../findings/qwen3-4b-graph-capacity/MEASUREMENTS.md)
 - [Qwen3-4B on a 256 / 2K / 32K graph ladder](../findings/qwen3-4b-prefill-decode/MEASUREMENTS.md)
 - [MLP layouts and attention forms](../findings/ane-export-layout/MEASUREMENTS.md)
+- [Rounding of products and scaled attention](../findings/ane-product-rounding/MEASUREMENTS.md)
 - [Native W4A16 service](../findings/w4a16-service-tradeoffs/MEASUREMENTS.md)
 - [The same E4B codes through Core ML and Core AI](../findings/coreml-coreai-same-codes/MEASUREMENTS.md)
 - [Four Core ML storage forms of the same E4B codes](../findings/coreml-direct-int4/MEASUREMENTS.md)

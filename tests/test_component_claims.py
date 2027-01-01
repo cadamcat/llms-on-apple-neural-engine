@@ -37,7 +37,7 @@ class ComponentClaims(unittest.TestCase):
 
     def target(self, family):
         name = ('findings/quantized-speedup-conditions/README.md' if family == 'g1w'
-                else 'findings/attention-product-precision/README.md')
+                else 'findings/attention-product-precision/DETAILS.md')
         value = '1.88×' if family == 'g1w' else '3.95%'
         path = self.root / name
         body = path.read_text()

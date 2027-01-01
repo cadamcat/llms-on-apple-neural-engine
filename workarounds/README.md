@@ -1,6 +1,6 @@
 # What works on ANE
 
-Most of the [findings](../findings/) describe problems. This page has four things you can do about them, with what each costs and where it stops working. The first three are part of the test suite, so you can check them on your own Mac.
+Most of the [findings](../findings/) describe problems. This page has five things you can do about them, with what each costs and where it stops working. The first three are part of the test suite, so you can check them on your own Mac.
 
 | You want to… | Do this | What it costs |
 |---|---|---|
@@ -8,6 +8,7 @@ Most of the [findings](../findings/) describe problems. This page has four thing
 | Get the right answer from a quantized multiply | [Clamp the product, or write the quantize step yourself](#2-fix-a-qdq-multiply) | No measurable time for the clamp. A real QAT MLP is still off |
 | Make a model faster by quantizing it | [Use 8-bit with one scale per tensor or output channel](#3-stay-with-per-tensor-or-per-output-channel-8-bit) | You have to requantize a 4-bit checkpoint, and each call needs enough work |
 | Get back disk space after loading ANE models | [End `ANECompilerService` when it holds deleted files](#4-reclaim-disk-space-held-by-the-ane-compiler-service) | A compile running at that moment may fail once |
+| Make attention over long prompts accurate | [Scale the values by 64](#5-scale-the-values-before-attention) | Almost no time; the values must stay below about 1,000 |
 
 ---
 
@@ -115,6 +116,27 @@ sudo ANE_RECLAIM_DRY_RUN=1 sh /usr/local/libexec/ane-compiler-reclaim.sh   # cur
 Because root runs the script, the installer copies it to `/usr/local/libexec/`, which only root can change. To remove it, run `sudo launchctl bootout system/local.ane-compiler-reclaim`, then delete `/Library/LaunchDaemons/local.ane-compiler-reclaim.plist` and the script.
 
 **Where it stops working.** A compile that starts while the task is ending the service may be interrupted. The task does nothing while `powermetrics` runs, so a long power measurement still needs disk space for every ANE load. We have tested only macOS 27.0 with Qwen3-4B. Dry-run tests cover the rules (`tests/test_ane_compiler_reclaim.py`), and the task has ended the service once for real, freeing the space it logged.
+
+---
+
+## 5. Scale the values before attention
+
+**The problem.** In FP16, ANE [rounds every product to a multiple of 2⁻¹⁶ and drops the smallest](../findings/ane-product-rounding/). Over a long prompt most attention probabilities are small, so much of `probabilities × values` is lost. With real inputs, attention came out <!-- claim:rounding.error.base@rounding-001 -->4–13%<!-- /claim --> off.
+
+**What to do.** Multiply the values by 64 when you write them to the KV cache, and divide the attention output by 64:
+
+```python
+value = value * 64.0                        # once, when the cache is written
+out = attention(query, key, value, mask) / 64.0
+```
+
+**What you get.** An error of <!-- claim:rounding.error.v64@rounding-002 -->0.6%<!-- /claim --> or less in three forms of attention, on an M5 Pro and an M1 Pro.
+
+**What it costs.** Almost nothing: <!-- claim:rounding.speed.m5.v64@rounding-003 -->98–103%<!-- /claim --> of the old speed on the M5 Pro and <!-- claim:rounding.speed.m1.v64@rounding-004 -->98–108%<!-- /claim --> on the M1 Pro.
+
+**Where it stops working.** The values must stay below about 1,000, or they overflow FP16; the largest we saw was 124. We timed attention alone, not a complete model with its cache. Scaling the probabilities instead is slower in one form and did not compile for ANE in another.
+
+**Check it:** [the scripts](../findings/ane-product-rounding/repro/README.md) show the rounding on your own Mac.
 
 ---
 

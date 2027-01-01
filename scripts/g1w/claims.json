@@ -16,8 +16,8 @@
     "g1w-004": "g1w.e4b.8.clip-product.l2",
     "g1w-005": "g1w.depth.both-1.speed",
     "g1w-006": "g1w.depth.both-128.speed",
-    "g1w-007": "g1w.density.old.speed",
-    "g1w-008": "g1w.e4b.native.speed"
+    "g1w-008": "g1w.e4b.native.speed",
+    "g1w-007": "g1w.density.old.speed"
   },
   "findings/coreai-qdq-multiply-scale/README.md": {
     "g1w-028": "g1w.e4b.1.native.l2",
@@ -46,8 +46,8 @@
     "g1w-006": "g1w.e4b.8.clip-product.l2",
     "g1w-007": "g1w.e4b.native.speed",
     "g1w-008": "g1w.e4b.clip-product.speed",
-    "g1w-009": "g1w.e4b.coarse-speed-span",
     "g1w-010": "g1w.e4b.coarse-calls",
+    "g1w-009": "g1w.e4b.coarse-speed-span",
     "g1w-011": "g1w.gelu.zero-output"
   },
   "findings/quantized-speedup-conditions/README.md": {

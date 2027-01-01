@@ -49,6 +49,10 @@ Core ML uses ANE only if the graph is large enough. At 32 × 64, the size of the
 
 Two different toolkits give the same wrong outputs, so the mistake most likely happens in something both use. We have not seen where.
 
+## An M1 Pro does it too
+
+On 2027-01-01 we ran the eight graphs through Core AI on an M1 Pro with macOS 27.3.1 and on the M5 Pro with macOS 27.2.1, at 32 × 64 and at 1,024 × 1,024. Both Macs returned 1, 2, 4 and 8, and half of that for `b` = 0.5, as the rule predicts. All clamped graphs were correct, and every call made an ANE request. [Recorded values](../ane-product-rounding/repro/recorded/qdq.json)
+
 ## A released QAT checkpoint triggers it
 
 We exported the first MLP of [Gemma 4 E4B mobile QAT](https://huggingface.co/google/gemma-4-E4B-it-qat-mobile-ct) (revision `3624117c`) through Core AI, with its own INT4 codes, per-channel weight scales and fixed 8-bit activation scales, at 64 positions. Like the test graph, it multiplies a QDQ output and passes the product through another QDQ. The table shows the relative L2 error against a CPU calculation of the same graph, over positions 6–63, which hold random rows rather than real text.

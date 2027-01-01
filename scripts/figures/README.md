@@ -58,7 +58,7 @@ residuals, not a before-and-after repair.
 [dot-localization.json](../../results/historical/dot-localization.json). The axis is
 the binary16 grid, four ULP wide, centred on the correctly rounded result. The
 exact value sits 0.04 ULP above the lower end of the bracket, so it is drawn as
-one point with it. [The finding](../../findings/fp16-dot-residual/).
+one point with it. [The finding](../../findings/fp16-dot-residual/DETAILS.md).
 
 ## Diagrams of documented method
 
@@ -147,6 +147,10 @@ percentages to GPU overhead or temperature to energy.
 ## Export forms
 
 [export-forms.svg](../../docs/figures/export-forms.svg) shows medians of the timed blocks in the [export-form records](../../findings/ane-export-layout/repro/recorded/): two MLP layouts as bars, three attention forms as lines over the number of keys. The three panels have their own scales. Keys are evenly spaced positions, not a linear axis.
+
+## Rounding of products
+
+`product-rounding.svg` shows the error of the attention output on ANE before and after scaling the values, and the share of next tokens that changes along five prompts in the simulation. Both come from the [product-rounding records](../../findings/ane-product-rounding/repro/recorded/). The left panel takes the worst of three layers.
 
 ## Graph-ladder figures
 

@@ -122,5 +122,13 @@
   {
     "origin": "workplans/qwen3-ane-layout-20261222/{export.py,host.swift,run.py}",
     "origin_scope": "local research workspace, copied with one checkout path and two comments changed; BatchMLP follows apple/coreai-models 7304c47 (BSD-3-Clause)"
+  },
+  {
+    "origin": "workplans/ane-product-grid-20261222/{rule.py,export.py,score.py}",
+    "origin_scope": "local research workspace; rule restated, exporter and comparison shortened for the reproduction"
+  },
+  {
+    "origin": "workplans/ane-q4-codes-20270101/recompute.py",
+    "origin_scope": "local research workspace; only its per-document counts are imported"
   }
 ]

@@ -1,7 +1,7 @@
 {
   "README.md": {
     "g6-018": "g6.two-run.short-prefill-energy-share",
-    "g6-019": "g6.two-run.decode-energy-share",
+    "g6-019": "g6.two-run.short-prefill-energy-share",
     "g6-015": "g6.w4.decode.1024.rate",
     "g6-016": "g6.n.1024",
     "g6-017": "g6.w4.fp16-faster-decode",
@@ -9,7 +9,7 @@
   },
   "README.zh-CN.md": {
     "g6-018": "g6.two-run.short-prefill-energy-share",
-    "g6-019": "g6.two-run.decode-energy-share",
+    "g6-019": "g6.two-run.short-prefill-energy-share",
     "g6-015": "g6.n.1024",
     "g6-016": "g6.w4.decode.1024.rate",
     "g6-017": "g6.w4.fp16-faster-decode",
@@ -65,8 +65,8 @@
     "g6-006": "g6.n.4096",
     "g6-007": "g6.w4.fp16-faster-decode",
     "g6-008": "g6.w4.fp16-faster-prefill",
-    "g6-009": "g6.w4.decode.1024.gpu-energy",
     "g6-010": "g6.n.1024",
+    "g6-009": "g6.w4.decode.1024.gpu-energy",
     "g6-011": "g6.w4.reference-kl",
     "g6-012": "g6.w4.quantization-kl-1k",
     "g6-013": "g6.n.1024"
@@ -81,10 +81,10 @@
     "g6-005": "g6.repeat.decode.1024.energy-x",
     "g6-006": "g6.n.4096",
     "g6-007": "g6.repeat.prefill.4096.energy-x",
-    "g6-008": "g6.short-contexts",
     "g6-009": "g6.two-run.short-prefill-energy-x",
-    "g6-010": "g6.long-contexts",
+    "g6-008": "g6.short-contexts",
     "g6-011": "g6.two-run.long-prefill-energy-x",
+    "g6-010": "g6.long-contexts",
     "g6-012": "g6.two-run.decode-energy-x",
     "g6-013": "g6.q4-q8-speed",
     "g6-014": "g6.q4-q8-ane-energy",

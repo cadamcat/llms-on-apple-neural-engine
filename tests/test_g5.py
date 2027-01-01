@@ -34,7 +34,7 @@ class G5Evidence(unittest.TestCase):
     def test_recorded_bundle_recomputes(self):
         data = derive(self.bundle)
         self.assertLess(data['speed']['kv_unrolled_vs_dense.resident'], 1)
-        self.assertIn('findings/attention-product-precision/README.md', quoted_values(data))
+        self.assertIn('findings/attention-product-precision/DETAILS.md', quoted_values(data))
 
     def test_changed_block_fails_the_paired_speed(self):
         def slow(value):

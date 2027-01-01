@@ -2,24 +2,54 @@
 
 English | [中文](README.zh-CN.md)
 
-**Should a language model on your Mac run on the Neural Engine (ANE) or on the GPU?**
+**Measurements of large language models on the Apple Neural Engine (ANE): how fast it runs them, how much energy it takes, and where it quietly gets the answer wrong.**
 
-For speed, use the GPU. Running the complete Qwen3-4B in FP16 on an M5 Pro, it was faster at every prompt length we tried (<!-- claim:g4a.all-contexts@g4a-001 -->500–16K<!-- /claim --> tokens): <!-- claim:g4a.decode-gpu-faster@g4a-002 -->2.0–3.9×<!-- /claim --> ANE's speed when generating text, and <!-- claim:g4a.prefill-gpu-faster@g4a-003 -->2.9–15.9×<!-- /claim --> when reading the prompt.
+With the complete Qwen3-4B on an M5 Pro, the GPU was always faster than ANE. When generating text it ran at <!-- claim:g4a.decode-gpu-faster@g4a-051 -->2.0–3.9×<!-- /claim --> ANE's speed, and when reading the prompt at <!-- claim:g4a.prefill-gpu-faster@g4a-052 -->2.9–15.9×<!-- /claim -->. ANE clearly saved energy only when reading short prompts, where it used <!-- claim:g6.two-run.short-prefill-energy-share@g6-018 -->68–81%<!-- /claim --> of the GPU's.
 
-For energy, it depends on the prompt. With prompts of <!-- claim:g4a.short-contexts@g4a-004 -->500–2K<!-- /claim --> tokens, ANE read each token for only <!-- claim:g6.two-run.short-prefill-energy-share@g6-018 -->68–81%<!-- /claim --> of the GPU's energy. Generating text cost about the same on both, <!-- claim:g6.two-run.decode-energy-share@g6-019 -->86–118%<!-- /claim -->.
-
-If you export your own model, try a few equivalent layouts first. With 64 tokens per call, just moving the tokens to another axis ran the same MLP on ANE at <!-- claim:layout.mlp.64.speeds-rounded@layout-007 -->1.6–2.1×<!-- /claim --> its old speed. The complete model above does not use these layouts yet.
+ANE can also get the answer wrong without telling you. It rounds every single product in a matrix multiply to fixed steps. With a prompt of 16K tokens, that put attention up to <!-- claim:rounding.error.max@rounding-007 -->13%<!-- /claim --> off. Scaling the values by 64 brings the error down to <!-- claim:rounding.error.v64@rounding-002 -->0.6%<!-- /claim --> or less, and costs almost no speed.
 
 <table>
 <tr>
-<td><b><!-- claim:g4a.decode.1024.ane-rate@g4a-011 -->14.56 token/s<!-- /claim --></b><br><sub>ANE generating after a <!-- claim:g4a.n.1024@g4a-012 -->1K<!-- /claim --> prompt; the GPU does <!-- claim:g4a.decode.1024.gpu-rate@g4a-013 -->30.09 token/s<!-- /claim --></sub></td>
-<td><b><!-- claim:g4a.prefill.500.energy-x@g4a-014 -->0.69×<!-- /claim --></b><br><sub>energy ANE used to read a <!-- claim:g4a.n.500@g4a-015 -->500<!-- /claim -->-token prompt, against the GPU</sub></td>
-<td><b><!-- claim:g4a.vs-g3.decode.2048.speed@g4a-016 -->4.40×<!-- /claim --></b><br><sub>ANE generating after a <!-- claim:g4a.n.2048@g4a-017 -->2K<!-- /claim --> prompt with a graph that fits, against <!-- claim:g4a.g3.decode.2048.ane-rate@g4a-018 -->3.11 token/s<!-- /claim --> before</sub></td>
-<td><b><!-- claim:layout.mlp.64.speeds@layout-001 -->1.59–2.07×<!-- /claim --></b><br><sub>an MLP on ANE with its tokens on another axis, against before (64 per call); <a href="findings/ane-export-layout/">more layouts</a></sub></td>
+<td><b><!-- claim:g4a.decode-gpu-faster@g4a-053 -->2.0–3.9×<!-- /claim --></b><br><sub>the GPU's speed against ANE when generating text, complete Qwen3-4B</sub></td>
+<td><b><!-- claim:g6.two-run.short-prefill-energy-share@g6-019 -->68–81%<!-- /claim --></b><br><sub>of the GPU's energy, for ANE to read prompts of <!-- claim:g4a.short-contexts@g4a-054 -->500–2K<!-- /claim --> tokens</sub></td>
+<td><b><!-- claim:rounding.error.max@rounding-008 -->13%<!-- /claim --> → <!-- claim:rounding.error.v64@rounding-009 -->0.6%<!-- /claim --></b><br><sub>attention error at 16K, before and after <a href="workarounds/#5-scale-the-values-before-attention">scaling the values</a></sub></td>
+<td><b><!-- claim:layout.mlp.64.speeds@layout-006 -->1.59–2.07×<!-- /claim --></b><br><sub>an MLP on ANE with its tokens on another axis, against before (64 per call, M5 Pro); <a href="findings/ane-export-layout/">more layouts</a></sub></td>
 </tr>
 </table>
 
-**Start here:** [Full results](findings/qwen3-4b-graph-capacity/) · [What to expect](#what-to-expect) · [Exporting your own model](#if-you-export-your-own-model) · [What works](workarounds/) · [All findings](findings/) · [Reproduce](docs/REPRODUCING.md) · [Articles](articles/README.md)
+**Start here:** [What to expect](#what-to-expect) · [What works](workarounds/) · [Exporting your own model](#if-you-export-your-own-model) · [All findings](findings/) · [Reproduce](docs/REPRODUCING.md) · [Articles](articles/README.md)
+
+![Left: attention error at 16K for three forms, before and after multiplying the values by 64. Right: the share of changed next tokens grows along the prompt and nearly vanishes with scaling.](docs/figures/product-rounding.svg)
+
+This is research, not a supported product. Nearly everything comes from one M5 Pro; an M1 Pro checked the arithmetic and the layouts. Nobody else has reproduced it yet, and the quality of the generated text was not evaluated.
+
+## What to expect
+
+### Wrong results without an error
+
+| Your situation | What happened here |
+|---|---|
+| **Attention over a long prompt** | [ANE drops small products](findings/ane-product-rounding/), so attention came out <!-- claim:rounding.error.base@rounding-005 -->4–13%<!-- /claim --> off with real inputs. Multiply the values by 64 before they enter the cache: <!-- claim:rounding.error.v64@rounding-006 -->0.6%<!-- /claim --> or less, at almost no cost in speed |
+| **Gemma 4 E4B's mobile QAT checkpoint** | [ANE gets its first MLP wrong](findings/quantized-speedup-conditions/#a-released-qat-checkpoint), <!-- claim:g1w.e4b.1.native.l2@g1w-004 -->339%<!-- /claim --> off, because [a multiply uses the wrong scale](findings/coreai-qdq-multiply-scale/). Core ML and Core AI both do it. A clamp removes most of the error but brings no speed |
+| **4-bit weights with several scales per output channel** | In a small test graph, Core ML [ran them on the CPU](findings/coreml-grouped-scale-cpu/), correctly. Core AI [ran them on ANE and got 1921 of 4096 values wrong](findings/coreai-flattened-scale/). Splitting the weights works on Core AI, at [about 4× the time](findings/split-decomposition-cost/) in a synthetic test |
+
+### Falling back to the GPU, or crashing
+
+| Your situation | What happened here |
+|---|---|
+| **Coreai-models' 4-bit iOS preset** | [It fell back to the GPU without an error](findings/coreai-palettized-weights-gpu/). The output was right, but it generated <!-- claim:g6.w4.decode.1024.rate@g6-015 -->2.87 token/s<!-- /claim --> after a <!-- claim:g6.n.1024@g6-016 -->1K<!-- /claim --> prompt; FP16 on ANE ran at <!-- claim:g6.w4.fp16-faster-decode@g6-017 -->5.1–8.1×<!-- /claim --> that speed |
+| **Decoding one or two tokens per call** | [The ANE request fails and the process aborts](findings/ane-short-decode-query/) (`0xe00002c2`). Four and eight work, and generate at the same speed (<!-- claim:g6.q4-q8-speed@g6-014 -->1.001–1.008×<!-- /claim -->) |
+| **The row form of attention on an M1 Pro** | With 16,640 keys and 8 tokens per call, [its ANE request fails and the process aborts](findings/ane-export-layout/#on-an-m1-pro) (`0xe00002bc`). It runs on an M5 Pro |
+
+### Speed and energy
+
+| Your situation | What happened here |
+|---|---|
+| **A complete model in FP16** | [The GPU was faster at every prompt length](findings/qwen3-4b-graph-capacity/); ANE clearly saved energy only on short prompts. Give ANE a graph that fits the prompt: [with only 256, 2K and 32K graphs](findings/qwen3-4b-prefill-decode/), long prompts were several times slower |
+| **Your own export to ANE** | [Try equivalent layouts](#if-you-export-your-own-model). With 64 tokens per call, the same MLP ran at <!-- claim:layout.mlp.fp16.64.speed@layout-004 -->1.59×<!-- /claim --> (FP16) and <!-- claim:layout.mlp.w4.64.speed@layout-005 -->2.07×<!-- /claim --> (4-bit) its old speed; with 8, attention over a long context reached <!-- claim:layout.attention.8.16640.blocked-speed@layout-002 -->2.03×<!-- /claim -->. [On an M1 Pro](findings/ane-export-layout/#on-an-m1-pro) the gains differ, and so does the fastest form |
+| **Choosing between Core ML and Core AI** | [About the same speed](findings/coreml-coreai-same-codes/) for FP16 (<!-- claim:g7.ml-over-ai.fp16.speed@g7-103 -->0.979–0.998×<!-- /claim -->, Core ML over Core AI) and 8-bit (<!-- claim:g7.ml-over-ai.w8a8.speed@g7-104 -->0.962–0.967×<!-- /claim -->). For 4-bit weights in Core ML, [save them as direct INT4](findings/coreml-direct-int4/): that reached <!-- claim:g8.int4-over-coreai.same-phase.speed@g8-101 -->0.952–0.985×<!-- /claim --> of Core AI's speed, a palette only <!-- claim:g7.ml-over-ai.four-bit.speed@g7-105 -->0.065–0.280×<!-- /claim --> |
+| **Adding 8-bit activations for speed** | [It depends on how much each call does](findings/quantized-speedup-conditions/). On one real 4-bit layer, it changed little at 64 positions per call (<!-- claim:g7.coreai.gate.64.a8w4-over-w4a16.speed@g7-101 -->0.976–0.990×<!-- /claim -->) and helped at 1024 (<!-- claim:g7.coreai.gate.1024.a8w4-over-w4a16.speed@g7-102 -->1.359–1.360×<!-- /claim -->) |
+| **A 4-bit layer running in the background** | On ANE it had [about a quarter of the GPU's speed](findings/w4a16-service-tradeoffs/). At the same load the fans stayed idle either way, and a matrix task on the GPU was delayed less than when the GPU ran the layer too. We cannot say which used less energy: the power recording did not pass its checks |
 
 ![Qwen3-4B speed at six prompt lengths, reading the prompt and generating text: the GPU, ANE with a graph sized to each prompt, and ANE in an earlier run with only three graph sizes.](docs/figures/g4a-speed.svg)
 
@@ -27,21 +57,12 @@ ANE falls further behind as the prompt grows. With <!-- claim:g4a.n.1024@g4a-022
 
 These numbers describe this software on this Mac, not the limits of the chip. Energy comes from Apple's software counters for the CPU, GPU and ANE, not from a power meter. [How it was measured](findings/qwen3-4b-graph-capacity/METHOD.md)
 
-## What to expect
+### Memory and disk
 
 | Your situation | What happened here |
 |---|---|
-| **A complete model in FP16** | [The GPU was faster at every prompt length](findings/qwen3-4b-graph-capacity/); ANE clearly saved energy only on short prompts. Give ANE a graph that fits the prompt: [with only 256, 2K and 32K graphs](findings/qwen3-4b-prefill-decode/), long prompts were several times slower |
-| **Your own export to ANE** | [Try equivalent layouts](#if-you-export-your-own-model). With 64 tokens per call, the same MLP ran at <!-- claim:layout.mlp.fp16.64.speed@layout-004 -->1.59×<!-- /claim --> (FP16) and <!-- claim:layout.mlp.w4.64.speed@layout-005 -->2.07×<!-- /claim --> (4-bit) its old speed; with 8, attention over a long context reached <!-- claim:layout.attention.8.16640.blocked-speed@layout-002 -->2.03×<!-- /claim --> |
-| **Coreai-models' 4-bit iOS preset** | [It fell back to the GPU without an error](findings/coreai-palettized-weights-gpu/). The output was right, but it generated <!-- claim:g6.w4.decode.1024.rate@g6-015 -->2.87 token/s<!-- /claim --> after a <!-- claim:g6.n.1024@g6-016 -->1K<!-- /claim --> prompt; FP16 on ANE ran at <!-- claim:g6.w4.fp16-faster-decode@g6-017 -->5.1–8.1×<!-- /claim --> that speed |
-| **4-bit weights with several scales per output channel** | In a small test graph, Core ML [ran them on the CPU](findings/coreml-grouped-scale-cpu/), correctly. Core AI [ran them on ANE and got 1921 of 4096 values wrong](findings/coreai-flattened-scale/). Splitting the weights works on Core AI, at [about 4× the time](findings/split-decomposition-cost/) in a synthetic test |
-| **Choosing between Core ML and Core AI** | [About the same speed](findings/coreml-coreai-same-codes/) for FP16 (<!-- claim:g7.ml-over-ai.fp16.speed@g7-103 -->0.979–0.998×<!-- /claim -->, Core ML over Core AI) and 8-bit (<!-- claim:g7.ml-over-ai.w8a8.speed@g7-104 -->0.962–0.967×<!-- /claim -->). For 4-bit weights in Core ML, [save them as direct INT4](findings/coreml-direct-int4/): that reached <!-- claim:g8.int4-over-coreai.same-phase.speed@g8-101 -->0.952–0.985×<!-- /claim --> of Core AI's speed, a palette only <!-- claim:g7.ml-over-ai.four-bit.speed@g7-105 -->0.065–0.280×<!-- /claim --> |
-| **Adding 8-bit activations for speed** | [It depends on how much each call does](findings/quantized-speedup-conditions/). On one real 4-bit layer, it changed little at 64 positions per call (<!-- claim:g7.coreai.gate.64.a8w4-over-w4a16.speed@g7-101 -->0.976–0.990×<!-- /claim -->) and helped at 1024 (<!-- claim:g7.coreai.gate.1024.a8w4-over-w4a16.speed@g7-102 -->1.359–1.360×<!-- /claim -->) |
-| **Gemma 4 E4B's mobile QAT checkpoint** | [ANE gets its first MLP wrong](findings/quantized-speedup-conditions/#a-released-qat-checkpoint), <!-- claim:g1w.e4b.1.native.l2@g1w-004 -->339%<!-- /claim --> off, because [a multiply uses the wrong scale](findings/coreai-qdq-multiply-scale/). Core ML and Core AI both do it. A clamp removes most of the error but brings no speed |
-| **Decoding one or two tokens per call** | [The ANE request fails and the process aborts](findings/ane-short-decode-query/) (`0xe00002c2`). Four and eight work, and generate at the same speed (<!-- claim:g6.q4-q8-speed@g6-014 -->1.001–1.008×<!-- /claim -->) |
 | **Loading several ANE models in a row** | [Your disk can fill up](findings/ane-compiler-service-disk/). Apple's compiler service kept <!-- claim:g4a.disk.held@g4a-050 -->178.4 GiB<!-- /claim --> of deleted files open in one run. [Get the space back](workarounds/#4-reclaim-disk-space-held-by-the-ane-compiler-service) |
 | **A process that calls ANE for hours** | From Python, [memory grew by one output buffer per call](findings/iosurface-per-call-growth/), 1,966,080 bytes, and was not given back. Two Swift programs made 33,728 calls each without growing; longer runs are untested |
-| **A 4-bit layer running in the background** | On ANE it had [about a quarter of the GPU's speed](findings/w4a16-service-tradeoffs/). At the same load the fans stayed idle either way, and a matrix task on the GPU was delayed less than when the GPU ran the layer too. We cannot say which used less energy: the power recording did not pass its checks |
 
 ## If you export your own model
 
@@ -49,22 +70,12 @@ These numbers describe this software on this Mac, not the limits of the chip. En
 
 Time one part in a few equivalent forms before you time a whole model. It takes minutes, and no single form is best: it depends on how many tokens you pass per call and how long the context is. First make sure each graph really runs on ANE, because one that is rejected runs somewhere else without telling you. [Results](findings/ane-export-layout/) · [Try it on your Mac](findings/ane-export-layout/repro/README.md), no model needed
 
-## Where to look
-
-- 🟡 **Deciding whether to leave the GPU:** [What to expect](#what-to-expect), then [the complete-model results](findings/qwen3-4b-graph-capacity/).
-- 🟢 **Exporting a transformer to ANE:** [which layouts are faster](findings/ane-export-layout/), then [what else works](workarounds/).
-- 🔴 **A quantized model that runs on the CPU or returns garbage:** [what you can do](workarounds/), and why it happens in [Core ML](findings/coreml-grouped-scale-cpu/) and [Core AI](findings/coreai-flattened-scale/).
-- 🟠 **Memory that keeps growing, or a full disk that `du` cannot explain:** [the Python growth](findings/iosurface-per-call-growth/) and [the compiler service](findings/ane-compiler-service-disk/).
-- 🔬 **Telling a rounding difference from a bug:** [a model of ANE's arithmetic](findings/execution-model/) (<!-- claim:arithmetic.q8-summary@arithmetic-card -->13 / 7,163,904<!-- /claim --> outputs do not match), [the case it cannot explain](findings/fp16-dot-residual/), and [precision lost in attention](findings/attention-product-precision/).
-- 🧪 **Checking or refuting any of this:** [how to reproduce it](docs/REPRODUCING.md).
-
-This is research, not a supported product. Everything comes from one Mac, nobody else has reproduced it yet, and the quality of the generated text was not evaluated.
-
 ## Tested on
 
 | Machine | Memory | OS | Xcode | Tools |
 |---|---|---|---|---|
-| **Apple M5 Pro** | 48 GiB | macOS 27.0; 27.2.1 for the layout tests | 27.0, 26.6 | Core AI · MLX 0.32.2 · coremltools 9.0 · coreai-torch 0.4.1, 0.4.2, 0.4.4 |
+| **Apple M5 Pro** | 48 GiB | macOS 27.0; 27.2.1 for the layout and rounding tests | 27.0, 26.6 | Core AI · MLX 0.32.2 · coremltools 9.0 · coreai-torch 0.4.1, 0.4.2, 0.4.4 |
+| **Apple M1 Pro** | 16 GiB | macOS 27.3.1 | — | The same rounding, multiply and layout graphs |
 
 [SCOPE.md](docs/SCOPE.md) lists the versions behind each experiment.
 
@@ -99,6 +110,8 @@ This needs only NumPy. [One command per experiment](docs/REPRODUCING.md#checks-t
 
 ## Corrections
 
+- **2027-01-01. Blocked attention is not the most accurate form.** We had found that with random inputs. With real ones it is [the least accurate](findings/ane-export-layout/#attention-which-axis-the-softmax-uses).
+- **2027-01-01. Our formula for 4-bit weights had two steps in the wrong order.** It missed <!-- claim:arithmetic.q8-summary@arithmetic-card -->13 / 7,163,904<!-- /claim --> outputs. With the scale applied last, [it misses none](findings/execution-model/).
 - **2026-12-22. The Qwen3-4B results use an older export.** Its MLP layout and attention are slower than [newer ones](findings/ane-export-layout/) in several cases. We have timed those parts, not the complete model.
 - **2026-09-15. The wrong-scale multiply is not Core AI's fault alone.** We first blamed Core AI. The same graph goes wrong through Core ML too, so the cause is [on the Neural Engine path](findings/coreai-qdq-multiply-scale/).
 - **2026-09-15. A single layer can gain from 8-bit activations.** We had written that it could not, based on a small synthetic layer. [A larger real one does](findings/quantized-speedup-conditions/).

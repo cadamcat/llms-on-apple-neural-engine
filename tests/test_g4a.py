@@ -236,15 +236,15 @@ class G4AClaims(unittest.TestCase):
 
     def test_changed_value_fails(self):
         body = (ROOT / 'README.md').read_text()
-        marker = '<!-- claim:g4a.decode.1024.ane-rate@g4a-011 -->'
-        self.assertIn(marker + '14.56 token/s', body)
-        errors = self.check(body.replace(marker + '14.56 token/s', marker + '14.60 token/s'))
-        self.assertTrue(any('g4a.decode.1024.ane-rate@g4a-011: expected' in e for e in errors), errors)
+        marker = '<!-- claim:g4a.prefill.1024.ane-rate@g4a-023 -->'
+        self.assertIn(marker + '887.7 token/s', body)
+        errors = self.check(body.replace(marker + '887.7 token/s', marker + '888.0 token/s'))
+        self.assertTrue(any('g4a.prefill.1024.ane-rate@g4a-023: expected' in e for e in errors), errors)
 
     def test_deleted_marker_fails(self):
-        body = re.sub(r'<!-- claim:g4a\.decode\.1024\.ane-rate@g4a-011 -->(.*?)<!-- /claim -->', r'\1',
+        body = re.sub(r'<!-- claim:g4a\.prefill\.1024\.ane-rate@g4a-023 -->(.*?)<!-- /claim -->', r'\1',
                       (ROOT / 'README.md').read_text())
-        self.assertIn('missing claim g4a.decode.1024.ane-rate@g4a-011', ' '.join(self.check(body)))
+        self.assertIn('missing claim g4a.prefill.1024.ane-rate@g4a-023', ' '.join(self.check(body)))
 
     def test_component_check_ignores_other_families(self):
         from doc_claims import DOCUMENTS, check_local_quotes

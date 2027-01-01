@@ -34,11 +34,13 @@ What the [findings](../findings/) have not answered, and what would answer it. E
 | Why does an E4B-sized call gain nothing from A8 when a synthetic chain of equal work does? Weight count per layer, the gated multiply and the shape are not separated | A chain of E4B shape without the GELU or the multiply, adding one at a time |
 | How does the A8 gain grow between 64 and 1024 positions, and why does Core ML's 128-layer A8W4 chain miss its reference? | Intermediate positions on the same projection; the same chain at intermediate depths |
 | Why is the 1024-position MLP so slow as FP16 in both runtimes? | The MLP's three projections timed alone and together |
-| Do real attention distributions reach the range where [small products lose precision](../findings/attention-product-precision/)? | The same error measured on attention values taken from a model |
+| How much does the [rounding of products](../findings/ane-product-rounding/) change a complete model on ANE, with its softmax, cache and generated text? So far it is a simulation of one small model | The model on ANE with and without scaled values, on the same prompts, against a reference |
+| Do Gemma 4 and Qwen3.5, which use the blocked attention form, lose as much as the inputs tested here? | The same error measured on their own queries, keys and values |
+| Why does a 3×3 convolution follow the rounding rule on an M1 Pro and not on an M5 Pro? | The same graph on both chips with the same macOS version |
 
 ## Arithmetic and tools
 
-- The [dot-product residual](../findings/fp16-dot-residual/) is a stated hypothesis. It needs a rule fixed in advance that explains every deviation in the block and introduces none. More localization of that one residual buys little.
+- The rounding rule was checked on an M1 Pro and an M5 Pro. M2 to M4 would show whether it ever changed, and 4-bit weights without groups of 32 whether the [scale-last order](../findings/execution-model/) is general.
 - [ANECompilerService](../findings/ane-compiler-service-disk/): a small model, a Core ML load and another macOS build would show how general the held inputs are.
 - The private Core AI interfaces used for attribution are version-pinned and will age. External symptoms and internal attribution stay separable in every page.
 

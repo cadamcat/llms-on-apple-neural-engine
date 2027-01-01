@@ -1,0 +1,769 @@
+{
+  "second_round": [
+    {
+      "name": "single",
+      "machines": {
+        "m5": {
+          "calls": 20,
+          "ane_requests": 20,
+          "repeat_identical": true,
+          "outputs": 16384,
+          "match_rule": 16384,
+          "match_standard": 3296
+        },
+        "m1": {
+          "calls": 20,
+          "ane_requests": 20,
+          "repeat_identical": true,
+          "outputs": 16384,
+          "match_rule": 16384,
+          "match_standard": 3296
+        }
+      },
+      "a": [
+        64,
+        64
+      ],
+      "b": [
+        64,
+        256
+      ]
+    },
+    {
+      "name": "soft-64",
+      "machines": {
+        "m5": {
+          "calls": 20,
+          "ane_requests": 20,
+          "repeat_identical": true,
+          "outputs": 2048,
+          "match_rule": 2048,
+          "match_standard": 1036
+        },
+        "m1": {
+          "calls": 20,
+          "ane_requests": 20,
+          "repeat_identical": true,
+          "outputs": 2048,
+          "match_rule": 2048,
+          "match_standard": 1036
+        }
+      },
+      "a": [
+        32,
+        64
+      ],
+      "b": [
+        64,
+        64
+      ]
+    },
+    {
+      "name": "soft-512",
+      "machines": {
+        "m5": {
+          "calls": 20,
+          "ane_requests": 20,
+          "repeat_identical": true,
+          "outputs": 2048,
+          "match_rule": 2048,
+          "match_standard": 227
+        },
+        "m1": {
+          "calls": 20,
+          "ane_requests": 20,
+          "repeat_identical": true,
+          "outputs": 2048,
+          "match_rule": 2048,
+          "match_standard": 227
+        }
+      },
+      "a": [
+        32,
+        512
+      ],
+      "b": [
+        512,
+        64
+      ]
+    },
+    {
+      "name": "soft-4096",
+      "machines": {
+        "m5": {
+          "calls": 20,
+          "ane_requests": 20,
+          "repeat_identical": true,
+          "outputs": 2048,
+          "match_rule": 2048,
+          "match_standard": 23
+        },
+        "m1": {
+          "calls": 20,
+          "ane_requests": 20,
+          "repeat_identical": true,
+          "outputs": 2048,
+          "match_rule": 2048,
+          "match_standard": 23
+        }
+      },
+      "a": [
+        32,
+        4096
+      ],
+      "b": [
+        4096,
+        64
+      ]
+    },
+    {
+      "name": "mag-0",
+      "machines": {
+        "m5": {
+          "calls": 20,
+          "ane_requests": 20,
+          "repeat_identical": true,
+          "outputs": 2048,
+          "match_rule": 2048,
+          "match_standard": 2000
+        },
+        "m1": {
+          "calls": 20,
+          "ane_requests": 20,
+          "repeat_identical": true,
+          "outputs": 2048,
+          "match_rule": 2048,
+          "match_standard": 2000
+        }
+      },
+      "a": [
+        32,
+        512
+      ],
+      "b": [
+        512,
+        64
+      ]
+    },
+    {
+      "name": "mag-6",
+      "machines": {
+        "m5": {
+          "calls": 20,
+          "ane_requests": 20,
+          "repeat_identical": true,
+          "outputs": 2048,
+          "match_rule": 2048,
+          "match_standard": 1034
+        },
+        "m1": {
+          "calls": 20,
+          "ane_requests": 20,
+          "repeat_identical": true,
+          "outputs": 2048,
+          "match_rule": 2048,
+          "match_standard": 1034
+        }
+      },
+      "a": [
+        32,
+        512
+      ],
+      "b": [
+        512,
+        64
+      ]
+    },
+    {
+      "name": "mag-10",
+      "machines": {
+        "m5": {
+          "calls": 20,
+          "ane_requests": 20,
+          "repeat_identical": true,
+          "outputs": 2048,
+          "match_rule": 2048,
+          "match_standard": 98
+        },
+        "m1": {
+          "calls": 20,
+          "ane_requests": 20,
+          "repeat_identical": true,
+          "outputs": 2048,
+          "match_rule": 2048,
+          "match_standard": 98
+        }
+      },
+      "a": [
+        32,
+        512
+      ],
+      "b": [
+        512,
+        64
+      ]
+    },
+    {
+      "name": "mag-14",
+      "machines": {
+        "m5": {
+          "calls": 20,
+          "ane_requests": 20,
+          "repeat_identical": true,
+          "outputs": 2048,
+          "match_rule": 2048,
+          "match_standard": 10
+        },
+        "m1": {
+          "calls": 20,
+          "ane_requests": 20,
+          "repeat_identical": true,
+          "outputs": 2048,
+          "match_rule": 2048,
+          "match_standard": 10
+        }
+      },
+      "a": [
+        32,
+        512
+      ],
+      "b": [
+        512,
+        64
+      ]
+    },
+    {
+      "name": "swap",
+      "machines": {
+        "m5": {
+          "calls": 20,
+          "ane_requests": 20,
+          "repeat_identical": true,
+          "outputs": 2048,
+          "match_rule": 2048,
+          "match_standard": 215
+        },
+        "m1": {
+          "calls": 20,
+          "ane_requests": 20,
+          "repeat_identical": true,
+          "outputs": 2048,
+          "match_rule": 2048,
+          "match_standard": 215
+        }
+      },
+      "a": [
+        64,
+        512
+      ],
+      "b": [
+        512,
+        32
+      ]
+    },
+    {
+      "name": "conv-w02",
+      "machines": {
+        "m5": {
+          "calls": 20,
+          "ane_requests": 20,
+          "repeat_identical": true,
+          "outputs": 4096,
+          "match_rule": 4096,
+          "match_standard": 2271
+        },
+        "m1": {
+          "calls": 20,
+          "ane_requests": 20,
+          "repeat_identical": true,
+          "outputs": 4096,
+          "match_rule": 4096,
+          "match_standard": 2271
+        }
+      },
+      "a": [
+        64,
+        512
+      ],
+      "b": [
+        512,
+        64
+      ]
+    },
+    {
+      "name": "conv-w0005",
+      "machines": {
+        "m5": {
+          "calls": 20,
+          "ane_requests": 20,
+          "repeat_identical": true,
+          "outputs": 4096,
+          "match_rule": 4096,
+          "match_standard": 82
+        },
+        "m1": {
+          "calls": 20,
+          "ane_requests": 20,
+          "repeat_identical": true,
+          "outputs": 4096,
+          "match_rule": 4096,
+          "match_standard": 82
+        }
+      },
+      "a": [
+        64,
+        512
+      ],
+      "b": [
+        512,
+        64
+      ]
+    },
+    {
+      "name": "tiny",
+      "machines": {
+        "m5": {
+          "calls": 20,
+          "ane_requests": 20,
+          "repeat_identical": true,
+          "outputs": 2048,
+          "match_rule": 2048,
+          "match_standard": 1
+        },
+        "m1": {
+          "calls": 20,
+          "ane_requests": 20,
+          "repeat_identical": true,
+          "outputs": 2048,
+          "match_rule": 2048,
+          "match_standard": 1
+        }
+      },
+      "a": [
+        32,
+        256
+      ],
+      "b": [
+        256,
+        64
+      ]
+    },
+    {
+      "name": "shape",
+      "machines": {
+        "m5": {
+          "calls": 20,
+          "ane_requests": 20,
+          "repeat_identical": true,
+          "outputs": 315,
+          "match_rule": 315,
+          "match_standard": 9
+        },
+        "m1": {
+          "calls": 20,
+          "ane_requests": 20,
+          "repeat_identical": true,
+          "outputs": 315,
+          "match_rule": 315,
+          "match_standard": 9
+        }
+      },
+      "a": [
+        7,
+        333
+      ],
+      "b": [
+        333,
+        45
+      ]
+    },
+    {
+      "name": "convsum",
+      "machines": {
+        "m5": {
+          "calls": 20,
+          "ane_requests": 20,
+          "repeat_identical": true,
+          "outputs": 4096,
+          "match_rule": 4096,
+          "match_standard": 128
+        },
+        "m1": {
+          "calls": 20,
+          "ane_requests": 20,
+          "repeat_identical": true,
+          "outputs": 4096,
+          "match_rule": 4096,
+          "match_standard": 128
+        }
+      },
+      "a": [
+        64,
+        256
+      ],
+      "b": [
+        256,
+        64
+      ]
+    },
+    {
+      "name": "real-0-worst",
+      "machines": {
+        "m5": {
+          "calls": 20,
+          "ane_requests": 20,
+          "repeat_identical": true,
+          "outputs": 4096,
+          "match_rule": 4096,
+          "match_standard": 13
+        },
+        "m1": {
+          "calls": 20,
+          "ane_requests": 20,
+          "repeat_identical": true,
+          "outputs": 4096,
+          "match_rule": 4096,
+          "match_standard": 13
+        }
+      }
+    },
+    {
+      "name": "real-0-median",
+      "machines": {
+        "m5": {
+          "calls": 20,
+          "ane_requests": 20,
+          "repeat_identical": true,
+          "outputs": 4096,
+          "match_rule": 4096,
+          "match_standard": 29
+        },
+        "m1": {
+          "calls": 20,
+          "ane_requests": 20,
+          "repeat_identical": true,
+          "outputs": 4096,
+          "match_rule": 4096,
+          "match_standard": 29
+        }
+      }
+    },
+    {
+      "name": "real-9-worst",
+      "machines": {
+        "m5": {
+          "calls": 20,
+          "ane_requests": 20,
+          "repeat_identical": true,
+          "outputs": 4096,
+          "match_rule": 4096,
+          "match_standard": 111
+        },
+        "m1": {
+          "calls": 20,
+          "ane_requests": 20,
+          "repeat_identical": true,
+          "outputs": 4096,
+          "match_rule": 4096,
+          "match_standard": 111
+        }
+      }
+    },
+    {
+      "name": "real-9-median",
+      "machines": {
+        "m5": {
+          "calls": 20,
+          "ane_requests": 20,
+          "repeat_identical": true,
+          "outputs": 4096,
+          "match_rule": 4096,
+          "match_standard": 162
+        },
+        "m1": {
+          "calls": 20,
+          "ane_requests": 20,
+          "repeat_identical": true,
+          "outputs": 4096,
+          "match_rule": 4096,
+          "match_standard": 162
+        }
+      }
+    },
+    {
+      "name": "real-18-worst",
+      "machines": {
+        "m5": {
+          "calls": 20,
+          "ane_requests": 20,
+          "repeat_identical": true,
+          "outputs": 4096,
+          "match_rule": 4096,
+          "match_standard": 234
+        },
+        "m1": {
+          "calls": 20,
+          "ane_requests": 20,
+          "repeat_identical": true,
+          "outputs": 4096,
+          "match_rule": 4096,
+          "match_standard": 234
+        }
+      }
+    },
+    {
+      "name": "real-18-median",
+      "machines": {
+        "m5": {
+          "calls": 20,
+          "ane_requests": 20,
+          "repeat_identical": true,
+          "outputs": 4096,
+          "match_rule": 4096,
+          "match_standard": 570
+        },
+        "m1": {
+          "calls": 20,
+          "ane_requests": 20,
+          "repeat_identical": true,
+          "outputs": 4096,
+          "match_rule": 4096,
+          "match_standard": 570
+        }
+      }
+    },
+    {
+      "name": "real-27-worst",
+      "machines": {
+        "m5": {
+          "calls": 20,
+          "ane_requests": 20,
+          "repeat_identical": true,
+          "outputs": 4096,
+          "match_rule": 4096,
+          "match_standard": 271
+        },
+        "m1": {
+          "calls": 20,
+          "ane_requests": 20,
+          "repeat_identical": true,
+          "outputs": 4096,
+          "match_rule": 4096,
+          "match_standard": 271
+        }
+      }
+    },
+    {
+      "name": "real-27-median",
+      "machines": {
+        "m5": {
+          "calls": 20,
+          "ane_requests": 20,
+          "repeat_identical": true,
+          "outputs": 4096,
+          "match_rule": 4096,
+          "match_standard": 236
+        },
+        "m1": {
+          "calls": 20,
+          "ane_requests": 20,
+          "repeat_identical": true,
+          "outputs": 4096,
+          "match_rule": 4096,
+          "match_standard": 236
+        }
+      }
+    },
+    {
+      "name": "mul",
+      "machines": {
+        "m5": {
+          "calls": 20,
+          "ane_requests": 20,
+          "repeat_identical": true,
+          "outputs": 16384,
+          "match_rule": 96,
+          "match_standard": 15152
+        },
+        "m1": {
+          "calls": 20,
+          "ane_requests": 20,
+          "repeat_identical": true,
+          "outputs": 16384,
+          "match_rule": 96,
+          "match_standard": 15152
+        }
+      }
+    },
+    {
+      "name": "conv3",
+      "machines": {
+        "m5": {
+          "calls": 20,
+          "ane_requests": 20,
+          "repeat_identical": true,
+          "outputs": 16384,
+          "match_rule": 646,
+          "match_standard": 723
+        },
+        "m1": {
+          "calls": 20,
+          "ane_requests": 20,
+          "repeat_identical": true,
+          "outputs": 16384,
+          "match_rule": 16384,
+          "match_standard": 672
+        }
+      }
+    }
+  ],
+  "first_round": [
+    {
+      "name": "single",
+      "outputs": 16384,
+      "match_first_rule": 16308
+    },
+    {
+      "name": "soft-64",
+      "outputs": 2048,
+      "match_first_rule": 2014
+    },
+    {
+      "name": "soft-512",
+      "outputs": 2048,
+      "match_first_rule": 504
+    },
+    {
+      "name": "soft-4096",
+      "outputs": 2048,
+      "match_first_rule": 36
+    },
+    {
+      "name": "mag-0",
+      "outputs": 2048,
+      "match_first_rule": 2048
+    },
+    {
+      "name": "mag-6",
+      "outputs": 2048,
+      "match_first_rule": 1880
+    },
+    {
+      "name": "mag-10",
+      "outputs": 2048,
+      "match_first_rule": 327
+    },
+    {
+      "name": "mag-14",
+      "outputs": 2048,
+      "match_first_rule": 62
+    },
+    {
+      "name": "swap",
+      "outputs": 2048,
+      "match_first_rule": 522
+    },
+    {
+      "name": "conv-w02",
+      "outputs": 4096,
+      "match_first_rule": 3931
+    },
+    {
+      "name": "conv-w0005",
+      "outputs": 4096,
+      "match_first_rule": 398
+    }
+  ],
+  "coreml": [
+    {
+      "machine": "m5",
+      "name": "conv-w0005",
+      "calls": 20,
+      "ane_requests": 20,
+      "repeat_identical": true,
+      "outputs": 524288,
+      "match_rule": 524288
+    },
+    {
+      "machine": "m5",
+      "name": "conv-w02",
+      "calls": 20,
+      "ane_requests": 20,
+      "repeat_identical": true,
+      "outputs": 524288,
+      "match_rule": 524288
+    },
+    {
+      "machine": "m5",
+      "name": "small",
+      "calls": 20,
+      "ane_requests": 20,
+      "repeat_identical": true,
+      "outputs": 131072,
+      "match_rule": 131072
+    },
+    {
+      "machine": "m5",
+      "name": "soft",
+      "calls": 20,
+      "ane_requests": 20,
+      "repeat_identical": true,
+      "outputs": 131072,
+      "match_rule": 131072
+    },
+    {
+      "machine": "m5",
+      "name": "tiny",
+      "calls": 20,
+      "ane_requests": 20,
+      "repeat_identical": true,
+      "outputs": 131072,
+      "match_rule": 131072
+    },
+    {
+      "machine": "m1",
+      "name": "conv-w0005",
+      "calls": 20,
+      "ane_requests": 20,
+      "repeat_identical": true,
+      "outputs": 524288,
+      "match_rule": 524288
+    },
+    {
+      "machine": "m1",
+      "name": "conv-w02",
+      "calls": 20,
+      "ane_requests": 20,
+      "repeat_identical": true,
+      "outputs": 524288,
+      "match_rule": 524288
+    },
+    {
+      "machine": "m1",
+      "name": "small",
+      "calls": 20,
+      "ane_requests": 0,
+      "repeat_identical": true,
+      "outputs": 131072,
+      "match_rule": 5499
+    },
+    {
+      "machine": "m1",
+      "name": "soft",
+      "calls": 20,
+      "ane_requests": 20,
+      "repeat_identical": true,
+      "outputs": 131072,
+      "match_rule": 131072
+    },
+    {
+      "machine": "m1",
+      "name": "tiny",
+      "calls": 20,
+      "ane_requests": 0,
+      "repeat_identical": true,
+      "outputs": 131072,
+      "match_rule": 86
+    }
+  ]
+}

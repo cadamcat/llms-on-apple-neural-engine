@@ -52,6 +52,9 @@ jobs:
       - name: Recompute the export-form timings
         run: python scripts/verify_export_layout.py
 
+      - name: Recompute the rounding of products on two Macs
+        run: python scripts/verify_product_rounding.py
+
       - name: Recompute the disk space held by ANECompilerService
         run: python scripts/verify_ane_compiler_disk.py
 

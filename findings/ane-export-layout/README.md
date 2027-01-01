@@ -38,7 +38,30 @@ All three forms compute standard attention with 32 heads and 8 key/value heads. 
 
 No form is best everywhere. At 8 tokens per call, both alternatives are faster at every size, and they gain more as the keys grow. At 64, the channel-axis form is fastest up to 8,448 keys and slowest at 16,640. These exports have separate functions for reading the prompt and generating text, so each could use its own form. In a second session, no ratio changed by more than <!-- claim:layout.attention.second-session-change@layout-044 -->2.3%<!-- /claim -->.
 
-The error against an FP32 reference grows with the keys: from <!-- claim:layout.attention.1280.apple-error@layout-045 -->0.4%<!-- /claim --> to <!-- claim:layout.attention.16640.apple-error@layout-046 -->5.2%<!-- /claim --> for the channel-axis form, and from <!-- claim:layout.attention.1280.blocked-error@layout-047 -->0.6%<!-- /claim --> to <!-- claim:layout.attention.16640.blocked-error@layout-048 -->1.1%<!-- /claim --> for the blocked one. Random inputs spread attention almost evenly over the keys, which is where [ANE loses precision](../attention-product-precision/). We did not test attention from a real model.
+The error against an FP32 reference grows with the keys: from <!-- claim:layout.attention.1280.apple-error@layout-045 -->0.4%<!-- /claim --> to <!-- claim:layout.attention.16640.apple-error@layout-046 -->5.2%<!-- /claim --> for the channel-axis form, and from <!-- claim:layout.attention.1280.blocked-error@layout-047 -->0.6%<!-- /claim --> to <!-- claim:layout.attention.16640.blocked-error@layout-048 -->1.1%<!-- /claim --> for the blocked one. Random inputs spread attention almost evenly over the keys, which is where [ANE loses precision](../ane-product-rounding/). With these random inputs, the blocked form is the more accurate one.
+
+**Corrected 2027-01-01.** With attention from a real model it is the other way round. The blocked form was <!-- claim:rounding.error.m5.16384.blocked.base@rounding-001 -->13.21%<!-- /claim --> off at 16K and the channel-axis form <!-- claim:rounding.error.m5.16384.channel.base@rounding-002 -->9.81%<!-- /claim -->. [Scaling the values](../ane-product-rounding/) brings both below <!-- claim:rounding.error.v64@rounding-003 -->0.6%<!-- /claim --> without slowing them down.
+
+## On an M1 Pro
+
+We ran the same graphs on an M1 Pro with macOS 27.3.1.
+
+| Part | Case | Speed on the M1 Pro | On the M5 Pro |
+|---|---|---:|---:|
+| MLP, width axis against batch axis | FP16, 64 tokens | <!-- claim:rounding.m1.mlp.fp16.64@rounding-004 -->1.04×<!-- /claim --> | <!-- claim:layout.mlp.fp16.64.speed@layout-055 -->1.59×<!-- /claim --> |
+| | 4-bit, 64 tokens | <!-- claim:rounding.m1.mlp.w4.64@rounding-005 -->1.33×<!-- /claim --> | <!-- claim:layout.mlp.w4.64.speed@layout-056 -->2.07×<!-- /claim --> |
+| | FP16, 8 tokens | <!-- claim:rounding.m1.mlp.fp16.8@rounding-006 -->1.00×<!-- /claim --> | <!-- claim:layout.mlp.fp16.8.speed@layout-057 -->0.99×<!-- /claim --> |
+| | 4-bit, 8 tokens | <!-- claim:rounding.m1.mlp.w4.8@rounding-007 -->1.01×<!-- /claim --> | <!-- claim:layout.mlp.w4.8.speed@layout-058 -->1.01×<!-- /claim --> |
+| Row form against channel axis | 4,352 keys, 8 tokens | <!-- claim:rounding.m1.attention.row.4352.8@rounding-008 -->1.33×<!-- /claim --> | <!-- claim:layout.attention.8.4352.row-speed@layout-059 -->1.36×<!-- /claim --> |
+| | 4,352 keys, 64 tokens | <!-- claim:rounding.m1.attention.row.4352.64@rounding-009 -->0.90×<!-- /claim --> | <!-- claim:layout.attention.64.4352.row-speed@layout-060 -->0.74×<!-- /claim --> |
+| | 16,640 keys, 8 tokens | crashes | <!-- claim:layout.attention.8.16640.row-speed@layout-061 -->1.83×<!-- /claim --> |
+| | 16,640 keys, 64 tokens | <!-- claim:rounding.m1.attention.row.16640.64@rounding-010 -->0.82×<!-- /claim --> | <!-- claim:layout.attention.64.16640.row-speed@layout-062 -->1.15×<!-- /claim --> |
+| Blocked form against channel axis | 4,352 keys, 8 tokens | <!-- claim:rounding.m1.attention.blocked.4352.8@rounding-011 -->1.43×<!-- /claim --> | <!-- claim:layout.attention.8.4352.blocked-speed@layout-063 -->1.34×<!-- /claim --> |
+| | 4,352 keys, 64 tokens | <!-- claim:rounding.m1.attention.blocked.4352.64@rounding-012 -->1.14×<!-- /claim --> | <!-- claim:layout.attention.64.4352.blocked-speed@layout-064 -->0.73×<!-- /claim --> |
+| | 16,640 keys, 8 tokens | <!-- claim:rounding.m1.attention.blocked.16640.8@rounding-013 -->7.55×<!-- /claim --> | <!-- claim:layout.attention.8.16640.blocked-speed@layout-065 -->2.03×<!-- /claim --> |
+| | 16,640 keys, 64 tokens | <!-- claim:rounding.m1.attention.blocked.16640.64@rounding-014 -->3.63×<!-- /claim --> | <!-- claim:layout.attention.64.16640.blocked-speed@layout-066 -->1.57×<!-- /claim --> |
+
+The fastest form is not always the same on the two Macs. On the M1 Pro, the MLP layout matters little in FP16. The blocked form wins in all four cases, by far the most at 16,640 keys, where the channel-axis form slows down sharply. The row form is slower there than the channel axis with 64 tokens per call, while it is faster on the M5 Pro. At 16,640 keys and 8 tokens, the row form's first ANE request fails on the M1 Pro (`0xe00002bc`) and the process aborts. [Conditions](../ane-product-rounding/METHOD.md#speed)
 
 ## What this means for the complete-model results
 

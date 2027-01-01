@@ -1,5 +1,8 @@
 {
-  "findings/attention-product-precision/README.md": {
+  "findings/attention-product-precision/METHOD.md": {
+    "g5-001": "g5.timed-operations"
+  },
+  "findings/attention-product-precision/DETAILS.md": {
     "g5-036": "g5.random.dense-l2",
     "g5-038": "g5.pv.l2",
     "g5-037": "g5.pv.scale-64-l2",
@@ -38,13 +41,5 @@
     "g5-029": "g5.speed.kv-unrolled-vs-dense.resident",
     "g5-034": "g5.transfer-ms-span",
     "g5-035": "g5.timed-operations"
-  },
-  "findings/README.md": {
-    "g5-001": "g5.random.dense-l2",
-    "g5-003": "g5.pv.l2",
-    "g5-002": "g5.pv.scale-64-l2"
-  },
-  "findings/attention-product-precision/METHOD.md": {
-    "g5-001": "g5.timed-operations"
   }
 }

@@ -207,7 +207,7 @@ def generate(repo: Path, out: Path) -> list[dict]:
     (out / 'dot-outside-bracket.svg').write_text(content, encoding='utf-8')
     metadata.append({'filename': 'dot-outside-bracket.svg', 'title': title,
                      'description': description,
-                     'sources': [source, 'findings/fp16-dot-residual/README.md'],
+                     'sources': [source, 'findings/fp16-dot-residual/DETAILS.md'],
                      'semantic_checks': [
                          'Exact value lies strictly between two binary16 values',
                          'The model prediction is the correctly rounded one',

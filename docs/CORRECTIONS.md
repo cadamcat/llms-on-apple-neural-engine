@@ -2,6 +2,13 @@
 
 Statements that were changed after publication, dated, and runs whose record is incomplete. A correction to one finding also stays on its page.
 
+- **(2027-01-01) Blocked attention was described as the more accurate form at long contexts.** That came
+  from random inputs. With queries, keys and values of a real model it is the least accurate of the three
+  forms. The [export-form finding](../findings/ane-export-layout/) says so beside the old numbers.
+- **(2027-01-01) The 4-bit formula applied the scale before the sum.** It missed 1,210 FP16 outputs, 13 of them
+  also after the last rounding. ANE applies the scale after the sum, and with that order the
+  [formula](../findings/execution-model/) gives every recorded output. The [dot product](../findings/fp16-dot-residual/DETAILS.md)
+  published as unexplained follows from it.
 - **(2026-12-22) The ANE rates for Qwen3-4B describe an older export.** Its MLP placed the
   tokens of a call on the batch axis, and its attention form is slower at long contexts than
   two alternatives. The [export-form finding](../findings/ane-export-layout/) measures the parts; the

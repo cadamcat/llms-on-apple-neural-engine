@@ -105,6 +105,14 @@ def check_localization(data):
     steps = (low - actual) / ulp
     assert abs(steps - round(steps)) < 1e-9 and round(steps) == 1
 
+    # What does give the recorded value: sum code x input, round, then apply the scale and round again.
+    weights = [Fraction(t['decoded_weight']) for t in terms]
+    scale = min(abs(w) for w in weights if w)
+    codes = [w / scale for w in weights]
+    assert all(c.denominator == 1 and -8 <= c <= 7 for c in codes), 'the weights are not 4-bit codes times one scale'
+    summed = sum(c * Fraction(t['input']) for c, t in zip(codes, terms, strict=True))
+    assert fp16_rza(Fraction(fp16_rza(summed)) * scale) == actual, 'scale-last does not give the ANE value'
+
     # Every level of the bisection: the parent equals a ties-away add of its children.
     assert len(data['bisection']) == 7
     for row in data['bisection']:
@@ -130,7 +138,7 @@ def check_localization(data):
     print(f'  correctly rounded (either tie rule):    {prediction!r}')
     print(f'  what the ANE returned:                  {actual!r}  '
           f'({round(steps)} ULP beyond the lower one)')
-    print('  no rounding rule on a correct dot product can return that value')
+    print('  no single rounding of the exact dot product can return that value;\n  summing the 4-bit codes, rounding, then applying the scale does')
     return len(terms)
 
 

@@ -1,6 +1,6 @@
 # Findings
 
-Each page covers one result: what happened, how to check it, and what is still a guess. Everything was measured on one M5 Pro. [SCOPE.md](../docs/SCOPE.md) says what the numbers can and cannot tell you. For things that do work, see [workarounds](../workarounds/).
+Each page covers one result: what happened, how to check it, and what is still a guess. Nearly everything was measured on one M5 Pro; an M1 Pro checked the arithmetic and the layouts. [SCOPE.md](../docs/SCOPE.md) says what the numbers can and cannot tell you. For things that do work, see [workarounds](../workarounds/).
 
 ## ANE or GPU?
 
@@ -38,11 +38,9 @@ Each page covers one result: what happened, how to check it, and what is still a
 
 ## Arithmetic and precision
 
-**[A formula that predicts ANE's 4-bit gate outputs almost exactly](execution-model/)** — It was right for all but 13 of 7,163,904 final outputs from two real models.
+**[ANE rounds every product in a matrix multiply, and attention over long prompts loses the small ones](ane-product-rounding/)** — A rule written down in advance gives ANE's outputs bit for bit on an M5 Pro and an M1 Pro. Attention with real inputs came out <!-- claim:rounding.error.base@rounding-001 -->4–13%<!-- /claim --> off. Scaling the values by 64 brings that to <!-- claim:rounding.error.v64@rounding-002 -->0.6%<!-- /claim --> or less, at almost no cost in speed.
 
-**[One ANE dot product that correct rounding cannot explain](fp16-dot-residual/)** — One of those 13 comes down to 32 numbers that you can check without a device.
-
-**[Attention over 4,096 keys is about 5% off](attention-product-precision/)** — The error was <!-- claim:g5.random.dense-l2@g5-001 -->5.22–5.42%<!-- /claim -->, and comes from multiplying the probabilities by the values. In a test of that step alone, scaling by 64 cut it from <!-- claim:g5.pv.l2@g5-003 -->3.95%<!-- /claim --> to <!-- claim:g5.pv.scale-64-l2@g5-002 -->0.060%<!-- /claim -->.
+**[A formula that predicts ANE's 4-bit gate outputs exactly](execution-model/)** — ANE adds up the integer codes first and applies the scale last. That gives all 7,163,904 recorded outputs from two real models. Our first version had the order reversed and missed 13 final outputs.
 
 ## Memory and disk
 
@@ -68,9 +66,8 @@ Each page covers one result: what happened, how to check it, and what is still a
 | [8-bit activations](quantized-speedup-conditions/) | Synthetic chains, one real MLP and one real projection. The causes were not separated | Yes, from per-call times |
 | [Core ML and Core AI](coreml-coreai-same-codes/) | One 4-bit format in Core ML. Where its time goes is unknown | Yes; a rerun needs the checkpoint |
 | [Direct INT4](coreml-direct-int4/) | Two palette forms and direct INT4. One comparison spans two test sessions | Yes; a rerun needs the checkpoint |
-| [Arithmetic formula](execution-model/) | Two real models. 13 final outputs differ, and more before the last rounding | Yes, for the counts; the full outputs are not published |
-| [Unexplained dot product](fp16-dot-residual/) | Traced to one dot product. The cause is unknown | Yes, from 32 published numbers |
-| [Attention precision](attention-product-precision/) | Traced to one multiply, with synthetic inputs only | Yes, for the times; the errors are published as single values |
+| [Rounding of products](ane-product-rounding/) | Predicted in advance, on two Macs, in Core AI and Core ML. Its effect on a complete model is simulated | Yes, from published inputs and outputs; a rerun needs no model |
+| [4-bit formula](execution-model/) | Two real models, every recorded output. One kind of graph, on one Mac | Yes, for the counts; the full outputs are not published |
 | [Memory growth from Python](iosurface-per-call-growth/) | Measured from Python. The cause is unknown, and long Swift runs were not tested | Yes, for the ratios and sizes |
 | [Compiler service and disk space](ane-compiler-service-disk/) | One machine and one macOS build. There is no small reproduction yet | Yes, for the sizes and free space |
 
@@ -79,6 +76,6 @@ Each page covers one result: what happened, how to check it, and what is still a
 - **The limits of the hardware.** The numbers describe particular programs. The Python, Swift and complete-model tests use different code and graphs, so do not compare across them to judge the chip.
 - **What runs inside ANE.** We did not establish that it computes in physical INT8, or that every operation of a graph runs there.
 - **Text quality.** It was not evaluated for a complete model.
-- **Other chips and versions.** Nothing here was repeated on another chip.
+- **Other chips and versions.** An M1 Pro repeated the rounding, multiply and layout tests. Nothing else was repeated on another chip.
 
 Some tables include variants that failed their accuracy checks. A time in a table does not mean the output was right.

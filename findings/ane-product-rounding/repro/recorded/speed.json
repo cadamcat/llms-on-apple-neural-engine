@@ -1,0 +1,3601 @@
+{
+  "runs": [
+    {
+      "machine": "m5",
+      "name": "speed-1",
+      "discard_s": 1.0,
+      "block_s": 2.0,
+      "arms": {
+        "speed-c4352-q8-channel-base": {
+          "calls": 20,
+          "ane_requests": 20,
+          "repeat_identical": true
+        },
+        "speed-c4352-q8-channel-p64": {
+          "calls": 20,
+          "ane_requests": 20,
+          "repeat_identical": true
+        },
+        "speed-c4352-q8-channel-v64": {
+          "calls": 20,
+          "ane_requests": 20,
+          "repeat_identical": true
+        },
+        "speed-c4352-q8-row-base": {
+          "calls": 20,
+          "ane_requests": 20,
+          "repeat_identical": true
+        },
+        "speed-c4352-q8-row-p64": {
+          "calls": 20,
+          "ane_requests": 20,
+          "repeat_identical": true
+        },
+        "speed-c4352-q8-row-v64": {
+          "calls": 20,
+          "ane_requests": 20,
+          "repeat_identical": true
+        },
+        "speed-c4352-q8-blocked-base": {
+          "calls": 20,
+          "ane_requests": 20,
+          "repeat_identical": true
+        },
+        "speed-c4352-q8-blocked-p64": {
+          "calls": 20,
+          "ane_requests": 20,
+          "repeat_identical": true
+        },
+        "speed-c4352-q8-blocked-v64": {
+          "calls": 20,
+          "ane_requests": 20,
+          "repeat_identical": true
+        },
+        "speed-c4352-q64-channel-base": {
+          "calls": 20,
+          "ane_requests": 20,
+          "repeat_identical": true
+        },
+        "speed-c4352-q64-channel-p64": {
+          "calls": 20,
+          "ane_requests": 20,
+          "repeat_identical": true
+        },
+        "speed-c4352-q64-channel-v64": {
+          "calls": 20,
+          "ane_requests": 20,
+          "repeat_identical": true
+        },
+        "speed-c4352-q64-row-base": {
+          "calls": 20,
+          "ane_requests": 20,
+          "repeat_identical": true
+        },
+        "speed-c4352-q64-row-p64": {
+          "calls": 20,
+          "ane_requests": 20,
+          "repeat_identical": true
+        },
+        "speed-c4352-q64-row-v64": {
+          "calls": 20,
+          "ane_requests": 20,
+          "repeat_identical": true
+        },
+        "speed-c4352-q64-blocked-base": {
+          "calls": 20,
+          "ane_requests": 20,
+          "repeat_identical": true
+        },
+        "speed-c4352-q64-blocked-p64": {
+          "calls": 20,
+          "ane_requests": 20,
+          "repeat_identical": true
+        },
+        "speed-c4352-q64-blocked-v64": {
+          "calls": 20,
+          "ane_requests": 20,
+          "repeat_identical": true
+        },
+        "speed-c16640-q8-channel-base": {
+          "calls": 20,
+          "ane_requests": 20,
+          "repeat_identical": true
+        },
+        "speed-c16640-q8-channel-p64": {
+          "calls": 20,
+          "ane_requests": 20,
+          "repeat_identical": true
+        },
+        "speed-c16640-q8-channel-v64": {
+          "calls": 20,
+          "ane_requests": 20,
+          "repeat_identical": true
+        },
+        "speed-c16640-q8-row-base": {
+          "calls": 20,
+          "ane_requests": 20,
+          "repeat_identical": true
+        },
+        "speed-c16640-q8-row-p64": {
+          "calls": 20,
+          "ane_requests": 20,
+          "repeat_identical": true
+        },
+        "speed-c16640-q8-row-v64": {
+          "calls": 20,
+          "ane_requests": 20,
+          "repeat_identical": true
+        },
+        "speed-c16640-q8-blocked-base": {
+          "calls": 20,
+          "ane_requests": 20,
+          "repeat_identical": true
+        },
+        "speed-c16640-q8-blocked-v64": {
+          "calls": 20,
+          "ane_requests": 20,
+          "repeat_identical": true
+        },
+        "speed-c16640-q64-channel-base": {
+          "calls": 20,
+          "ane_requests": 20,
+          "repeat_identical": true
+        },
+        "speed-c16640-q64-channel-p64": {
+          "calls": 20,
+          "ane_requests": 20,
+          "repeat_identical": true
+        },
+        "speed-c16640-q64-channel-v64": {
+          "calls": 20,
+          "ane_requests": 20,
+          "repeat_identical": true
+        },
+        "speed-c16640-q64-row-base": {
+          "calls": 20,
+          "ane_requests": 20,
+          "repeat_identical": true
+        },
+        "speed-c16640-q64-row-p64": {
+          "calls": 20,
+          "ane_requests": 20,
+          "repeat_identical": true
+        },
+        "speed-c16640-q64-row-v64": {
+          "calls": 20,
+          "ane_requests": 20,
+          "repeat_identical": true
+        },
+        "speed-c16640-q64-blocked-base": {
+          "calls": 20,
+          "ane_requests": 20,
+          "repeat_identical": true
+        },
+        "speed-c16640-q64-blocked-v64": {
+          "calls": 20,
+          "ane_requests": 20,
+          "repeat_identical": true
+        }
+      },
+      "schedule": [
+        "speed-c4352-q8-channel-base",
+        "speed-c4352-q8-channel-p64",
+        "speed-c4352-q8-channel-v64",
+        "speed-c4352-q8-channel-v64",
+        "speed-c4352-q8-channel-p64",
+        "speed-c4352-q8-channel-base",
+        "speed-c4352-q8-row-base",
+        "speed-c4352-q8-row-p64",
+        "speed-c4352-q8-row-v64",
+        "speed-c4352-q8-row-v64",
+        "speed-c4352-q8-row-p64",
+        "speed-c4352-q8-row-base",
+        "speed-c4352-q8-blocked-base",
+        "speed-c4352-q8-blocked-p64",
+        "speed-c4352-q8-blocked-v64",
+        "speed-c4352-q8-blocked-v64",
+        "speed-c4352-q8-blocked-p64",
+        "speed-c4352-q8-blocked-base",
+        "speed-c4352-q64-channel-base",
+        "speed-c4352-q64-channel-p64",
+        "speed-c4352-q64-channel-v64",
+        "speed-c4352-q64-channel-v64",
+        "speed-c4352-q64-channel-p64",
+        "speed-c4352-q64-channel-base",
+        "speed-c4352-q64-row-base",
+        "speed-c4352-q64-row-p64",
+        "speed-c4352-q64-row-v64",
+        "speed-c4352-q64-row-v64",
+        "speed-c4352-q64-row-p64",
+        "speed-c4352-q64-row-base",
+        "speed-c4352-q64-blocked-base",
+        "speed-c4352-q64-blocked-p64",
+        "speed-c4352-q64-blocked-v64",
+        "speed-c4352-q64-blocked-v64",
+        "speed-c4352-q64-blocked-p64",
+        "speed-c4352-q64-blocked-base",
+        "speed-c16640-q8-channel-base",
+        "speed-c16640-q8-channel-p64",
+        "speed-c16640-q8-channel-v64",
+        "speed-c16640-q8-channel-v64",
+        "speed-c16640-q8-channel-p64",
+        "speed-c16640-q8-channel-base",
+        "speed-c16640-q8-row-base",
+        "speed-c16640-q8-row-p64",
+        "speed-c16640-q8-row-v64",
+        "speed-c16640-q8-row-v64",
+        "speed-c16640-q8-row-p64",
+        "speed-c16640-q8-row-base",
+        "speed-c16640-q8-blocked-base",
+        "speed-c16640-q8-blocked-v64",
+        "speed-c16640-q8-blocked-v64",
+        "speed-c16640-q8-blocked-base",
+        "speed-c16640-q64-channel-base",
+        "speed-c16640-q64-channel-p64",
+        "speed-c16640-q64-channel-v64",
+        "speed-c16640-q64-channel-v64",
+        "speed-c16640-q64-channel-p64",
+        "speed-c16640-q64-channel-base",
+        "speed-c16640-q64-row-base",
+        "speed-c16640-q64-row-p64",
+        "speed-c16640-q64-row-v64",
+        "speed-c16640-q64-row-v64",
+        "speed-c16640-q64-row-p64",
+        "speed-c16640-q64-row-base",
+        "speed-c16640-q64-blocked-base",
+        "speed-c16640-q64-blocked-v64",
+        "speed-c16640-q64-blocked-v64",
+        "speed-c16640-q64-blocked-base",
+        "speed-c16640-q64-blocked-v64",
+        "speed-c16640-q64-blocked-base",
+        "speed-c16640-q64-blocked-base",
+        "speed-c16640-q64-blocked-v64",
+        "speed-c16640-q64-row-v64",
+        "speed-c16640-q64-row-p64",
+        "speed-c16640-q64-row-base",
+        "speed-c16640-q64-row-base",
+        "speed-c16640-q64-row-p64",
+        "speed-c16640-q64-row-v64",
+        "speed-c16640-q64-channel-v64",
+        "speed-c16640-q64-channel-p64",
+        "speed-c16640-q64-channel-base",
+        "speed-c16640-q64-channel-base",
+        "speed-c16640-q64-channel-p64",
+        "speed-c16640-q64-channel-v64",
+        "speed-c16640-q8-blocked-v64",
+        "speed-c16640-q8-blocked-base",
+        "speed-c16640-q8-blocked-base",
+        "speed-c16640-q8-blocked-v64",
+        "speed-c16640-q8-row-v64",
+        "speed-c16640-q8-row-p64",
+        "speed-c16640-q8-row-base",
+        "speed-c16640-q8-row-base",
+        "speed-c16640-q8-row-p64",
+        "speed-c16640-q8-row-v64",
+        "speed-c16640-q8-channel-v64",
+        "speed-c16640-q8-channel-p64",
+        "speed-c16640-q8-channel-base",
+        "speed-c16640-q8-channel-base",
+        "speed-c16640-q8-channel-p64",
+        "speed-c16640-q8-channel-v64",
+        "speed-c4352-q64-blocked-v64",
+        "speed-c4352-q64-blocked-p64",
+        "speed-c4352-q64-blocked-base",
+        "speed-c4352-q64-blocked-base",
+        "speed-c4352-q64-blocked-p64",
+        "speed-c4352-q64-blocked-v64",
+        "speed-c4352-q64-row-v64",
+        "speed-c4352-q64-row-p64",
+        "speed-c4352-q64-row-base",
+        "speed-c4352-q64-row-base",
+        "speed-c4352-q64-row-p64",
+        "speed-c4352-q64-row-v64",
+        "speed-c4352-q64-channel-v64",
+        "speed-c4352-q64-channel-p64",
+        "speed-c4352-q64-channel-base",
+        "speed-c4352-q64-channel-base",
+        "speed-c4352-q64-channel-p64",
+        "speed-c4352-q64-channel-v64",
+        "speed-c4352-q8-blocked-v64",
+        "speed-c4352-q8-blocked-p64",
+        "speed-c4352-q8-blocked-base",
+        "speed-c4352-q8-blocked-base",
+        "speed-c4352-q8-blocked-p64",
+        "speed-c4352-q8-blocked-v64",
+        "speed-c4352-q8-row-v64",
+        "speed-c4352-q8-row-p64",
+        "speed-c4352-q8-row-base",
+        "speed-c4352-q8-row-base",
+        "speed-c4352-q8-row-p64",
+        "speed-c4352-q8-row-v64",
+        "speed-c4352-q8-channel-v64",
+        "speed-c4352-q8-channel-p64",
+        "speed-c4352-q8-channel-base",
+        "speed-c4352-q8-channel-base",
+        "speed-c4352-q8-channel-p64",
+        "speed-c4352-q8-channel-v64",
+        "speed-c4352-q8-channel-base",
+        "speed-c4352-q8-channel-p64",
+        "speed-c4352-q8-channel-v64",
+        "speed-c4352-q8-channel-v64",
+        "speed-c4352-q8-channel-p64",
+        "speed-c4352-q8-channel-base",
+        "speed-c4352-q8-row-base",
+        "speed-c4352-q8-row-p64",
+        "speed-c4352-q8-row-v64",
+        "speed-c4352-q8-row-v64",
+        "speed-c4352-q8-row-p64",
+        "speed-c4352-q8-row-base",
+        "speed-c4352-q8-blocked-base",
+        "speed-c4352-q8-blocked-p64",
+        "speed-c4352-q8-blocked-v64",
+        "speed-c4352-q8-blocked-v64",
+        "speed-c4352-q8-blocked-p64",
+        "speed-c4352-q8-blocked-base",
+        "speed-c4352-q64-channel-base",
+        "speed-c4352-q64-channel-p64",
+        "speed-c4352-q64-channel-v64",
+        "speed-c4352-q64-channel-v64",
+        "speed-c4352-q64-channel-p64",
+        "speed-c4352-q64-channel-base",
+        "speed-c4352-q64-row-base",
+        "speed-c4352-q64-row-p64",
+        "speed-c4352-q64-row-v64",
+        "speed-c4352-q64-row-v64",
+        "speed-c4352-q64-row-p64",
+        "speed-c4352-q64-row-base",
+        "speed-c4352-q64-blocked-base",
+        "speed-c4352-q64-blocked-p64",
+        "speed-c4352-q64-blocked-v64",
+        "speed-c4352-q64-blocked-v64",
+        "speed-c4352-q64-blocked-p64",
+        "speed-c4352-q64-blocked-base",
+        "speed-c16640-q8-channel-base",
+        "speed-c16640-q8-channel-p64",
+        "speed-c16640-q8-channel-v64",
+        "speed-c16640-q8-channel-v64",
+        "speed-c16640-q8-channel-p64",
+        "speed-c16640-q8-channel-base",
+        "speed-c16640-q8-row-base",
+        "speed-c16640-q8-row-p64",
+        "speed-c16640-q8-row-v64",
+        "speed-c16640-q8-row-v64",
+        "speed-c16640-q8-row-p64",
+        "speed-c16640-q8-row-base",
+        "speed-c16640-q8-blocked-base",
+        "speed-c16640-q8-blocked-v64",
+        "speed-c16640-q8-blocked-v64",
+        "speed-c16640-q8-blocked-base",
+        "speed-c16640-q64-channel-base",
+        "speed-c16640-q64-channel-p64",
+        "speed-c16640-q64-channel-v64",
+        "speed-c16640-q64-channel-v64",
+        "speed-c16640-q64-channel-p64",
+        "speed-c16640-q64-channel-base",
+        "speed-c16640-q64-row-base",
+        "speed-c16640-q64-row-p64",
+        "speed-c16640-q64-row-v64",
+        "speed-c16640-q64-row-v64",
+        "speed-c16640-q64-row-p64",
+        "speed-c16640-q64-row-base",
+        "speed-c16640-q64-blocked-base",
+        "speed-c16640-q64-blocked-v64",
+        "speed-c16640-q64-blocked-v64",
+        "speed-c16640-q64-blocked-base"
+      ],
+      "blocks": [
+        {
+          "arm": "speed-c4352-q8-channel-base",
+          "start_ns": 2684937309951541,
+          "end_ns": 2684939311244041,
+          "calls": 1480
+        },
+        {
+          "arm": "speed-c4352-q8-channel-p64",
+          "start_ns": 2684940312582125,
+          "end_ns": 2684942313768583,
+          "calls": 1340
+        },
+        {
+          "arm": "speed-c4352-q8-channel-v64",
+          "start_ns": 2684943315021000,
+          "end_ns": 2684945315813500,
+          "calls": 1469
+        },
+        {
+          "arm": "speed-c4352-q8-channel-v64",
+          "start_ns": 2684946316201083,
+          "end_ns": 2684948316481083,
+          "calls": 1399
+        },
+        {
+          "arm": "speed-c4352-q8-channel-p64",
+          "start_ns": 2684949316573416,
+          "end_ns": 2684951317817333,
+          "calls": 1355
+        },
+        {
+          "arm": "speed-c4352-q8-channel-base",
+          "start_ns": 2684952318708625,
+          "end_ns": 2684954319545666,
+          "calls": 1480
+        },
+        {
+          "arm": "speed-c4352-q8-row-base",
+          "start_ns": 2684955320381208,
+          "end_ns": 2684957320989958,
+          "calls": 2039
+        },
+        {
+          "arm": "speed-c4352-q8-row-p64",
+          "start_ns": 2684958321711583,
+          "end_ns": 2684960321743500,
+          "calls": 1955
+        },
+        {
+          "arm": "speed-c4352-q8-row-v64",
+          "start_ns": 2684961322496583,
+          "end_ns": 2684963323089208,
+          "calls": 1934
+        },
+        {
+          "arm": "speed-c4352-q8-row-v64",
+          "start_ns": 2684964323266583,
+          "end_ns": 2684966323485375,
+          "calls": 1975
+        },
+        {
+          "arm": "speed-c4352-q8-row-p64",
+          "start_ns": 2684967324402000,
+          "end_ns": 2684969325234791,
+          "calls": 2043
+        },
+        {
+          "arm": "speed-c4352-q8-row-base",
+          "start_ns": 2684970325420416,
+          "end_ns": 2684972325642041,
+          "calls": 1916
+        },
+        {
+          "arm": "speed-c4352-q8-blocked-base",
+          "start_ns": 2684973326416041,
+          "end_ns": 2684975326890166,
+          "calls": 1922
+        },
+        {
+          "arm": "speed-c4352-q8-blocked-p64",
+          "start_ns": 2684976327148833,
+          "end_ns": 2684978327756166,
+          "calls": 2133
+        },
+        {
+          "arm": "speed-c4352-q8-blocked-v64",
+          "start_ns": 2684979328804291,
+          "end_ns": 2684981329466458,
+          "calls": 1972
+        },
+        {
+          "arm": "speed-c4352-q8-blocked-v64",
+          "start_ns": 2684982330214375,
+          "end_ns": 2684984330463208,
+          "calls": 1860
+        },
+        {
+          "arm": "speed-c4352-q8-blocked-p64",
+          "start_ns": 2684985331101750,
+          "end_ns": 2684987331924541,
+          "calls": 2161
+        },
+        {
+          "arm": "speed-c4352-q8-blocked-base",
+          "start_ns": 2684988332507125,
+          "end_ns": 2684990333186500,
+          "calls": 1937
+        },
+        {
+          "arm": "speed-c4352-q64-channel-base",
+          "start_ns": 2684991334990333,
+          "end_ns": 2684993335194125,
+          "calls": 1041
+        },
+        {
+          "arm": "speed-c4352-q64-channel-p64",
+          "start_ns": 2684994335499791,
+          "end_ns": 2684996337177250,
+          "calls": 885
+        },
+        {
+          "arm": "speed-c4352-q64-channel-v64",
+          "start_ns": 2684997338815791,
+          "end_ns": 2684999340423333,
+          "calls": 1043
+        },
+        {
+          "arm": "speed-c4352-q64-channel-v64",
+          "start_ns": 2685000340658583,
+          "end_ns": 2685002341976166,
+          "calls": 1037
+        },
+        {
+          "arm": "speed-c4352-q64-channel-p64",
+          "start_ns": 2685003343725958,
+          "end_ns": 2685005345656291,
+          "calls": 881
+        },
+        {
+          "arm": "speed-c4352-q64-channel-base",
+          "start_ns": 2685006346167583,
+          "end_ns": 2685008347893541,
+          "calls": 1049
+        },
+        {
+          "arm": "speed-c4352-q64-row-base",
+          "start_ns": 2685009349216416,
+          "end_ns": 2685011350194791,
+          "calls": 772
+        },
+        {
+          "arm": "speed-c4352-q64-row-p64",
+          "start_ns": 2685012351820375,
+          "end_ns": 2685014353462125,
+          "calls": 780
+        },
+        {
+          "arm": "speed-c4352-q64-row-v64",
+          "start_ns": 2685015356089000,
+          "end_ns": 2685017357260458,
+          "calls": 767
+        },
+        {
+          "arm": "speed-c4352-q64-row-v64",
+          "start_ns": 2685018359767500,
+          "end_ns": 2685020361689541,
+          "calls": 769
+        },
+        {
+          "arm": "speed-c4352-q64-row-p64",
+          "start_ns": 2685021363229041,
+          "end_ns": 2685023363538291,
+          "calls": 781
+        },
+        {
+          "arm": "speed-c4352-q64-row-base",
+          "start_ns": 2685024364696166,
+          "end_ns": 2685026366524583,
+          "calls": 776
+        },
+        {
+          "arm": "speed-c4352-q64-blocked-base",
+          "start_ns": 2685027367638833,
+          "end_ns": 2685029368891166,
+          "calls": 749
+        },
+        {
+          "arm": "speed-c4352-q64-blocked-p64",
+          "start_ns": 2685030370884583,
+          "end_ns": 2685032373334833,
+          "calls": 766
+        },
+        {
+          "arm": "speed-c4352-q64-blocked-v64",
+          "start_ns": 2685033375090833,
+          "end_ns": 2685035376134041,
+          "calls": 752
+        },
+        {
+          "arm": "speed-c4352-q64-blocked-v64",
+          "start_ns": 2685036378700916,
+          "end_ns": 2685038379903125,
+          "calls": 752
+        },
+        {
+          "arm": "speed-c4352-q64-blocked-p64",
+          "start_ns": 2685039382439541,
+          "end_ns": 2685041382503583,
+          "calls": 773
+        },
+        {
+          "arm": "speed-c4352-q64-blocked-base",
+          "start_ns": 2685042382738375,
+          "end_ns": 2685044383319375,
+          "calls": 748
+        },
+        {
+          "arm": "speed-c16640-q8-channel-base",
+          "start_ns": 2685045384992875,
+          "end_ns": 2685047386304583,
+          "calls": 375
+        },
+        {
+          "arm": "speed-c16640-q8-channel-p64",
+          "start_ns": 2685048389774291,
+          "end_ns": 2685050391339666,
+          "calls": 360
+        },
+        {
+          "arm": "speed-c16640-q8-channel-v64",
+          "start_ns": 2685051393038666,
+          "end_ns": 2685053393563166,
+          "calls": 361
+        },
+        {
+          "arm": "speed-c16640-q8-channel-v64",
+          "start_ns": 2685054397884375,
+          "end_ns": 2685056401939000,
+          "calls": 368
+        },
+        {
+          "arm": "speed-c16640-q8-channel-p64",
+          "start_ns": 2685057404672000,
+          "end_ns": 2685059406819750,
+          "calls": 358
+        },
+        {
+          "arm": "speed-c16640-q8-channel-base",
+          "start_ns": 2685060408043416,
+          "end_ns": 2685062410893083,
+          "calls": 377
+        },
+        {
+          "arm": "speed-c16640-q8-row-base",
+          "start_ns": 2685063412986000,
+          "end_ns": 2685065414963041,
+          "calls": 699
+        },
+        {
+          "arm": "speed-c16640-q8-row-p64",
+          "start_ns": 2685066415439916,
+          "end_ns": 2685068417509791,
+          "calls": 698
+        },
+        {
+          "arm": "speed-c16640-q8-row-v64",
+          "start_ns": 2685069419758416,
+          "end_ns": 2685071422259083,
+          "calls": 695
+        },
+        {
+          "arm": "speed-c16640-q8-row-v64",
+          "start_ns": 2685072422381833,
+          "end_ns": 2685074424494666,
+          "calls": 696
+        },
+        {
+          "arm": "speed-c16640-q8-row-p64",
+          "start_ns": 2685075427228750,
+          "end_ns": 2685077428584416,
+          "calls": 696
+        },
+        {
+          "arm": "speed-c16640-q8-row-base",
+          "start_ns": 2685078429394208,
+          "end_ns": 2685080432078250,
+          "calls": 696
+        },
+        {
+          "arm": "speed-c16640-q8-blocked-base",
+          "start_ns": 2685081434242958,
+          "end_ns": 2685083435391541,
+          "calls": 785
+        },
+        {
+          "arm": "speed-c16640-q8-blocked-v64",
+          "start_ns": 2685084437886750,
+          "end_ns": 2685086440214125,
+          "calls": 766
+        },
+        {
+          "arm": "speed-c16640-q8-blocked-v64",
+          "start_ns": 2685087441657000,
+          "end_ns": 2685089442985250,
+          "calls": 778
+        },
+        {
+          "arm": "speed-c16640-q8-blocked-base",
+          "start_ns": 2685090443043625,
+          "end_ns": 2685092444832500,
+          "calls": 775
+        },
+        {
+          "arm": "speed-c16640-q64-channel-base",
+          "start_ns": 2685093453615000,
+          "end_ns": 2685095453732583,
+          "calls": 129
+        },
+        {
+          "arm": "speed-c16640-q64-channel-p64",
+          "start_ns": 2685096467334791,
+          "end_ns": 2685098485289375,
+          "calls": 112
+        },
+        {
+          "arm": "speed-c16640-q64-channel-v64",
+          "start_ns": 2685099496729833,
+          "end_ns": 2685101498717375,
+          "calls": 132
+        },
+        {
+          "arm": "speed-c16640-q64-channel-v64",
+          "start_ns": 2685102500857083,
+          "end_ns": 2685104502566666,
+          "calls": 132
+        },
+        {
+          "arm": "speed-c16640-q64-channel-p64",
+          "start_ns": 2685105512048958,
+          "end_ns": 2685107527006208,
+          "calls": 112
+        },
+        {
+          "arm": "speed-c16640-q64-channel-base",
+          "start_ns": 2685108536331250,
+          "end_ns": 2685110550453541,
+          "calls": 131
+        },
+        {
+          "arm": "speed-c16640-q64-row-base",
+          "start_ns": 2685111558519208,
+          "end_ns": 2685113568297291,
+          "calls": 152
+        },
+        {
+          "arm": "speed-c16640-q64-row-p64",
+          "start_ns": 2685114573002041,
+          "end_ns": 2685116575715416,
+          "calls": 148
+        },
+        {
+          "arm": "speed-c16640-q64-row-v64",
+          "start_ns": 2685117578799541,
+          "end_ns": 2685119584611083,
+          "calls": 148
+        },
+        {
+          "arm": "speed-c16640-q64-row-v64",
+          "start_ns": 2685120587744625,
+          "end_ns": 2685122596740083,
+          "calls": 148
+        },
+        {
+          "arm": "speed-c16640-q64-row-p64",
+          "start_ns": 2685123609348291,
+          "end_ns": 2685125618912875,
+          "calls": 149
+        },
+        {
+          "arm": "speed-c16640-q64-row-base",
+          "start_ns": 2685126624634000,
+          "end_ns": 2685128633746833,
+          "calls": 148
+        },
+        {
+          "arm": "speed-c16640-q64-blocked-base",
+          "start_ns": 2685129638377333,
+          "end_ns": 2685131647064791,
+          "calls": 207
+        },
+        {
+          "arm": "speed-c16640-q64-blocked-v64",
+          "start_ns": 2685132655372375,
+          "end_ns": 2685134656743250,
+          "calls": 205
+        },
+        {
+          "arm": "speed-c16640-q64-blocked-v64",
+          "start_ns": 2685135662712666,
+          "end_ns": 2685137669600291,
+          "calls": 203
+        },
+        {
+          "arm": "speed-c16640-q64-blocked-base",
+          "start_ns": 2685138674990833,
+          "end_ns": 2685140679462875,
+          "calls": 205
+        },
+        {
+          "arm": "speed-c16640-q64-blocked-v64",
+          "start_ns": 2685141685050416,
+          "end_ns": 2685143688230208,
+          "calls": 203
+        },
+        {
+          "arm": "speed-c16640-q64-blocked-base",
+          "start_ns": 2685144695114791,
+          "end_ns": 2685146704186291,
+          "calls": 207
+        },
+        {
+          "arm": "speed-c16640-q64-blocked-base",
+          "start_ns": 2685147705718541,
+          "end_ns": 2685149708258666,
+          "calls": 205
+        },
+        {
+          "arm": "speed-c16640-q64-blocked-v64",
+          "start_ns": 2685150713219958,
+          "end_ns": 2685152721880375,
+          "calls": 204
+        },
+        {
+          "arm": "speed-c16640-q64-row-v64",
+          "start_ns": 2685153724082916,
+          "end_ns": 2685155726802958,
+          "calls": 148
+        },
+        {
+          "arm": "speed-c16640-q64-row-p64",
+          "start_ns": 2685156730165791,
+          "end_ns": 2685158737802750,
+          "calls": 152
+        },
+        {
+          "arm": "speed-c16640-q64-row-base",
+          "start_ns": 2685159746990291,
+          "end_ns": 2685161758165625,
+          "calls": 152
+        },
+        {
+          "arm": "speed-c16640-q64-row-base",
+          "start_ns": 2685162764640041,
+          "end_ns": 2685164776908166,
+          "calls": 152
+        },
+        {
+          "arm": "speed-c16640-q64-row-p64",
+          "start_ns": 2685165781575916,
+          "end_ns": 2685167785526583,
+          "calls": 150
+        },
+        {
+          "arm": "speed-c16640-q64-row-v64",
+          "start_ns": 2685168788344625,
+          "end_ns": 2685170796827000,
+          "calls": 148
+        },
+        {
+          "arm": "speed-c16640-q64-channel-v64",
+          "start_ns": 2685171805132541,
+          "end_ns": 2685173813880208,
+          "calls": 133
+        },
+        {
+          "arm": "speed-c16640-q64-channel-p64",
+          "start_ns": 2685174829818708,
+          "end_ns": 2685176846614416,
+          "calls": 109
+        },
+        {
+          "arm": "speed-c16640-q64-channel-base",
+          "start_ns": 2685177860242625,
+          "end_ns": 2685179865540458,
+          "calls": 129
+        },
+        {
+          "arm": "speed-c16640-q64-channel-base",
+          "start_ns": 2685180867574500,
+          "end_ns": 2685182880063833,
+          "calls": 131
+        },
+        {
+          "arm": "speed-c16640-q64-channel-p64",
+          "start_ns": 2685183891252916,
+          "end_ns": 2685185908275166,
+          "calls": 110
+        },
+        {
+          "arm": "speed-c16640-q64-channel-v64",
+          "start_ns": 2685186920037500,
+          "end_ns": 2685188927539333,
+          "calls": 135
+        },
+        {
+          "arm": "speed-c16640-q8-blocked-v64",
+          "start_ns": 2685189929340208,
+          "end_ns": 2685191930533583,
+          "calls": 774
+        },
+        {
+          "arm": "speed-c16640-q8-blocked-base",
+          "start_ns": 2685192931769291,
+          "end_ns": 2685194934426541,
+          "calls": 770
+        },
+        {
+          "arm": "speed-c16640-q8-blocked-base",
+          "start_ns": 2685195936461458,
+          "end_ns": 2685197938929541,
+          "calls": 758
+        },
+        {
+          "arm": "speed-c16640-q8-blocked-v64",
+          "start_ns": 2685198939868125,
+          "end_ns": 2685200940589000,
+          "calls": 768
+        },
+        {
+          "arm": "speed-c16640-q8-row-v64",
+          "start_ns": 2685201941151375,
+          "end_ns": 2685203941615666,
+          "calls": 689
+        },
+        {
+          "arm": "speed-c16640-q8-row-p64",
+          "start_ns": 2685204943135416,
+          "end_ns": 2685206943723583,
+          "calls": 682
+        },
+        {
+          "arm": "speed-c16640-q8-row-base",
+          "start_ns": 2685207945715166,
+          "end_ns": 2685209946051375,
+          "calls": 691
+        },
+        {
+          "arm": "speed-c16640-q8-row-base",
+          "start_ns": 2685210947534833,
+          "end_ns": 2685212949465583,
+          "calls": 697
+        },
+        {
+          "arm": "speed-c16640-q8-row-p64",
+          "start_ns": 2685213950040791,
+          "end_ns": 2685215951411416,
+          "calls": 696
+        },
+        {
+          "arm": "speed-c16640-q8-row-v64",
+          "start_ns": 2685216953137791,
+          "end_ns": 2685218953435250,
+          "calls": 687
+        },
+        {
+          "arm": "speed-c16640-q8-channel-v64",
+          "start_ns": 2685219953721916,
+          "end_ns": 2685221954275875,
+          "calls": 374
+        },
+        {
+          "arm": "speed-c16640-q8-channel-p64",
+          "start_ns": 2685222957700291,
+          "end_ns": 2685224959261083,
+          "calls": 361
+        },
+        {
+          "arm": "speed-c16640-q8-channel-base",
+          "start_ns": 2685225962473125,
+          "end_ns": 2685227965027541,
+          "calls": 378
+        },
+        {
+          "arm": "speed-c16640-q8-channel-base",
+          "start_ns": 2685228968595791,
+          "end_ns": 2685230969386208,
+          "calls": 372
+        },
+        {
+          "arm": "speed-c16640-q8-channel-p64",
+          "start_ns": 2685231969750208,
+          "end_ns": 2685233971880208,
+          "calls": 357
+        },
+        {
+          "arm": "speed-c16640-q8-channel-v64",
+          "start_ns": 2685234976224416,
+          "end_ns": 2685236977340750,
+          "calls": 377
+        },
+        {
+          "arm": "speed-c4352-q64-blocked-v64",
+          "start_ns": 2685237979083708,
+          "end_ns": 2685239980186291,
+          "calls": 755
+        },
+        {
+          "arm": "speed-c4352-q64-blocked-p64",
+          "start_ns": 2685240981071458,
+          "end_ns": 2685242981423208,
+          "calls": 775
+        },
+        {
+          "arm": "speed-c4352-q64-blocked-base",
+          "start_ns": 2685243983271083,
+          "end_ns": 2685245984288541,
+          "calls": 753
+        },
+        {
+          "arm": "speed-c4352-q64-blocked-base",
+          "start_ns": 2685246985814416,
+          "end_ns": 2685248987675000,
+          "calls": 753
+        },
+        {
+          "arm": "speed-c4352-q64-blocked-p64",
+          "start_ns": 2685249989651208,
+          "end_ns": 2685251990009833,
+          "calls": 775
+        },
+        {
+          "arm": "speed-c4352-q64-blocked-v64",
+          "start_ns": 2685252990741791,
+          "end_ns": 2685254992863208,
+          "calls": 755
+        },
+        {
+          "arm": "speed-c4352-q64-row-v64",
+          "start_ns": 2685255994122041,
+          "end_ns": 2685257994133541,
+          "calls": 770
+        },
+        {
+          "arm": "speed-c4352-q64-row-p64",
+          "start_ns": 2685258996393000,
+          "end_ns": 2685260997852000,
+          "calls": 771
+        },
+        {
+          "arm": "speed-c4352-q64-row-base",
+          "start_ns": 2685261999663541,
+          "end_ns": 2685264000113583,
+          "calls": 775
+        },
+        {
+          "arm": "speed-c4352-q64-row-base",
+          "start_ns": 2685265001484083,
+          "end_ns": 2685267003238416,
+          "calls": 775
+        },
+        {
+          "arm": "speed-c4352-q64-row-p64",
+          "start_ns": 2685268003425541,
+          "end_ns": 2685270003440083,
+          "calls": 771
+        },
+        {
+          "arm": "speed-c4352-q64-row-v64",
+          "start_ns": 2685271005341791,
+          "end_ns": 2685273006201291,
+          "calls": 770
+        },
+        {
+          "arm": "speed-c4352-q64-channel-v64",
+          "start_ns": 2685274007207208,
+          "end_ns": 2685276008731750,
+          "calls": 1047
+        },
+        {
+          "arm": "speed-c4352-q64-channel-p64",
+          "start_ns": 2685277009636875,
+          "end_ns": 2685279009898916,
+          "calls": 888
+        },
+        {
+          "arm": "speed-c4352-q64-channel-base",
+          "start_ns": 2685280011666083,
+          "end_ns": 2685282013021625,
+          "calls": 1042
+        },
+        {
+          "arm": "speed-c4352-q64-channel-base",
+          "start_ns": 2685283013405166,
+          "end_ns": 2685285015077750,
+          "calls": 1044
+        },
+        {
+          "arm": "speed-c4352-q64-channel-p64",
+          "start_ns": 2685286016097958,
+          "end_ns": 2685288018252166,
+          "calls": 887
+        },
+        {
+          "arm": "speed-c4352-q64-channel-v64",
+          "start_ns": 2685289018982166,
+          "end_ns": 2685291020494000,
+          "calls": 1049
+        },
+        {
+          "arm": "speed-c4352-q8-blocked-v64",
+          "start_ns": 2685292021313625,
+          "end_ns": 2685294021623041,
+          "calls": 1936
+        },
+        {
+          "arm": "speed-c4352-q8-blocked-p64",
+          "start_ns": 2685295022461458,
+          "end_ns": 2685297022861666,
+          "calls": 2085
+        },
+        {
+          "arm": "speed-c4352-q8-blocked-base",
+          "start_ns": 2685298023735708,
+          "end_ns": 2685300023855625,
+          "calls": 1847
+        },
+        {
+          "arm": "speed-c4352-q8-blocked-base",
+          "start_ns": 2685301024717541,
+          "end_ns": 2685303025690500,
+          "calls": 1841
+        },
+        {
+          "arm": "speed-c4352-q8-blocked-p64",
+          "start_ns": 2685304026429541,
+          "end_ns": 2685306026838333,
+          "calls": 2105
+        },
+        {
+          "arm": "speed-c4352-q8-blocked-v64",
+          "start_ns": 2685307027796416,
+          "end_ns": 2685309028579500,
+          "calls": 1868
+        },
+        {
+          "arm": "speed-c4352-q8-row-v64",
+          "start_ns": 2685310028832250,
+          "end_ns": 2685312029186958,
+          "calls": 1939
+        },
+        {
+          "arm": "speed-c4352-q8-row-p64",
+          "start_ns": 2685313029516416,
+          "end_ns": 2685315029787625,
+          "calls": 2009
+        },
+        {
+          "arm": "speed-c4352-q8-row-base",
+          "start_ns": 2685316030160666,
+          "end_ns": 2685318030774708,
+          "calls": 2023
+        },
+        {
+          "arm": "speed-c4352-q8-row-base",
+          "start_ns": 2685319031269083,
+          "end_ns": 2685321031363791,
+          "calls": 2019
+        },
+        {
+          "arm": "speed-c4352-q8-row-p64",
+          "start_ns": 2685322031826833,
+          "end_ns": 2685324031906750,
+          "calls": 2065
+        },
+        {
+          "arm": "speed-c4352-q8-row-v64",
+          "start_ns": 2685325032829541,
+          "end_ns": 2685327033404375,
+          "calls": 2038
+        },
+        {
+          "arm": "speed-c4352-q8-channel-v64",
+          "start_ns": 2685328034772166,
+          "end_ns": 2685330035812708,
+          "calls": 1456
+        },
+        {
+          "arm": "speed-c4352-q8-channel-p64",
+          "start_ns": 2685331036337666,
+          "end_ns": 2685333037485583,
+          "calls": 1388
+        },
+        {
+          "arm": "speed-c4352-q8-channel-base",
+          "start_ns": 2685334038172500,
+          "end_ns": 2685336038179958,
+          "calls": 1445
+        },
+        {
+          "arm": "speed-c4352-q8-channel-base",
+          "start_ns": 2685337039559875,
+          "end_ns": 2685339039561875,
+          "calls": 1453
+        },
+        {
+          "arm": "speed-c4352-q8-channel-p64",
+          "start_ns": 2685340039785916,
+          "end_ns": 2685342039905416,
+          "calls": 1399
+        },
+        {
+          "arm": "speed-c4352-q8-channel-v64",
+          "start_ns": 2685343041166291,
+          "end_ns": 2685345042493791,
+          "calls": 1446
+        },
+        {
+          "arm": "speed-c4352-q8-channel-base",
+          "start_ns": 2685346043276458,
+          "end_ns": 2685348043594666,
+          "calls": 1454
+        },
+        {
+          "arm": "speed-c4352-q8-channel-p64",
+          "start_ns": 2685349044362250,
+          "end_ns": 2685351045579916,
+          "calls": 1373
+        },
+        {
+          "arm": "speed-c4352-q8-channel-v64",
+          "start_ns": 2685352045876625,
+          "end_ns": 2685354046441000,
+          "calls": 1435
+        },
+        {
+          "arm": "speed-c4352-q8-channel-v64",
+          "start_ns": 2685355047764333,
+          "end_ns": 2685357048368833,
+          "calls": 1455
+        },
+        {
+          "arm": "speed-c4352-q8-channel-p64",
+          "start_ns": 2685358048843333,
+          "end_ns": 2685360049047500,
+          "calls": 1357
+        },
+        {
+          "arm": "speed-c4352-q8-channel-base",
+          "start_ns": 2685361049304083,
+          "end_ns": 2685363049845041,
+          "calls": 1476
+        },
+        {
+          "arm": "speed-c4352-q8-row-base",
+          "start_ns": 2685364050614500,
+          "end_ns": 2685366050763333,
+          "calls": 1968
+        },
+        {
+          "arm": "speed-c4352-q8-row-p64",
+          "start_ns": 2685367051149083,
+          "end_ns": 2685369051723208,
+          "calls": 1919
+        },
+        {
+          "arm": "speed-c4352-q8-row-v64",
+          "start_ns": 2685370051832208,
+          "end_ns": 2685372052643625,
+          "calls": 1916
+        },
+        {
+          "arm": "speed-c4352-q8-row-v64",
+          "start_ns": 2685373053457750,
+          "end_ns": 2685375053805708,
+          "calls": 2014
+        },
+        {
+          "arm": "speed-c4352-q8-row-p64",
+          "start_ns": 2685376054485541,
+          "end_ns": 2685378055027833,
+          "calls": 1890
+        },
+        {
+          "arm": "speed-c4352-q8-row-base",
+          "start_ns": 2685379055494958,
+          "end_ns": 2685381055963083,
+          "calls": 2037
+        },
+        {
+          "arm": "speed-c4352-q8-blocked-base",
+          "start_ns": 2685382056813541,
+          "end_ns": 2685384056921458,
+          "calls": 1938
+        },
+        {
+          "arm": "speed-c4352-q8-blocked-p64",
+          "start_ns": 2685385057616958,
+          "end_ns": 2685387057702666,
+          "calls": 2106
+        },
+        {
+          "arm": "speed-c4352-q8-blocked-v64",
+          "start_ns": 2685388059007291,
+          "end_ns": 2685390059418291,
+          "calls": 1942
+        },
+        {
+          "arm": "speed-c4352-q8-blocked-v64",
+          "start_ns": 2685391060221083,
+          "end_ns": 2685393060511708,
+          "calls": 1939
+        },
+        {
+          "arm": "speed-c4352-q8-blocked-p64",
+          "start_ns": 2685394060913500,
+          "end_ns": 2685396061373291,
+          "calls": 2098
+        },
+        {
+          "arm": "speed-c4352-q8-blocked-base",
+          "start_ns": 2685397061888041,
+          "end_ns": 2685399062466166,
+          "calls": 1983
+        },
+        {
+          "arm": "speed-c4352-q64-channel-base",
+          "start_ns": 2685400064026000,
+          "end_ns": 2685402065909583,
+          "calls": 1047
+        },
+        {
+          "arm": "speed-c4352-q64-channel-p64",
+          "start_ns": 2685403068013500,
+          "end_ns": 2685405069067333,
+          "calls": 883
+        },
+        {
+          "arm": "speed-c4352-q64-channel-v64",
+          "start_ns": 2685406070859708,
+          "end_ns": 2685408071800500,
+          "calls": 1045
+        },
+        {
+          "arm": "speed-c4352-q64-channel-v64",
+          "start_ns": 2685409073190750,
+          "end_ns": 2685411074429416,
+          "calls": 1043
+        },
+        {
+          "arm": "speed-c4352-q64-channel-p64",
+          "start_ns": 2685412074717208,
+          "end_ns": 2685414075077000,
+          "calls": 887
+        },
+        {
+          "arm": "speed-c4352-q64-channel-base",
+          "start_ns": 2685415075918625,
+          "end_ns": 2685417077403416,
+          "calls": 1052
+        },
+        {
+          "arm": "speed-c4352-q64-row-base",
+          "start_ns": 2685418077538250,
+          "end_ns": 2685420080018416,
+          "calls": 781
+        },
+        {
+          "arm": "speed-c4352-q64-row-p64",
+          "start_ns": 2685421081513458,
+          "end_ns": 2685423081821416,
+          "calls": 770
+        },
+        {
+          "arm": "speed-c4352-q64-row-v64",
+          "start_ns": 2685424083817291,
+          "end_ns": 2685426085065500,
+          "calls": 767
+        },
+        {
+          "arm": "speed-c4352-q64-row-v64",
+          "start_ns": 2685427087340958,
+          "end_ns": 2685429087906916,
+          "calls": 763
+        },
+        {
+          "arm": "speed-c4352-q64-row-p64",
+          "start_ns": 2685430088767833,
+          "end_ns": 2685432089980791,
+          "calls": 770
+        },
+        {
+          "arm": "speed-c4352-q64-row-base",
+          "start_ns": 2685433091150875,
+          "end_ns": 2685435091436583,
+          "calls": 778
+        },
+        {
+          "arm": "speed-c4352-q64-blocked-base",
+          "start_ns": 2685436092447583,
+          "end_ns": 2685438094872916,
+          "calls": 753
+        },
+        {
+          "arm": "speed-c4352-q64-blocked-p64",
+          "start_ns": 2685439095932041,
+          "end_ns": 2685441096847583,
+          "calls": 771
+        },
+        {
+          "arm": "speed-c4352-q64-blocked-v64",
+          "start_ns": 2685442098998958,
+          "end_ns": 2685444101003083,
+          "calls": 762
+        },
+        {
+          "arm": "speed-c4352-q64-blocked-v64",
+          "start_ns": 2685445103158125,
+          "end_ns": 2685447103514458,
+          "calls": 757
+        },
+        {
+          "arm": "speed-c4352-q64-blocked-p64",
+          "start_ns": 2685448104000708,
+          "end_ns": 2685450104698416,
+          "calls": 769
+        },
+        {
+          "arm": "speed-c4352-q64-blocked-base",
+          "start_ns": 2685451104976416,
+          "end_ns": 2685453106352708,
+          "calls": 748
+        },
+        {
+          "arm": "speed-c16640-q8-channel-base",
+          "start_ns": 2685454111118166,
+          "end_ns": 2685456116225666,
+          "calls": 383
+        },
+        {
+          "arm": "speed-c16640-q8-channel-p64",
+          "start_ns": 2685457116346666,
+          "end_ns": 2685459118464541,
+          "calls": 354
+        },
+        {
+          "arm": "speed-c16640-q8-channel-v64",
+          "start_ns": 2685460119914375,
+          "end_ns": 2685462124627708,
+          "calls": 381
+        },
+        {
+          "arm": "speed-c16640-q8-channel-v64",
+          "start_ns": 2685463126302000,
+          "end_ns": 2685465127778875,
+          "calls": 379
+        },
+        {
+          "arm": "speed-c16640-q8-channel-p64",
+          "start_ns": 2685466129754208,
+          "end_ns": 2685468131064250,
+          "calls": 361
+        },
+        {
+          "arm": "speed-c16640-q8-channel-base",
+          "start_ns": 2685469134158291,
+          "end_ns": 2685471139323000,
+          "calls": 378
+        },
+        {
+          "arm": "speed-c16640-q8-row-base",
+          "start_ns": 2685472140026250,
+          "end_ns": 2685474141733166,
+          "calls": 693
+        },
+        {
+          "arm": "speed-c16640-q8-row-p64",
+          "start_ns": 2685475143337916,
+          "end_ns": 2685477143723041,
+          "calls": 679
+        },
+        {
+          "arm": "speed-c16640-q8-row-v64",
+          "start_ns": 2685478144146708,
+          "end_ns": 2685480144189625,
+          "calls": 684
+        },
+        {
+          "arm": "speed-c16640-q8-row-v64",
+          "start_ns": 2685481146209500,
+          "end_ns": 2685483149171333,
+          "calls": 685
+        },
+        {
+          "arm": "speed-c16640-q8-row-p64",
+          "start_ns": 2685484150215916,
+          "end_ns": 2685486150323708,
+          "calls": 692
+        },
+        {
+          "arm": "speed-c16640-q8-row-base",
+          "start_ns": 2685487152447416,
+          "end_ns": 2685489153756333,
+          "calls": 695
+        },
+        {
+          "arm": "speed-c16640-q8-blocked-base",
+          "start_ns": 2685490154246458,
+          "end_ns": 2685492155132625,
+          "calls": 778
+        },
+        {
+          "arm": "speed-c16640-q8-blocked-v64",
+          "start_ns": 2685493157447458,
+          "end_ns": 2685495157986625,
+          "calls": 773
+        },
+        {
+          "arm": "speed-c16640-q8-blocked-v64",
+          "start_ns": 2685496160005916,
+          "end_ns": 2685498162441958,
+          "calls": 776
+        },
+        {
+          "arm": "speed-c16640-q8-blocked-base",
+          "start_ns": 2685499163192000,
+          "end_ns": 2685501165503041,
+          "calls": 778
+        },
+        {
+          "arm": "speed-c16640-q64-channel-base",
+          "start_ns": 2685502179145166,
+          "end_ns": 2685504184023708,
+          "calls": 129
+        },
+        {
+          "arm": "speed-c16640-q64-channel-p64",
+          "start_ns": 2685505189220791,
+          "end_ns": 2685507201511375,
+          "calls": 109
+        },
+        {
+          "arm": "speed-c16640-q64-channel-v64",
+          "start_ns": 2685508202006208,
+          "end_ns": 2685510208781250,
+          "calls": 135
+        },
+        {
+          "arm": "speed-c16640-q64-channel-v64",
+          "start_ns": 2685511219362750,
+          "end_ns": 2685513220014833,
+          "calls": 134
+        },
+        {
+          "arm": "speed-c16640-q64-channel-p64",
+          "start_ns": 2685514234644291,
+          "end_ns": 2685516247849791,
+          "calls": 109
+        },
+        {
+          "arm": "speed-c16640-q64-channel-base",
+          "start_ns": 2685517252734208,
+          "end_ns": 2685519262415250,
+          "calls": 131
+        },
+        {
+          "arm": "speed-c16640-q64-row-base",
+          "start_ns": 2685520270198291,
+          "end_ns": 2685522271315208,
+          "calls": 148
+        },
+        {
+          "arm": "speed-c16640-q64-row-p64",
+          "start_ns": 2685523276013791,
+          "end_ns": 2685525279444041,
+          "calls": 148
+        },
+        {
+          "arm": "speed-c16640-q64-row-v64",
+          "start_ns": 2685526290984750,
+          "end_ns": 2685528298989125,
+          "calls": 150
+        },
+        {
+          "arm": "speed-c16640-q64-row-v64",
+          "start_ns": 2685529306207375,
+          "end_ns": 2685531316516958,
+          "calls": 151
+        },
+        {
+          "arm": "speed-c16640-q64-row-p64",
+          "start_ns": 2685532317776291,
+          "end_ns": 2685534323241083,
+          "calls": 148
+        },
+        {
+          "arm": "speed-c16640-q64-row-base",
+          "start_ns": 2685535330055583,
+          "end_ns": 2685537334632750,
+          "calls": 148
+        },
+        {
+          "arm": "speed-c16640-q64-blocked-base",
+          "start_ns": 2685538341626458,
+          "end_ns": 2685540347132708,
+          "calls": 204
+        },
+        {
+          "arm": "speed-c16640-q64-blocked-v64",
+          "start_ns": 2685541350680250,
+          "end_ns": 2685543355287666,
+          "calls": 205
+        },
+        {
+          "arm": "speed-c16640-q64-blocked-v64",
+          "start_ns": 2685544357384916,
+          "end_ns": 2685546363924666,
+          "calls": 206
+        },
+        {
+          "arm": "speed-c16640-q64-blocked-base",
+          "start_ns": 2685547373659500,
+          "end_ns": 2685549380081666,
+          "calls": 206
+        }
+      ]
+    },
+    {
+      "machine": "m1",
+      "name": "fix-4k",
+      "discard_s": 1,
+      "block_s": 2,
+      "arms": {
+        "speed-c4352-q8-channel-base": {
+          "calls": 20,
+          "ane_requests": 20,
+          "repeat_identical": true
+        },
+        "speed-c4352-q8-channel-v64": {
+          "calls": 20,
+          "ane_requests": 20,
+          "repeat_identical": true
+        },
+        "speed-c4352-q8-row-base": {
+          "calls": 20,
+          "ane_requests": 20,
+          "repeat_identical": true
+        },
+        "speed-c4352-q8-row-v64": {
+          "calls": 20,
+          "ane_requests": 20,
+          "repeat_identical": true
+        },
+        "speed-c4352-q8-blocked-base": {
+          "calls": 20,
+          "ane_requests": 20,
+          "repeat_identical": true
+        },
+        "speed-c4352-q8-blocked-v64": {
+          "calls": 20,
+          "ane_requests": 20,
+          "repeat_identical": true
+        },
+        "speed-c4352-q64-channel-base": {
+          "calls": 20,
+          "ane_requests": 20,
+          "repeat_identical": true
+        },
+        "speed-c4352-q64-channel-v64": {
+          "calls": 20,
+          "ane_requests": 20,
+          "repeat_identical": true
+        },
+        "speed-c4352-q64-row-base": {
+          "calls": 20,
+          "ane_requests": 20,
+          "repeat_identical": true
+        },
+        "speed-c4352-q64-row-v64": {
+          "calls": 20,
+          "ane_requests": 20,
+          "repeat_identical": true
+        },
+        "speed-c4352-q64-blocked-base": {
+          "calls": 20,
+          "ane_requests": 20,
+          "repeat_identical": true
+        },
+        "speed-c4352-q64-blocked-v64": {
+          "calls": 20,
+          "ane_requests": 20,
+          "repeat_identical": true
+        }
+      },
+      "schedule": [
+        "speed-c4352-q8-channel-base",
+        "speed-c4352-q8-channel-v64",
+        "speed-c4352-q8-channel-v64",
+        "speed-c4352-q8-channel-base",
+        "speed-c4352-q8-row-base",
+        "speed-c4352-q8-row-v64",
+        "speed-c4352-q8-row-v64",
+        "speed-c4352-q8-row-base",
+        "speed-c4352-q8-blocked-base",
+        "speed-c4352-q8-blocked-v64",
+        "speed-c4352-q8-blocked-v64",
+        "speed-c4352-q8-blocked-base",
+        "speed-c4352-q64-channel-base",
+        "speed-c4352-q64-channel-v64",
+        "speed-c4352-q64-channel-v64",
+        "speed-c4352-q64-channel-base",
+        "speed-c4352-q64-row-base",
+        "speed-c4352-q64-row-v64",
+        "speed-c4352-q64-row-v64",
+        "speed-c4352-q64-row-base",
+        "speed-c4352-q64-blocked-base",
+        "speed-c4352-q64-blocked-v64",
+        "speed-c4352-q64-blocked-v64",
+        "speed-c4352-q64-blocked-base",
+        "speed-c4352-q64-blocked-v64",
+        "speed-c4352-q64-blocked-base",
+        "speed-c4352-q64-blocked-base",
+        "speed-c4352-q64-blocked-v64",
+        "speed-c4352-q64-row-v64",
+        "speed-c4352-q64-row-base",
+        "speed-c4352-q64-row-base",
+        "speed-c4352-q64-row-v64",
+        "speed-c4352-q64-channel-v64",
+        "speed-c4352-q64-channel-base",
+        "speed-c4352-q64-channel-base",
+        "speed-c4352-q64-channel-v64",
+        "speed-c4352-q8-blocked-v64",
+        "speed-c4352-q8-blocked-base",
+        "speed-c4352-q8-blocked-base",
+        "speed-c4352-q8-blocked-v64",
+        "speed-c4352-q8-row-v64",
+        "speed-c4352-q8-row-base",
+        "speed-c4352-q8-row-base",
+        "speed-c4352-q8-row-v64",
+        "speed-c4352-q8-channel-v64",
+        "speed-c4352-q8-channel-base",
+        "speed-c4352-q8-channel-base",
+        "speed-c4352-q8-channel-v64",
+        "speed-c4352-q8-channel-base",
+        "speed-c4352-q8-channel-v64",
+        "speed-c4352-q8-channel-v64",
+        "speed-c4352-q8-channel-base",
+        "speed-c4352-q8-row-base",
+        "speed-c4352-q8-row-v64",
+        "speed-c4352-q8-row-v64",
+        "speed-c4352-q8-row-base",
+        "speed-c4352-q8-blocked-base",
+        "speed-c4352-q8-blocked-v64",
+        "speed-c4352-q8-blocked-v64",
+        "speed-c4352-q8-blocked-base",
+        "speed-c4352-q64-channel-base",
+        "speed-c4352-q64-channel-v64",
+        "speed-c4352-q64-channel-v64",
+        "speed-c4352-q64-channel-base",
+        "speed-c4352-q64-row-base",
+        "speed-c4352-q64-row-v64",
+        "speed-c4352-q64-row-v64",
+        "speed-c4352-q64-row-base",
+        "speed-c4352-q64-blocked-base",
+        "speed-c4352-q64-blocked-v64",
+        "speed-c4352-q64-blocked-v64",
+        "speed-c4352-q64-blocked-base"
+      ],
+      "blocks": [
+        {
+          "arm": "speed-c4352-q8-channel-base",
+          "start_ns": 22312002135291,
+          "end_ns": 22314002473708,
+          "calls": 862
+        },
+        {
+          "arm": "speed-c4352-q8-channel-v64",
+          "start_ns": 22315003361250,
+          "end_ns": 22317004762583,
+          "calls": 848
+        },
+        {
+          "arm": "speed-c4352-q8-channel-v64",
+          "start_ns": 22318006079666,
+          "end_ns": 22320006729291,
+          "calls": 854
+        },
+        {
+          "arm": "speed-c4352-q8-channel-base",
+          "start_ns": 22321006898791,
+          "end_ns": 22323007584333,
+          "calls": 854
+        },
+        {
+          "arm": "speed-c4352-q8-row-base",
+          "start_ns": 22324008673791,
+          "end_ns": 22326010167541,
+          "calls": 1115
+        },
+        {
+          "arm": "speed-c4352-q8-row-v64",
+          "start_ns": 22327010580291,
+          "end_ns": 22329012433125,
+          "calls": 1092
+        },
+        {
+          "arm": "speed-c4352-q8-row-v64",
+          "start_ns": 22330013436208,
+          "end_ns": 22332013712750,
+          "calls": 1087
+        },
+        {
+          "arm": "speed-c4352-q8-row-base",
+          "start_ns": 22333013795375,
+          "end_ns": 22335014354083,
+          "calls": 1112
+        },
+        {
+          "arm": "speed-c4352-q8-blocked-base",
+          "start_ns": 22336015028666,
+          "end_ns": 22338016442875,
+          "calls": 1191
+        },
+        {
+          "arm": "speed-c4352-q8-blocked-v64",
+          "start_ns": 22339017336375,
+          "end_ns": 22341018315125,
+          "calls": 1191
+        },
+        {
+          "arm": "speed-c4352-q8-blocked-v64",
+          "start_ns": 22342019403250,
+          "end_ns": 22344020539708,
+          "calls": 1194
+        },
+        {
+          "arm": "speed-c4352-q8-blocked-base",
+          "start_ns": 22345022336875,
+          "end_ns": 22347022526000,
+          "calls": 1193
+        },
+        {
+          "arm": "speed-c4352-q64-channel-base",
+          "start_ns": 22348024082125,
+          "end_ns": 22350024929333,
+          "calls": 432
+        },
+        {
+          "arm": "speed-c4352-q64-channel-v64",
+          "start_ns": 22351025299625,
+          "end_ns": 22353028630416,
+          "calls": 433
+        },
+        {
+          "arm": "speed-c4352-q64-channel-v64",
+          "start_ns": 22354033262625,
+          "end_ns": 22356036893625,
+          "calls": 435
+        },
+        {
+          "arm": "speed-c4352-q64-channel-base",
+          "start_ns": 22357037574041,
+          "end_ns": 22359040282000,
+          "calls": 442
+        },
+        {
+          "arm": "speed-c4352-q64-row-base",
+          "start_ns": 22360041172333,
+          "end_ns": 22362044062541,
+          "calls": 389
+        },
+        {
+          "arm": "speed-c4352-q64-row-v64",
+          "start_ns": 22363045958375,
+          "end_ns": 22365047636208,
+          "calls": 382
+        },
+        {
+          "arm": "speed-c4352-q64-row-v64",
+          "start_ns": 22366049240541,
+          "end_ns": 22368049439333,
+          "calls": 387
+        },
+        {
+          "arm": "speed-c4352-q64-row-base",
+          "start_ns": 22369051504666,
+          "end_ns": 22371055881875,
+          "calls": 385
+        },
+        {
+          "arm": "speed-c4352-q64-blocked-base",
+          "start_ns": 22372057950041,
+          "end_ns": 22374059536833,
+          "calls": 485
+        },
+        {
+          "arm": "speed-c4352-q64-blocked-v64",
+          "start_ns": 22375063236708,
+          "end_ns": 22377127752458,
+          "calls": 467
+        },
+        {
+          "arm": "speed-c4352-q64-blocked-v64",
+          "start_ns": 22378129204208,
+          "end_ns": 22380131469083,
+          "calls": 422
+        },
+        {
+          "arm": "speed-c4352-q64-blocked-base",
+          "start_ns": 22381133088708,
+          "end_ns": 22383136528375,
+          "calls": 449
+        },
+        {
+          "arm": "speed-c4352-q64-blocked-v64",
+          "start_ns": 22384139785208,
+          "end_ns": 22386143221041,
+          "calls": 451
+        },
+        {
+          "arm": "speed-c4352-q64-blocked-base",
+          "start_ns": 22387146658166,
+          "end_ns": 22389146832916,
+          "calls": 408
+        },
+        {
+          "arm": "speed-c4352-q64-blocked-base",
+          "start_ns": 22390157495333,
+          "end_ns": 22392159642000,
+          "calls": 447
+        },
+        {
+          "arm": "speed-c4352-q64-blocked-v64",
+          "start_ns": 22393162267208,
+          "end_ns": 22395166127833,
+          "calls": 454
+        },
+        {
+          "arm": "speed-c4352-q64-row-v64",
+          "start_ns": 22396166698041,
+          "end_ns": 22398167670416,
+          "calls": 393
+        },
+        {
+          "arm": "speed-c4352-q64-row-base",
+          "start_ns": 22399171368958,
+          "end_ns": 22401175257041,
+          "calls": 367
+        },
+        {
+          "arm": "speed-c4352-q64-row-base",
+          "start_ns": 22402179123583,
+          "end_ns": 22404181417125,
+          "calls": 360
+        },
+        {
+          "arm": "speed-c4352-q64-row-v64",
+          "start_ns": 22405186152250,
+          "end_ns": 22407202643500,
+          "calls": 321
+        },
+        {
+          "arm": "speed-c4352-q64-channel-v64",
+          "start_ns": 22408209098041,
+          "end_ns": 22410210380666,
+          "calls": 347
+        },
+        {
+          "arm": "speed-c4352-q64-channel-base",
+          "start_ns": 22411212415083,
+          "end_ns": 22413213169125,
+          "calls": 430
+        },
+        {
+          "arm": "speed-c4352-q64-channel-base",
+          "start_ns": 22414215056708,
+          "end_ns": 22416219097541,
+          "calls": 430
+        },
+        {
+          "arm": "speed-c4352-q64-channel-v64",
+          "start_ns": 22417219211083,
+          "end_ns": 22419222689083,
+          "calls": 429
+        },
+        {
+          "arm": "speed-c4352-q8-blocked-v64",
+          "start_ns": 22420224439916,
+          "end_ns": 22422224862666,
+          "calls": 1187
+        },
+        {
+          "arm": "speed-c4352-q8-blocked-base",
+          "start_ns": 22423226310000,
+          "end_ns": 22425227181458,
+          "calls": 1184
+        },
+        {
+          "arm": "speed-c4352-q8-blocked-base",
+          "start_ns": 22426228826708,
+          "end_ns": 22428228847416,
+          "calls": 1188
+        },
+        {
+          "arm": "speed-c4352-q8-blocked-v64",
+          "start_ns": 22429229959625,
+          "end_ns": 22431230773833,
+          "calls": 1179
+        },
+        {
+          "arm": "speed-c4352-q8-row-v64",
+          "start_ns": 22432230875166,
+          "end_ns": 22434232410166,
+          "calls": 1077
+        },
+        {
+          "arm": "speed-c4352-q8-row-base",
+          "start_ns": 22435232601000,
+          "end_ns": 22437233695208,
+          "calls": 1109
+        },
+        {
+          "arm": "speed-c4352-q8-row-base",
+          "start_ns": 22438234631333,
+          "end_ns": 22440235051250,
+          "calls": 1102
+        },
+        {
+          "arm": "speed-c4352-q8-row-v64",
+          "start_ns": 22441235438125,
+          "end_ns": 22443236625416,
+          "calls": 1072
+        },
+        {
+          "arm": "speed-c4352-q8-channel-v64",
+          "start_ns": 22444238274083,
+          "end_ns": 22446239919583,
+          "calls": 839
+        },
+        {
+          "arm": "speed-c4352-q8-channel-base",
+          "start_ns": 22447240628541,
+          "end_ns": 22449241759458,
+          "calls": 842
+        },
+        {
+          "arm": "speed-c4352-q8-channel-base",
+          "start_ns": 22450243009083,
+          "end_ns": 22452243479166,
+          "calls": 843
+        },
+        {
+          "arm": "speed-c4352-q8-channel-v64",
+          "start_ns": 22453243690875,
+          "end_ns": 22455244341291,
+          "calls": 831
+        },
+        {
+          "arm": "speed-c4352-q8-channel-base",
+          "start_ns": 22456245209000,
+          "end_ns": 22458245219416,
+          "calls": 842
+        },
+        {
+          "arm": "speed-c4352-q8-channel-v64",
+          "start_ns": 22459247110541,
+          "end_ns": 22461249147583,
+          "calls": 843
+        },
+        {
+          "arm": "speed-c4352-q8-channel-v64",
+          "start_ns": 22462251363250,
+          "end_ns": 22464252123416,
+          "calls": 842
+        },
+        {
+          "arm": "speed-c4352-q8-channel-base",
+          "start_ns": 22465253517875,
+          "end_ns": 22467253918500,
+          "calls": 848
+        },
+        {
+          "arm": "speed-c4352-q8-row-base",
+          "start_ns": 22468255176750,
+          "end_ns": 22470256155541,
+          "calls": 1080
+        },
+        {
+          "arm": "speed-c4352-q8-row-v64",
+          "start_ns": 22471257301125,
+          "end_ns": 22473258331250,
+          "calls": 1064
+        },
+        {
+          "arm": "speed-c4352-q8-row-v64",
+          "start_ns": 22474260019416,
+          "end_ns": 22476260058375,
+          "calls": 1076
+        },
+        {
+          "arm": "speed-c4352-q8-row-base",
+          "start_ns": 22477260950166,
+          "end_ns": 22479262387750,
+          "calls": 1043
+        },
+        {
+          "arm": "speed-c4352-q8-blocked-base",
+          "start_ns": 22480263812166,
+          "end_ns": 22482264882708,
+          "calls": 1098
+        },
+        {
+          "arm": "speed-c4352-q8-blocked-v64",
+          "start_ns": 22483266557083,
+          "end_ns": 22485267813916,
+          "calls": 1093
+        },
+        {
+          "arm": "speed-c4352-q8-blocked-v64",
+          "start_ns": 22486269388500,
+          "end_ns": 22488269754916,
+          "calls": 1088
+        },
+        {
+          "arm": "speed-c4352-q8-blocked-base",
+          "start_ns": 22489270498458,
+          "end_ns": 22491271762125,
+          "calls": 1093
+        },
+        {
+          "arm": "speed-c4352-q64-channel-base",
+          "start_ns": 22492273879625,
+          "end_ns": 22494278164833,
+          "calls": 410
+        },
+        {
+          "arm": "speed-c4352-q64-channel-v64",
+          "start_ns": 22495281603416,
+          "end_ns": 22497283326541,
+          "calls": 407
+        },
+        {
+          "arm": "speed-c4352-q64-channel-v64",
+          "start_ns": 22498285434333,
+          "end_ns": 22500287464000,
+          "calls": 409
+        },
+        {
+          "arm": "speed-c4352-q64-channel-base",
+          "start_ns": 22501290466625,
+          "end_ns": 22503294132291,
+          "calls": 410
+        },
+        {
+          "arm": "speed-c4352-q64-row-base",
+          "start_ns": 22504298993625,
+          "end_ns": 22506304224708,
+          "calls": 368
+        },
+        {
+          "arm": "speed-c4352-q64-row-v64",
+          "start_ns": 22507307766458,
+          "end_ns": 22509311050958,
+          "calls": 367
+        },
+        {
+          "arm": "speed-c4352-q64-row-v64",
+          "start_ns": 22510316259500,
+          "end_ns": 22512320230333,
+          "calls": 369
+        },
+        {
+          "arm": "speed-c4352-q64-row-base",
+          "start_ns": 22513324401750,
+          "end_ns": 22515324692500,
+          "calls": 367
+        },
+        {
+          "arm": "speed-c4352-q64-blocked-base",
+          "start_ns": 22516324921166,
+          "end_ns": 22518326503583,
+          "calls": 456
+        },
+        {
+          "arm": "speed-c4352-q64-blocked-v64",
+          "start_ns": 22519328615333,
+          "end_ns": 22521331840333,
+          "calls": 458
+        },
+        {
+          "arm": "speed-c4352-q64-blocked-v64",
+          "start_ns": 22522335444250,
+          "end_ns": 22524335728833,
+          "calls": 453
+        },
+        {
+          "arm": "speed-c4352-q64-blocked-base",
+          "start_ns": 22525339205833,
+          "end_ns": 22527341169791,
+          "calls": 457
+        }
+      ]
+    },
+    {
+      "machine": "m1",
+      "name": "fix-16k",
+      "discard_s": 1,
+      "block_s": 2,
+      "arms": {
+        "speed-c16640-q8-channel-base": {
+          "calls": 20,
+          "ane_requests": 40,
+          "repeat_identical": true
+        },
+        "speed-c16640-q8-channel-v64": {
+          "calls": 20,
+          "ane_requests": 40,
+          "repeat_identical": true
+        },
+        "speed-c16640-q8-blocked-base": {
+          "calls": 20,
+          "ane_requests": 20,
+          "repeat_identical": true
+        },
+        "speed-c16640-q8-blocked-v64": {
+          "calls": 20,
+          "ane_requests": 20,
+          "repeat_identical": true
+        },
+        "speed-c16640-q64-channel-base": {
+          "calls": 20,
+          "ane_requests": 40,
+          "repeat_identical": true
+        },
+        "speed-c16640-q64-channel-v64": {
+          "calls": 20,
+          "ane_requests": 40,
+          "repeat_identical": true
+        },
+        "speed-c16640-q64-row-base": {
+          "calls": 20,
+          "ane_requests": 80,
+          "repeat_identical": true
+        },
+        "speed-c16640-q64-row-v64": {
+          "calls": 20,
+          "ane_requests": 80,
+          "repeat_identical": true
+        },
+        "speed-c16640-q64-blocked-base": {
+          "calls": 20,
+          "ane_requests": 20,
+          "repeat_identical": true
+        },
+        "speed-c16640-q64-blocked-v64": {
+          "calls": 20,
+          "ane_requests": 20,
+          "repeat_identical": true
+        }
+      },
+      "schedule": [
+        "speed-c16640-q8-channel-base",
+        "speed-c16640-q8-channel-v64",
+        "speed-c16640-q8-channel-v64",
+        "speed-c16640-q8-channel-base",
+        "speed-c16640-q8-blocked-base",
+        "speed-c16640-q8-blocked-v64",
+        "speed-c16640-q8-blocked-v64",
+        "speed-c16640-q8-blocked-base",
+        "speed-c16640-q64-channel-base",
+        "speed-c16640-q64-channel-v64",
+        "speed-c16640-q64-channel-v64",
+        "speed-c16640-q64-channel-base",
+        "speed-c16640-q64-row-base",
+        "speed-c16640-q64-row-v64",
+        "speed-c16640-q64-row-v64",
+        "speed-c16640-q64-row-base",
+        "speed-c16640-q64-blocked-base",
+        "speed-c16640-q64-blocked-v64",
+        "speed-c16640-q64-blocked-v64",
+        "speed-c16640-q64-blocked-base",
+        "speed-c16640-q64-blocked-v64",
+        "speed-c16640-q64-blocked-base",
+        "speed-c16640-q64-blocked-base",
+        "speed-c16640-q64-blocked-v64",
+        "speed-c16640-q64-row-v64",
+        "speed-c16640-q64-row-base",
+        "speed-c16640-q64-row-base",
+        "speed-c16640-q64-row-v64",
+        "speed-c16640-q64-channel-v64",
+        "speed-c16640-q64-channel-base",
+        "speed-c16640-q64-channel-base",
+        "speed-c16640-q64-channel-v64",
+        "speed-c16640-q8-blocked-v64",
+        "speed-c16640-q8-blocked-base",
+        "speed-c16640-q8-blocked-base",
+        "speed-c16640-q8-blocked-v64",
+        "speed-c16640-q8-channel-v64",
+        "speed-c16640-q8-channel-base",
+        "speed-c16640-q8-channel-base",
+        "speed-c16640-q8-channel-v64",
+        "speed-c16640-q8-channel-base",
+        "speed-c16640-q8-channel-v64",
+        "speed-c16640-q8-channel-v64",
+        "speed-c16640-q8-channel-base",
+        "speed-c16640-q8-blocked-base",
+        "speed-c16640-q8-blocked-v64",
+        "speed-c16640-q8-blocked-v64",
+        "speed-c16640-q8-blocked-base",
+        "speed-c16640-q64-channel-base",
+        "speed-c16640-q64-channel-v64",
+        "speed-c16640-q64-channel-v64",
+        "speed-c16640-q64-channel-base",
+        "speed-c16640-q64-row-base",
+        "speed-c16640-q64-row-v64",
+        "speed-c16640-q64-row-v64",
+        "speed-c16640-q64-row-base",
+        "speed-c16640-q64-blocked-base",
+        "speed-c16640-q64-blocked-v64",
+        "speed-c16640-q64-blocked-v64",
+        "speed-c16640-q64-blocked-base"
+      ],
+      "blocks": [
+        {
+          "arm": "speed-c16640-q8-channel-base",
+          "start_ns": 22549785944208,
+          "end_ns": 22551826364541,
+          "calls": 47
+        },
+        {
+          "arm": "speed-c16640-q8-channel-v64",
+          "start_ns": 22552860905333,
+          "end_ns": 22554879553458,
+          "calls": 45
+        },
+        {
+          "arm": "speed-c16640-q8-channel-v64",
+          "start_ns": 22555901334458,
+          "end_ns": 22557929495000,
+          "calls": 46
+        },
+        {
+          "arm": "speed-c16640-q8-channel-base",
+          "start_ns": 22558938039166,
+          "end_ns": 22560946236666,
+          "calls": 46
+        },
+        {
+          "arm": "speed-c16640-q8-blocked-base",
+          "start_ns": 22561950341875,
+          "end_ns": 22563953581541,
+          "calls": 344
+        },
+        {
+          "arm": "speed-c16640-q8-blocked-v64",
+          "start_ns": 22564956108708,
+          "end_ns": 22566958441000,
+          "calls": 344
+        },
+        {
+          "arm": "speed-c16640-q8-blocked-v64",
+          "start_ns": 22567962386166,
+          "end_ns": 22569963505416,
+          "calls": 343
+        },
+        {
+          "arm": "speed-c16640-q8-blocked-base",
+          "start_ns": 22570963985166,
+          "end_ns": 22572967371916,
+          "calls": 348
+        },
+        {
+          "arm": "speed-c16640-q64-channel-base",
+          "start_ns": 22574024159416,
+          "end_ns": 22576058020625,
+          "calls": 27
+        },
+        {
+          "arm": "speed-c16640-q64-channel-v64",
+          "start_ns": 22577123307875,
+          "end_ns": 22579145080208,
+          "calls": 27
+        },
+        {
+          "arm": "speed-c16640-q64-channel-v64",
+          "start_ns": 22580215966666,
+          "end_ns": 22582217183791,
+          "calls": 27
+        },
+        {
+          "arm": "speed-c16640-q64-channel-base",
+          "start_ns": 22583272755500,
+          "end_ns": 22585340414625,
+          "calls": 27
+        },
+        {
+          "arm": "speed-c16640-q64-row-base",
+          "start_ns": 22586350247083,
+          "end_ns": 22588395273625,
+          "calls": 21
+        },
+        {
+          "arm": "speed-c16640-q64-row-v64",
+          "start_ns": 22589443097708,
+          "end_ns": 22591503313000,
+          "calls": 21
+        },
+        {
+          "arm": "speed-c16640-q64-row-v64",
+          "start_ns": 22592548156250,
+          "end_ns": 22594614230000,
+          "calls": 21
+        },
+        {
+          "arm": "speed-c16640-q64-row-base",
+          "start_ns": 22595682067208,
+          "end_ns": 22597687639333,
+          "calls": 20
+        },
+        {
+          "arm": "speed-c16640-q64-blocked-base",
+          "start_ns": 22598690875000,
+          "end_ns": 22600691851375,
+          "calls": 99
+        },
+        {
+          "arm": "speed-c16640-q64-blocked-v64",
+          "start_ns": 22601703916666,
+          "end_ns": 22603716298333,
+          "calls": 101
+        },
+        {
+          "arm": "speed-c16640-q64-blocked-v64",
+          "start_ns": 22604765212875,
+          "end_ns": 22606784254791,
+          "calls": 100
+        },
+        {
+          "arm": "speed-c16640-q64-blocked-base",
+          "start_ns": 22607790203541,
+          "end_ns": 22609919258125,
+          "calls": 92
+        },
+        {
+          "arm": "speed-c16640-q64-blocked-v64",
+          "start_ns": 22611024958458,
+          "end_ns": 22613039670708,
+          "calls": 17
+        },
+        {
+          "arm": "speed-c16640-q64-blocked-base",
+          "start_ns": 22614050283583,
+          "end_ns": 22616187567916,
+          "calls": 15
+        },
+        {
+          "arm": "speed-c16640-q64-blocked-base",
+          "start_ns": 22617210177458,
+          "end_ns": 22619226838916,
+          "calls": 83
+        },
+        {
+          "arm": "speed-c16640-q64-blocked-v64",
+          "start_ns": 22620233563416,
+          "end_ns": 22622244537000,
+          "calls": 100
+        },
+        {
+          "arm": "speed-c16640-q64-row-v64",
+          "start_ns": 22623303915708,
+          "end_ns": 22625359257458,
+          "calls": 21
+        },
+        {
+          "arm": "speed-c16640-q64-row-base",
+          "start_ns": 22626370937500,
+          "end_ns": 22628406896083,
+          "calls": 21
+        },
+        {
+          "arm": "speed-c16640-q64-row-base",
+          "start_ns": 22629491328000,
+          "end_ns": 22631571301708,
+          "calls": 21
+        },
+        {
+          "arm": "speed-c16640-q64-row-v64",
+          "start_ns": 22632652049291,
+          "end_ns": 22634714038583,
+          "calls": 21
+        },
+        {
+          "arm": "speed-c16640-q64-channel-v64",
+          "start_ns": 22635766635291,
+          "end_ns": 22637798961000,
+          "calls": 27
+        },
+        {
+          "arm": "speed-c16640-q64-channel-base",
+          "start_ns": 22638800550916,
+          "end_ns": 22640810828458,
+          "calls": 27
+        },
+        {
+          "arm": "speed-c16640-q64-channel-base",
+          "start_ns": 22641855931916,
+          "end_ns": 22643896741916,
+          "calls": 27
+        },
+        {
+          "arm": "speed-c16640-q64-channel-v64",
+          "start_ns": 22644958808958,
+          "end_ns": 22646988107166,
+          "calls": 27
+        },
+        {
+          "arm": "speed-c16640-q8-blocked-v64",
+          "start_ns": 22647990501500,
+          "end_ns": 22649992193125,
+          "calls": 355
+        },
+        {
+          "arm": "speed-c16640-q8-blocked-base",
+          "start_ns": 22650996896333,
+          "end_ns": 22653000518000,
+          "calls": 347
+        },
+        {
+          "arm": "speed-c16640-q8-blocked-base",
+          "start_ns": 22654000947666,
+          "end_ns": 22656004459333,
+          "calls": 351
+        },
+        {
+          "arm": "speed-c16640-q8-blocked-v64",
+          "start_ns": 22657005752875,
+          "end_ns": 22659008379833,
+          "calls": 346
+        },
+        {
+          "arm": "speed-c16640-q8-channel-v64",
+          "start_ns": 22660051524750,
+          "end_ns": 22662064348250,
+          "calls": 47
+        },
+        {
+          "arm": "speed-c16640-q8-channel-base",
+          "start_ns": 22663089841500,
+          "end_ns": 22665121915875,
+          "calls": 47
+        },
+        {
+          "arm": "speed-c16640-q8-channel-base",
+          "start_ns": 22666138919416,
+          "end_ns": 22668177950458,
+          "calls": 49
+        },
+        {
+          "arm": "speed-c16640-q8-channel-v64",
+          "start_ns": 22669198881583,
+          "end_ns": 22671215916458,
+          "calls": 47
+        },
+        {
+          "arm": "speed-c16640-q8-channel-base",
+          "start_ns": 22672233907083,
+          "end_ns": 22674254519958,
+          "calls": 47
+        },
+        {
+          "arm": "speed-c16640-q8-channel-v64",
+          "start_ns": 22675288764208,
+          "end_ns": 22677324630458,
+          "calls": 48
+        },
+        {
+          "arm": "speed-c16640-q8-channel-v64",
+          "start_ns": 22678336670416,
+          "end_ns": 22680341091625,
+          "calls": 48
+        },
+        {
+          "arm": "speed-c16640-q8-channel-base",
+          "start_ns": 22681376926666,
+          "end_ns": 22683410260458,
+          "calls": 47
+        },
+        {
+          "arm": "speed-c16640-q8-blocked-base",
+          "start_ns": 22684410333791,
+          "end_ns": 22686411119125,
+          "calls": 345
+        },
+        {
+          "arm": "speed-c16640-q8-blocked-v64",
+          "start_ns": 22687412118333,
+          "end_ns": 22689418065625,
+          "calls": 345
+        },
+        {
+          "arm": "speed-c16640-q8-blocked-v64",
+          "start_ns": 22690420985583,
+          "end_ns": 22692424258500,
+          "calls": 344
+        },
+        {
+          "arm": "speed-c16640-q8-blocked-base",
+          "start_ns": 22693425662583,
+          "end_ns": 22695427857250,
+          "calls": 344
+        },
+        {
+          "arm": "speed-c16640-q64-channel-base",
+          "start_ns": 22696432681458,
+          "end_ns": 22698491314666,
+          "calls": 27
+        },
+        {
+          "arm": "speed-c16640-q64-channel-v64",
+          "start_ns": 22699491774458,
+          "end_ns": 22701520340916,
+          "calls": 27
+        },
+        {
+          "arm": "speed-c16640-q64-channel-v64",
+          "start_ns": 22702583181416,
+          "end_ns": 22704641256541,
+          "calls": 27
+        },
+        {
+          "arm": "speed-c16640-q64-channel-base",
+          "start_ns": 22705713299750,
+          "end_ns": 22707770237250,
+          "calls": 28
+        },
+        {
+          "arm": "speed-c16640-q64-row-base",
+          "start_ns": 22708773113875,
+          "end_ns": 22710836621625,
+          "calls": 23
+        },
+        {
+          "arm": "speed-c16640-q64-row-v64",
+          "start_ns": 22711923178250,
+          "end_ns": 22713980244833,
+          "calls": 21
+        },
+        {
+          "arm": "speed-c16640-q64-row-v64",
+          "start_ns": 22715022510000,
+          "end_ns": 22717067964833,
+          "calls": 21
+        },
+        {
+          "arm": "speed-c16640-q64-row-base",
+          "start_ns": 22718113885291,
+          "end_ns": 22720184264625,
+          "calls": 23
+        },
+        {
+          "arm": "speed-c16640-q64-blocked-base",
+          "start_ns": 22721201659833,
+          "end_ns": 22723206465583,
+          "calls": 99
+        },
+        {
+          "arm": "speed-c16640-q64-blocked-v64",
+          "start_ns": 22724232399291,
+          "end_ns": 22726249352375,
+          "calls": 100
+        },
+        {
+          "arm": "speed-c16640-q64-blocked-v64",
+          "start_ns": 22727265819208,
+          "end_ns": 22729278232083,
+          "calls": 100
+        },
+        {
+          "arm": "speed-c16640-q64-blocked-base",
+          "start_ns": 22730284562500,
+          "end_ns": 22732303405791,
+          "calls": 99
+        }
+      ]
+    },
+    {
+      "machine": "m1",
+      "name": "forms-mlp",
+      "discard_s": 1,
+      "block_s": 2,
+      "arms": {
+        "mlp-fp16-batch-q8": {
+          "calls": 20,
+          "ane_requests": 20,
+          "repeat_identical": true
+        },
+        "mlp-fp16-width-q8": {
+          "calls": 20,
+          "ane_requests": 20,
+          "repeat_identical": true
+        },
+        "mlp-fp16-batch-q64": {
+          "calls": 20,
+          "ane_requests": 20,
+          "repeat_identical": true
+        },
+        "mlp-fp16-width-q64": {
+          "calls": 20,
+          "ane_requests": 20,
+          "repeat_identical": true
+        },
+        "mlp-w4-batch-q8": {
+          "calls": 20,
+          "ane_requests": 20,
+          "repeat_identical": true
+        },
+        "mlp-w4-width-q8": {
+          "calls": 20,
+          "ane_requests": 20,
+          "repeat_identical": true
+        },
+        "mlp-w4-batch-q64": {
+          "calls": 20,
+          "ane_requests": 20,
+          "repeat_identical": true
+        },
+        "mlp-w4-width-q64": {
+          "calls": 20,
+          "ane_requests": 20,
+          "repeat_identical": true
+        }
+      },
+      "schedule": [
+        "mlp-fp16-batch-q8",
+        "mlp-fp16-width-q8",
+        "mlp-fp16-width-q8",
+        "mlp-fp16-batch-q8",
+        "mlp-fp16-batch-q64",
+        "mlp-fp16-width-q64",
+        "mlp-fp16-width-q64",
+        "mlp-fp16-batch-q64",
+        "mlp-w4-batch-q8",
+        "mlp-w4-width-q8",
+        "mlp-w4-width-q8",
+        "mlp-w4-batch-q8",
+        "mlp-w4-batch-q64",
+        "mlp-w4-width-q64",
+        "mlp-w4-width-q64",
+        "mlp-w4-batch-q64",
+        "mlp-w4-width-q64",
+        "mlp-w4-batch-q64",
+        "mlp-w4-batch-q64",
+        "mlp-w4-width-q64",
+        "mlp-w4-width-q8",
+        "mlp-w4-batch-q8",
+        "mlp-w4-batch-q8",
+        "mlp-w4-width-q8",
+        "mlp-fp16-width-q64",
+        "mlp-fp16-batch-q64",
+        "mlp-fp16-batch-q64",
+        "mlp-fp16-width-q64",
+        "mlp-fp16-width-q8",
+        "mlp-fp16-batch-q8",
+        "mlp-fp16-batch-q8",
+        "mlp-fp16-width-q8",
+        "mlp-fp16-batch-q8",
+        "mlp-fp16-width-q8",
+        "mlp-fp16-width-q8",
+        "mlp-fp16-batch-q8",
+        "mlp-fp16-batch-q64",
+        "mlp-fp16-width-q64",
+        "mlp-fp16-width-q64",
+        "mlp-fp16-batch-q64",
+        "mlp-w4-batch-q8",
+        "mlp-w4-width-q8",
+        "mlp-w4-width-q8",
+        "mlp-w4-batch-q8",
+        "mlp-w4-batch-q64",
+        "mlp-w4-width-q64",
+        "mlp-w4-width-q64",
+        "mlp-w4-batch-q64"
+      ],
+      "blocks": [
+        {
+          "arm": "mlp-fp16-batch-q8",
+          "start_ns": 22744457792916,
+          "end_ns": 22746460198875,
+          "calls": 601
+        },
+        {
+          "arm": "mlp-fp16-width-q8",
+          "start_ns": 22747460666250,
+          "end_ns": 22749463706833,
+          "calls": 594
+        },
+        {
+          "arm": "mlp-fp16-width-q8",
+          "start_ns": 22750464244041,
+          "end_ns": 22752465109583,
+          "calls": 590
+        },
+        {
+          "arm": "mlp-fp16-batch-q8",
+          "start_ns": 22753466319791,
+          "end_ns": 22755466718583,
+          "calls": 592
+        },
+        {
+          "arm": "mlp-fp16-batch-q64",
+          "start_ns": 22756467109500,
+          "end_ns": 22758468834625,
+          "calls": 564
+        },
+        {
+          "arm": "mlp-fp16-width-q64",
+          "start_ns": 22759469867458,
+          "end_ns": 22761474556500,
+          "calls": 582
+        },
+        {
+          "arm": "mlp-fp16-width-q64",
+          "start_ns": 22762474760125,
+          "end_ns": 22764477521208,
+          "calls": 586
+        },
+        {
+          "arm": "mlp-fp16-batch-q64",
+          "start_ns": 22765478609250,
+          "end_ns": 22767479279041,
+          "calls": 564
+        },
+        {
+          "arm": "mlp-w4-batch-q8",
+          "start_ns": 22768479955041,
+          "end_ns": 22770480474541,
+          "calls": 1521
+        },
+        {
+          "arm": "mlp-w4-width-q8",
+          "start_ns": 22771481321041,
+          "end_ns": 22773481339541,
+          "calls": 1518
+        },
+        {
+          "arm": "mlp-w4-width-q8",
+          "start_ns": 22774481553250,
+          "end_ns": 22776481923875,
+          "calls": 1496
+        },
+        {
+          "arm": "mlp-w4-batch-q8",
+          "start_ns": 22777483399500,
+          "end_ns": 22779484659833,
+          "calls": 1505
+        },
+        {
+          "arm": "mlp-w4-batch-q64",
+          "start_ns": 22780485867708,
+          "end_ns": 22782486715583,
+          "calls": 1115
+        },
+        {
+          "arm": "mlp-w4-width-q64",
+          "start_ns": 22783487130250,
+          "end_ns": 22785488563541,
+          "calls": 1473
+        },
+        {
+          "arm": "mlp-w4-width-q64",
+          "start_ns": 22786489212958,
+          "end_ns": 22788490284083,
+          "calls": 1451
+        },
+        {
+          "arm": "mlp-w4-batch-q64",
+          "start_ns": 22789491652750,
+          "end_ns": 22791492762833,
+          "calls": 1085
+        },
+        {
+          "arm": "mlp-w4-width-q64",
+          "start_ns": 22792492945541,
+          "end_ns": 22794494183958,
+          "calls": 1455
+        },
+        {
+          "arm": "mlp-w4-batch-q64",
+          "start_ns": 22795495008000,
+          "end_ns": 22797496391791,
+          "calls": 1117
+        },
+        {
+          "arm": "mlp-w4-batch-q64",
+          "start_ns": 22798496975750,
+          "end_ns": 22800498153000,
+          "calls": 1113
+        },
+        {
+          "arm": "mlp-w4-width-q64",
+          "start_ns": 22801498766583,
+          "end_ns": 22803499741250,
+          "calls": 1463
+        },
+        {
+          "arm": "mlp-w4-width-q8",
+          "start_ns": 22804500527708,
+          "end_ns": 22806500673125,
+          "calls": 1519
+        },
+        {
+          "arm": "mlp-w4-batch-q8",
+          "start_ns": 22807501365541,
+          "end_ns": 22809501789250,
+          "calls": 1525
+        },
+        {
+          "arm": "mlp-w4-batch-q8",
+          "start_ns": 22810502798583,
+          "end_ns": 22812504337791,
+          "calls": 1511
+        },
+        {
+          "arm": "mlp-w4-width-q8",
+          "start_ns": 22813504974625,
+          "end_ns": 22815506074916,
+          "calls": 1626
+        },
+        {
+          "arm": "mlp-fp16-width-q64",
+          "start_ns": 22816508143333,
+          "end_ns": 22818510095416,
+          "calls": 589
+        },
+        {
+          "arm": "mlp-fp16-batch-q64",
+          "start_ns": 22819513129166,
+          "end_ns": 22821516257958,
+          "calls": 566
+        },
+        {
+          "arm": "mlp-fp16-batch-q64",
+          "start_ns": 22822517441500,
+          "end_ns": 22824520388666,
+          "calls": 569
+        },
+        {
+          "arm": "mlp-fp16-width-q64",
+          "start_ns": 22825522342291,
+          "end_ns": 22827524618708,
+          "calls": 586
+        },
+        {
+          "arm": "mlp-fp16-width-q8",
+          "start_ns": 22828527222000,
+          "end_ns": 22830527650875,
+          "calls": 593
+        },
+        {
+          "arm": "mlp-fp16-batch-q8",
+          "start_ns": 22831528565416,
+          "end_ns": 22833530677125,
+          "calls": 591
+        },
+        {
+          "arm": "mlp-fp16-batch-q8",
+          "start_ns": 22834531174458,
+          "end_ns": 22836533643958,
+          "calls": 587
+        },
+        {
+          "arm": "mlp-fp16-width-q8",
+          "start_ns": 22837534376708,
+          "end_ns": 22839534962333,
+          "calls": 593
+        },
+        {
+          "arm": "mlp-fp16-batch-q8",
+          "start_ns": 22840537033458,
+          "end_ns": 22842539670625,
+          "calls": 584
+        },
+        {
+          "arm": "mlp-fp16-width-q8",
+          "start_ns": 22843544023625,
+          "end_ns": 22845547758458,
+          "calls": 590
+        },
+        {
+          "arm": "mlp-fp16-width-q8",
+          "start_ns": 22846549026750,
+          "end_ns": 22848551035208,
+          "calls": 589
+        },
+        {
+          "arm": "mlp-fp16-batch-q8",
+          "start_ns": 22849552483291,
+          "end_ns": 22851555525583,
+          "calls": 590
+        },
+        {
+          "arm": "mlp-fp16-batch-q64",
+          "start_ns": 22852557592750,
+          "end_ns": 22854559923208,
+          "calls": 604
+        },
+        {
+          "arm": "mlp-fp16-width-q64",
+          "start_ns": 22855562488666,
+          "end_ns": 22857564522750,
+          "calls": 651
+        },
+        {
+          "arm": "mlp-fp16-width-q64",
+          "start_ns": 22858565196166,
+          "end_ns": 22860565414250,
+          "calls": 649
+        },
+        {
+          "arm": "mlp-fp16-batch-q64",
+          "start_ns": 22861566104708,
+          "end_ns": 22863566242291,
+          "calls": 632
+        },
+        {
+          "arm": "mlp-w4-batch-q8",
+          "start_ns": 22864566362625,
+          "end_ns": 22866567380041,
+          "calls": 1843
+        },
+        {
+          "arm": "mlp-w4-width-q8",
+          "start_ns": 22867567855666,
+          "end_ns": 22869568126166,
+          "calls": 1891
+        },
+        {
+          "arm": "mlp-w4-width-q8",
+          "start_ns": 22870569002291,
+          "end_ns": 22872569213958,
+          "calls": 1879
+        },
+        {
+          "arm": "mlp-w4-batch-q8",
+          "start_ns": 22873570254916,
+          "end_ns": 22875570624666,
+          "calls": 1876
+        },
+        {
+          "arm": "mlp-w4-batch-q64",
+          "start_ns": 22876571217333,
+          "end_ns": 22878572229125,
+          "calls": 1332
+        },
+        {
+          "arm": "mlp-w4-width-q64",
+          "start_ns": 22879572739166,
+          "end_ns": 22881572828041,
+          "calls": 1804
+        },
+        {
+          "arm": "mlp-w4-width-q64",
+          "start_ns": 22882573685333,
+          "end_ns": 22884574155208,
+          "calls": 1809
+        },
+        {
+          "arm": "mlp-w4-batch-q64",
+          "start_ns": 22885575725208,
+          "end_ns": 22887576876416,
+          "calls": 1317
+        }
+      ]
+    },
+    {
+      "machine": "m1",
+      "name": "forms-att",
+      "discard_s": 1,
+      "block_s": 2,
+      "arms": {
+        "att-apple-c4352-q8": {
+          "calls": 20,
+          "ane_requests": 20,
+          "repeat_identical": true
+        },
+        "att-row-c4352-q8": {
+          "calls": 20,
+          "ane_requests": 20,
+          "repeat_identical": true
+        },
+        "att-blocked-c4352-q8": {
+          "calls": 20,
+          "ane_requests": 20,
+          "repeat_identical": true
+        },
+        "att-apple-c4352-q64": {
+          "calls": 20,
+          "ane_requests": 20,
+          "repeat_identical": true
+        },
+        "att-row-c4352-q64": {
+          "calls": 20,
+          "ane_requests": 20,
+          "repeat_identical": true
+        },
+        "att-blocked-c4352-q64": {
+          "calls": 20,
+          "ane_requests": 20,
+          "repeat_identical": true
+        },
+        "att-apple-c16640-q8": {
+          "calls": 20,
+          "ane_requests": 40,
+          "repeat_identical": true
+        },
+        "att-blocked-c16640-q8": {
+          "calls": 20,
+          "ane_requests": 20,
+          "repeat_identical": true
+        },
+        "att-apple-c16640-q64": {
+          "calls": 20,
+          "ane_requests": 40,
+          "repeat_identical": true
+        },
+        "att-row-c16640-q64": {
+          "calls": 20,
+          "ane_requests": 80,
+          "repeat_identical": true
+        },
+        "att-blocked-c16640-q64": {
+          "calls": 20,
+          "ane_requests": 20,
+          "repeat_identical": true
+        }
+      },
+      "schedule": [
+        "att-apple-c4352-q8",
+        "att-row-c4352-q8",
+        "att-blocked-c4352-q8",
+        "att-blocked-c4352-q8",
+        "att-row-c4352-q8",
+        "att-apple-c4352-q8",
+        "att-apple-c4352-q64",
+        "att-row-c4352-q64",
+        "att-blocked-c4352-q64",
+        "att-blocked-c4352-q64",
+        "att-row-c4352-q64",
+        "att-apple-c4352-q64",
+        "att-apple-c16640-q8",
+        "att-blocked-c16640-q8",
+        "att-blocked-c16640-q8",
+        "att-apple-c16640-q8",
+        "att-apple-c16640-q64",
+        "att-row-c16640-q64",
+        "att-blocked-c16640-q64",
+        "att-blocked-c16640-q64",
+        "att-row-c16640-q64",
+        "att-apple-c16640-q64",
+        "att-blocked-c16640-q64",
+        "att-row-c16640-q64",
+        "att-apple-c16640-q64",
+        "att-apple-c16640-q64",
+        "att-row-c16640-q64",
+        "att-blocked-c16640-q64",
+        "att-blocked-c16640-q8",
+        "att-apple-c16640-q8",
+        "att-apple-c16640-q8",
+        "att-blocked-c16640-q8",
+        "att-blocked-c4352-q64",
+        "att-row-c4352-q64",
+        "att-apple-c4352-q64",
+        "att-apple-c4352-q64",
+        "att-row-c4352-q64",
+        "att-blocked-c4352-q64",
+        "att-blocked-c4352-q8",
+        "att-row-c4352-q8",
+        "att-apple-c4352-q8",
+        "att-apple-c4352-q8",
+        "att-row-c4352-q8",
+        "att-blocked-c4352-q8",
+        "att-apple-c4352-q8",
+        "att-row-c4352-q8",
+        "att-blocked-c4352-q8",
+        "att-blocked-c4352-q8",
+        "att-row-c4352-q8",
+        "att-apple-c4352-q8",
+        "att-apple-c4352-q64",
+        "att-row-c4352-q64",
+        "att-blocked-c4352-q64",
+        "att-blocked-c4352-q64",
+        "att-row-c4352-q64",
+        "att-apple-c4352-q64",
+        "att-apple-c16640-q8",
+        "att-blocked-c16640-q8",
+        "att-blocked-c16640-q8",
+        "att-apple-c16640-q8",
+        "att-apple-c16640-q64",
+        "att-row-c16640-q64",
+        "att-blocked-c16640-q64",
+        "att-blocked-c16640-q64",
+        "att-row-c16640-q64",
+        "att-apple-c16640-q64"
+      ],
+      "blocks": [
+        {
+          "arm": "att-apple-c4352-q8",
+          "start_ns": 22905325427666,
+          "end_ns": 22907326583166,
+          "calls": 881
+        },
+        {
+          "arm": "att-row-c4352-q8",
+          "start_ns": 22908328143791,
+          "end_ns": 22910328238083,
+          "calls": 1160
+        },
+        {
+          "arm": "att-blocked-c4352-q8",
+          "start_ns": 22911328375500,
+          "end_ns": 22913329353250,
+          "calls": 1241
+        },
+        {
+          "arm": "att-blocked-c4352-q8",
+          "start_ns": 22914329931666,
+          "end_ns": 22916330096333,
+          "calls": 1231
+        },
+        {
+          "arm": "att-row-c4352-q8",
+          "start_ns": 22917331588916,
+          "end_ns": 22919331976250,
+          "calls": 1152
+        },
+        {
+          "arm": "att-apple-c4352-q8",
+          "start_ns": 22920332585958,
+          "end_ns": 22922334011833,
+          "calls": 854
+        },
+        {
+          "arm": "att-apple-c4352-q64",
+          "start_ns": 22923336927541,
+          "end_ns": 22925341184708,
+          "calls": 439
+        },
+        {
+          "arm": "att-row-c4352-q64",
+          "start_ns": 22926343851250,
+          "end_ns": 22928347847791,
+          "calls": 395
+        },
+        {
+          "arm": "att-blocked-c4352-q64",
+          "start_ns": 22929351635500,
+          "end_ns": 22931352843125,
+          "calls": 501
+        },
+        {
+          "arm": "att-blocked-c4352-q64",
+          "start_ns": 22932354800458,
+          "end_ns": 22934358161208,
+          "calls": 501
+        },
+        {
+          "arm": "att-row-c4352-q64",
+          "start_ns": 22935360217125,
+          "end_ns": 22937363224500,
+          "calls": 394
+        },
+        {
+          "arm": "att-apple-c4352-q64",
+          "start_ns": 22938366047958,
+          "end_ns": 22940367019875,
+          "calls": 435
+        },
+        {
+          "arm": "att-apple-c16640-q8",
+          "start_ns": 22941402049291,
+          "end_ns": 22943410947708,
+          "calls": 48
+        },
+        {
+          "arm": "att-blocked-c16640-q8",
+          "start_ns": 22944415684000,
+          "end_ns": 22946417416500,
+          "calls": 365
+        },
+        {
+          "arm": "att-blocked-c16640-q8",
+          "start_ns": 22947419581750,
+          "end_ns": 22949421757333,
+          "calls": 366
+        },
+        {
+          "arm": "att-apple-c16640-q8",
+          "start_ns": 22950427407958,
+          "end_ns": 22952447160583,
+          "calls": 48
+        },
+        {
+          "arm": "att-apple-c16640-q64",
+          "start_ns": 22953467093208,
+          "end_ns": 22955492577250,
+          "calls": 28
+        },
+        {
+          "arm": "att-row-c16640-q64",
+          "start_ns": 22956575734208,
+          "end_ns": 22958659068250,
+          "calls": 23
+        },
+        {
+          "arm": "att-blocked-c16640-q64",
+          "start_ns": 22959663434583,
+          "end_ns": 22961667676916,
+          "calls": 102
+        },
+        {
+          "arm": "att-blocked-c16640-q64",
+          "start_ns": 22962669075458,
+          "end_ns": 22964675419333,
+          "calls": 102
+        },
+        {
+          "arm": "att-row-c16640-q64",
+          "start_ns": 22965743205541,
+          "end_ns": 22967749737458,
+          "calls": 24
+        },
+        {
+          "arm": "att-apple-c16640-q64",
+          "start_ns": 22968812336250,
+          "end_ns": 22970858670416,
+          "calls": 29
+        },
+        {
+          "arm": "att-blocked-c16640-q64",
+          "start_ns": 22971872603833,
+          "end_ns": 22973880725208,
+          "calls": 102
+        },
+        {
+          "arm": "att-row-c16640-q64",
+          "start_ns": 22974940879916,
+          "end_ns": 22976981170958,
+          "calls": 24
+        },
+        {
+          "arm": "att-apple-c16640-q64",
+          "start_ns": 22978018744125,
+          "end_ns": 22980042440833,
+          "calls": 28
+        },
+        {
+          "arm": "att-apple-c16640-q64",
+          "start_ns": 22981067087708,
+          "end_ns": 22983093658416,
+          "calls": 28
+        },
+        {
+          "arm": "att-row-c16640-q64",
+          "start_ns": 22984098784416,
+          "end_ns": 22986138424791,
+          "calls": 23
+        },
+        {
+          "arm": "att-blocked-c16640-q64",
+          "start_ns": 22987156723541,
+          "end_ns": 22989167850291,
+          "calls": 103
+        },
+        {
+          "arm": "att-blocked-c16640-q8",
+          "start_ns": 22990169346375,
+          "end_ns": 22992173660541,
+          "calls": 360
+        },
+        {
+          "arm": "att-apple-c16640-q8",
+          "start_ns": 22993195509833,
+          "end_ns": 22995219440708,
+          "calls": 48
+        },
+        {
+          "arm": "att-apple-c16640-q8",
+          "start_ns": 22996228159625,
+          "end_ns": 22998246674916,
+          "calls": 48
+        },
+        {
+          "arm": "att-blocked-c16640-q8",
+          "start_ns": 22999246905416,
+          "end_ns": 23001252243875,
+          "calls": 359
+        },
+        {
+          "arm": "att-blocked-c4352-q64",
+          "start_ns": 23002254341583,
+          "end_ns": 23004254600125,
+          "calls": 498
+        },
+        {
+          "arm": "att-row-c4352-q64",
+          "start_ns": 23005258201083,
+          "end_ns": 23007259415208,
+          "calls": 391
+        },
+        {
+          "arm": "att-apple-c4352-q64",
+          "start_ns": 23008261871666,
+          "end_ns": 23010263614375,
+          "calls": 436
+        },
+        {
+          "arm": "att-apple-c4352-q64",
+          "start_ns": 23011264960875,
+          "end_ns": 23013265758208,
+          "calls": 439
+        },
+        {
+          "arm": "att-row-c4352-q64",
+          "start_ns": 23014270636541,
+          "end_ns": 23016275520750,
+          "calls": 393
+        },
+        {
+          "arm": "att-blocked-c4352-q64",
+          "start_ns": 23017277456625,
+          "end_ns": 23019277970666,
+          "calls": 500
+        },
+        {
+          "arm": "att-blocked-c4352-q8",
+          "start_ns": 23020279060083,
+          "end_ns": 23022279172125,
+          "calls": 1238
+        },
+        {
+          "arm": "att-row-c4352-q8",
+          "start_ns": 23023280020291,
+          "end_ns": 23025280500375,
+          "calls": 1171
+        },
+        {
+          "arm": "att-apple-c4352-q8",
+          "start_ns": 23026280905541,
+          "end_ns": 23028282132666,
+          "calls": 876
+        },
+        {
+          "arm": "att-apple-c4352-q8",
+          "start_ns": 23029282541125,
+          "end_ns": 23031282570416,
+          "calls": 862
+        },
+        {
+          "arm": "att-row-c4352-q8",
+          "start_ns": 23032283926291,
+          "end_ns": 23034284884625,
+          "calls": 1149
+        },
+        {
+          "arm": "att-blocked-c4352-q8",
+          "start_ns": 23035285730875,
+          "end_ns": 23037286008916,
+          "calls": 1238
+        },
+        {
+          "arm": "att-apple-c4352-q8",
+          "start_ns": 23038287828500,
+          "end_ns": 23040288786666,
+          "calls": 869
+        },
+        {
+          "arm": "att-row-c4352-q8",
+          "start_ns": 23041290202083,
+          "end_ns": 23043291462916,
+          "calls": 1159
+        },
+        {
+          "arm": "att-blocked-c4352-q8",
+          "start_ns": 23044291837916,
+          "end_ns": 23046292097416,
+          "calls": 1234
+        },
+        {
+          "arm": "att-blocked-c4352-q8",
+          "start_ns": 23047292955500,
+          "end_ns": 23049293583583,
+          "calls": 1193
+        },
+        {
+          "arm": "att-row-c4352-q8",
+          "start_ns": 23050294512166,
+          "end_ns": 23052295613416,
+          "calls": 1100
+        },
+        {
+          "arm": "att-apple-c4352-q8",
+          "start_ns": 23053295773583,
+          "end_ns": 23055296954958,
+          "calls": 846
+        },
+        {
+          "arm": "att-apple-c4352-q64",
+          "start_ns": 23056301030083,
+          "end_ns": 23058304001875,
+          "calls": 437
+        },
+        {
+          "arm": "att-row-c4352-q64",
+          "start_ns": 23059305768541,
+          "end_ns": 23061309923458,
+          "calls": 391
+        },
+        {
+          "arm": "att-blocked-c4352-q64",
+          "start_ns": 23062313094541,
+          "end_ns": 23064313650541,
+          "calls": 499
+        },
+        {
+          "arm": "att-blocked-c4352-q64",
+          "start_ns": 23065314665875,
+          "end_ns": 23067318562708,
+          "calls": 485
+        },
+        {
+          "arm": "att-row-c4352-q64",
+          "start_ns": 23068320486125,
+          "end_ns": 23070324615500,
+          "calls": 387
+        },
+        {
+          "arm": "att-apple-c4352-q64",
+          "start_ns": 23071327305500,
+          "end_ns": 23073330059666,
+          "calls": 438
+        },
+        {
+          "arm": "att-apple-c16640-q8",
+          "start_ns": 23074347269416,
+          "end_ns": 23076365137458,
+          "calls": 50
+        },
+        {
+          "arm": "att-blocked-c16640-q8",
+          "start_ns": 23077366182916,
+          "end_ns": 23079367699250,
+          "calls": 352
+        },
+        {
+          "arm": "att-blocked-c16640-q8",
+          "start_ns": 23080370501875,
+          "end_ns": 23082375700875,
+          "calls": 353
+        },
+        {
+          "arm": "att-apple-c16640-q8",
+          "start_ns": 23083389972625,
+          "end_ns": 23085396882125,
+          "calls": 50
+        },
+        {
+          "arm": "att-apple-c16640-q64",
+          "start_ns": 23086406014083,
+          "end_ns": 23088408038458,
+          "calls": 28
+        },
+        {
+          "arm": "att-row-c16640-q64",
+          "start_ns": 23089464490500,
+          "end_ns": 23091530228916,
+          "calls": 23
+        },
+        {
+          "arm": "att-blocked-c16640-q64",
+          "start_ns": 23092536783333,
+          "end_ns": 23094546356000,
+          "calls": 102
+        },
+        {
+          "arm": "att-blocked-c16640-q64",
+          "start_ns": 23095549772791,
+          "end_ns": 23097560279083,
+          "calls": 102
+        },
+        {
+          "arm": "att-row-c16640-q64",
+          "start_ns": 23098649297000,
+          "end_ns": 23100666135541,
+          "calls": 22
+        },
+        {
+          "arm": "att-apple-c16640-q64",
+          "start_ns": 23101691948125,
+          "end_ns": 23103756007625,
+          "calls": 29
+        }
+      ]
+    }
+  ],
+  "not_timed": [
+    {
+      "machine": "m5",
+      "graph": "blocked p64, 16,640 keys",
+      "reason": "ANE compile failed; no ANE request"
+    },
+    {
+      "machine": "m1",
+      "graph": "row base and v64, 16,640 keys, 8 tokens per call",
+      "reason": "the first ANE request fails with 0xe00002bc and the process aborts"
+    }
+  ]
+}

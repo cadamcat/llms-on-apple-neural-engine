@@ -48,6 +48,18 @@
     "layout-046": "layout.attention.16640.apple-error",
     "layout-047": "layout.attention.1280.blocked-error",
     "layout-048": "layout.attention.16640.blocked-error",
+    "layout-055": "layout.mlp.fp16.64.speed",
+    "layout-056": "layout.mlp.w4.64.speed",
+    "layout-057": "layout.mlp.fp16.8.speed",
+    "layout-058": "layout.mlp.w4.8.speed",
+    "layout-059": "layout.attention.8.4352.row-speed",
+    "layout-060": "layout.attention.64.4352.row-speed",
+    "layout-061": "layout.attention.8.16640.row-speed",
+    "layout-062": "layout.attention.64.16640.row-speed",
+    "layout-063": "layout.attention.8.4352.blocked-speed",
+    "layout-064": "layout.attention.64.4352.blocked-speed",
+    "layout-065": "layout.attention.8.16640.blocked-speed",
+    "layout-066": "layout.attention.64.16640.blocked-speed",
     "layout-049": "layout.mlp.saved-ms",
     "layout-050": "layout.model.saved-ms",
     "layout-051": "layout.model.1024.call-ms",
@@ -56,15 +68,13 @@
     "layout-054": "layout.timed-calls"
   },
   "README.md": {
-    "layout-007": "layout.mlp.64.speeds-rounded",
-    "layout-001": "layout.mlp.64.speeds",
+    "layout-006": "layout.mlp.64.speeds",
     "layout-004": "layout.mlp.fp16.64.speed",
     "layout-005": "layout.mlp.w4.64.speed",
     "layout-002": "layout.attention.8.16640.blocked-speed"
   },
   "README.zh-CN.md": {
-    "layout-007": "layout.mlp.64.speeds-rounded",
-    "layout-001": "layout.mlp.64.speeds",
+    "layout-006": "layout.mlp.64.speeds",
     "layout-004": "layout.mlp.fp16.64.speed",
     "layout-005": "layout.mlp.w4.64.speed",
     "layout-002": "layout.attention.8.16640.blocked-speed"

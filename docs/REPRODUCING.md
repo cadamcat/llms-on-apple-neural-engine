@@ -61,6 +61,7 @@ Choose the command for the result you want to inspect:
 | Core ML and Core AI on the same E4B codes | `python scripts/verify_g7.py` | Re-admit recorded controls; recompute block speed and power fields; no device |
 | Four-bit representations of the same E4B codes | `python scripts/verify_g8.py` | Check asset audits; re-admit recorded controls; recompute block speed and power fields; no device |
 | MLP layouts and attention forms on ANE | `python scripts/verify_export_layout.py` | Recompute recorded timing blocks and check placement; no device |
+| Rounding of products, scaled attention and the 4-bit recount | `python scripts/verify_product_rounding.py` | Recompute published outputs and timing blocks; no device |
 | Disk space held by the ANE compiler service | `python scripts/verify_ane_compiler_disk.py` | Recompute redacted observations; no device |
 | Complete Qwen3-4B on a 256 / 2K / 32K graph ladder | `python scripts/verify_g3.py` | Recompute bundled raw request and power fields; no device |
 | Native W4A16 service speed, memory, temperature and fans | `python scripts/verify_g2.py` | Recompute bundled observations; no device |
@@ -176,6 +177,7 @@ python findings/coreai-palettized-weights-gpu/repro/verify.py
 python scripts/verify_g7.py
 python scripts/verify_g8.py
 python scripts/verify_export_layout.py
+python scripts/verify_product_rounding.py
 python findings/coreai-qdq-multiply-scale/repro/coreml/verify.py
 python scripts/check_source_identity.py --check
 python scripts/summarize.py

@@ -130,7 +130,7 @@
       "description": "The binary16 grid around one exact 32-term dot product. The exact value lies between two representable numbers, so any correctly rounded result must be one of those two. The recorded device output is a third value, one unit in the last place beyond the lower one. This excludes final rounding alone, not intermediate product or accumulation effects.",
       "sources": [
         "results/historical/dot-localization.json",
-        "findings/fp16-dot-residual/README.md"
+        "findings/fp16-dot-residual/DETAILS.md"
       ],
       "semantic_checks": [
         "Exact value lies strictly between two binary16 values",
@@ -3838,6 +3838,347 @@
       ],
       "generation": "Shared standard-library Canvas; medians recomputed from the timed blocks.",
       "scope": "Isolated MLP and attention graphs with random values on one M5 Pro; no complete layer or model."
+    },
+    {
+      "filename": "product-rounding.svg",
+      "sources": [
+        "findings/ane-product-rounding/repro/recorded/accuracy.json",
+        "findings/ane-product-rounding/repro/recorded/impact.json"
+      ],
+      "points_or_scope": [
+        {
+          "form": "channel",
+          "values": "base",
+          "error_percent": 9.810816641983815
+        },
+        {
+          "form": "channel",
+          "values": "v64",
+          "error_percent": 0.3865649519091892
+        },
+        {
+          "form": "row",
+          "values": "base",
+          "error_percent": 9.83494414420407
+        },
+        {
+          "form": "row",
+          "values": "v64",
+          "error_percent": 0.15309828015271498
+        },
+        {
+          "form": "blocked",
+          "values": "base",
+          "error_percent": 13.209251161414842
+        },
+        {
+          "form": "blocked",
+          "values": "v64",
+          "error_percent": 0.5575991420459155
+        },
+        {
+          "text": "honglou",
+          "arithmetic": "pv-ane",
+          "from": 0,
+          "changed_percent": 0.09765625
+        },
+        {
+          "text": "honglou",
+          "arithmetic": "pv-ane",
+          "from": 1024,
+          "changed_percent": 0.5859375
+        },
+        {
+          "text": "honglou",
+          "arithmetic": "pv-ane",
+          "from": 2048,
+          "changed_percent": 1.953125
+        },
+        {
+          "text": "honglou",
+          "arithmetic": "pv-ane",
+          "from": 4096,
+          "changed_percent": 2.8076171875
+        },
+        {
+          "text": "honglou",
+          "arithmetic": "pv-ane",
+          "from": 8192,
+          "changed_percent": 4.248565498718105
+        },
+        {
+          "text": "moby",
+          "arithmetic": "pv-ane",
+          "from": 0,
+          "changed_percent": 0.0
+        },
+        {
+          "text": "moby",
+          "arithmetic": "pv-ane",
+          "from": 1024,
+          "changed_percent": 0.68359375
+        },
+        {
+          "text": "moby",
+          "arithmetic": "pv-ane",
+          "from": 2048,
+          "changed_percent": 0.732421875
+        },
+        {
+          "text": "moby",
+          "arithmetic": "pv-ane",
+          "from": 4096,
+          "changed_percent": 1.3671875
+        },
+        {
+          "text": "moby",
+          "arithmetic": "pv-ane",
+          "from": 8192,
+          "changed_percent": 2.4905383958002685
+        },
+        {
+          "text": "pride",
+          "arithmetic": "pv-ane",
+          "from": 0,
+          "changed_percent": 0.1953125
+        },
+        {
+          "text": "pride",
+          "arithmetic": "pv-ane",
+          "from": 1024,
+          "changed_percent": 0.78125
+        },
+        {
+          "text": "pride",
+          "arithmetic": "pv-ane",
+          "from": 2048,
+          "changed_percent": 0.732421875
+        },
+        {
+          "text": "pride",
+          "arithmetic": "pv-ane",
+          "from": 4096,
+          "changed_percent": 1.0986328125
+        },
+        {
+          "text": "pride",
+          "arithmetic": "pv-ane",
+          "from": 8192,
+          "changed_percent": 2.2097424001953363
+        },
+        {
+          "text": "docs",
+          "arithmetic": "pv-ane",
+          "from": 0,
+          "changed_percent": 0.5859375
+        },
+        {
+          "text": "docs",
+          "arithmetic": "pv-ane",
+          "from": 1024,
+          "changed_percent": 0.5859375
+        },
+        {
+          "text": "docs",
+          "arithmetic": "pv-ane",
+          "from": 2048,
+          "changed_percent": 0.48828125
+        },
+        {
+          "text": "docs",
+          "arithmetic": "pv-ane",
+          "from": 4096,
+          "changed_percent": 0.9521484375
+        },
+        {
+          "text": "docs",
+          "arithmetic": "pv-ane",
+          "from": 8192,
+          "changed_percent": 2.15648327343102
+        },
+        {
+          "text": "code",
+          "arithmetic": "pv-ane",
+          "from": 0,
+          "changed_percent": 0.0
+        },
+        {
+          "text": "code",
+          "arithmetic": "pv-ane",
+          "from": 1024,
+          "changed_percent": 0.09765625
+        },
+        {
+          "text": "code",
+          "arithmetic": "pv-ane",
+          "from": 2048,
+          "changed_percent": 0.146484375
+        },
+        {
+          "text": "code",
+          "arithmetic": "pv-ane",
+          "from": 4096,
+          "changed_percent": 0.439453125
+        },
+        {
+          "text": "code",
+          "arithmetic": "pv-ane",
+          "from": 8192,
+          "changed_percent": 0.7203027713343914
+        },
+        {
+          "text": "honglou",
+          "arithmetic": "pv-ane64",
+          "from": 0,
+          "changed_percent": 0.0
+        },
+        {
+          "text": "honglou",
+          "arithmetic": "pv-ane64",
+          "from": 1024,
+          "changed_percent": 0.0
+        },
+        {
+          "text": "honglou",
+          "arithmetic": "pv-ane64",
+          "from": 2048,
+          "changed_percent": 0.09765625
+        },
+        {
+          "text": "honglou",
+          "arithmetic": "pv-ane64",
+          "from": 4096,
+          "changed_percent": 0.048828125
+        },
+        {
+          "text": "honglou",
+          "arithmetic": "pv-ane64",
+          "from": 8192,
+          "changed_percent": 0.17091930167256744
+        },
+        {
+          "text": "moby",
+          "arithmetic": "pv-ane64",
+          "from": 0,
+          "changed_percent": 0.0
+        },
+        {
+          "text": "moby",
+          "arithmetic": "pv-ane64",
+          "from": 1024,
+          "changed_percent": 0.0
+        },
+        {
+          "text": "moby",
+          "arithmetic": "pv-ane64",
+          "from": 2048,
+          "changed_percent": 0.146484375
+        },
+        {
+          "text": "moby",
+          "arithmetic": "pv-ane64",
+          "from": 4096,
+          "changed_percent": 0.048828125
+        },
+        {
+          "text": "moby",
+          "arithmetic": "pv-ane64",
+          "from": 8192,
+          "changed_percent": 0.08545965083628372
+        },
+        {
+          "text": "pride",
+          "arithmetic": "pv-ane64",
+          "from": 0,
+          "changed_percent": 0.0
+        },
+        {
+          "text": "pride",
+          "arithmetic": "pv-ane64",
+          "from": 1024,
+          "changed_percent": 0.0
+        },
+        {
+          "text": "pride",
+          "arithmetic": "pv-ane64",
+          "from": 2048,
+          "changed_percent": 0.048828125
+        },
+        {
+          "text": "pride",
+          "arithmetic": "pv-ane64",
+          "from": 4096,
+          "changed_percent": 0.09765625
+        },
+        {
+          "text": "pride",
+          "arithmetic": "pv-ane64",
+          "from": 8192,
+          "changed_percent": 0.036625564644121596
+        },
+        {
+          "text": "docs",
+          "arithmetic": "pv-ane64",
+          "from": 0,
+          "changed_percent": 0.1953125
+        },
+        {
+          "text": "docs",
+          "arithmetic": "pv-ane64",
+          "from": 1024,
+          "changed_percent": 0.0
+        },
+        {
+          "text": "docs",
+          "arithmetic": "pv-ane64",
+          "from": 2048,
+          "changed_percent": 0.0
+        },
+        {
+          "text": "docs",
+          "arithmetic": "pv-ane64",
+          "from": 4096,
+          "changed_percent": 0.0
+        },
+        {
+          "text": "docs",
+          "arithmetic": "pv-ane64",
+          "from": 8192,
+          "changed_percent": 0.13823610727121924
+        },
+        {
+          "text": "code",
+          "arithmetic": "pv-ane64",
+          "from": 0,
+          "changed_percent": 0.0
+        },
+        {
+          "text": "code",
+          "arithmetic": "pv-ane64",
+          "from": 1024,
+          "changed_percent": 0.0
+        },
+        {
+          "text": "code",
+          "arithmetic": "pv-ane64",
+          "from": 2048,
+          "changed_percent": 0.0
+        },
+        {
+          "text": "code",
+          "arithmetic": "pv-ane64",
+          "from": 4096,
+          "changed_percent": 0.0244140625
+        },
+        {
+          "text": "code",
+          "arithmetic": "pv-ane64",
+          "from": 8192,
+          "changed_percent": 0.012208521548040533
+        }
+      ],
+      "generation": "Shared standard-library Canvas; shares recomputed from counts.",
+      "scope": "Attention graphs on ANE with inputs from one model, and a GPU simulation of that model; not a complete model on ANE."
     }
   ]
 }
