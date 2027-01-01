@@ -16,7 +16,7 @@ The weights are ±1 times one shared scale, which makes the right answer easy to
 
 ## The imported records
 
-The records in `results/historical/` and beside some findings come from our own research runs, some of them with real models. We publish values derived from the models, not their weights or activations.
+The records in `results/historical/` and beside some findings come from our own research runs, some of them with real models. We publish values derived from the models, not their weights. One set of real attention inputs is [available too](../findings/ane-product-rounding/repro/blocked-sdpa/).
 
 ## How to read a spread
 

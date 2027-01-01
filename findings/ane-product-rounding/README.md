@@ -79,7 +79,7 @@ It has limits:
 - **The values can overflow.** They must stay below about 1,000. The largest in our test was 124. The blocked form also adds unnormalized products, so check its range with your own model.
 - **The cause stays.** An M1 Pro and an M5 Pro round alike, so this is probably how the hardware works. Apple could scale automatically in the compiler, or document the limit.
 
-The blocked form could do better by normalizing the probabilities before it multiplies by the values. We have not tried that. We reported it as [coreai-models #778](https://github.com/apple/coreai-models/issues/778), with a script that needs no model and the coreai-models version of 2026-12-31, which still has the error.
+The blocked form could do better by normalizing the probabilities before it multiplies by the values. We have not tried that. We reported it as [coreai-models #778](https://github.com/apple/coreai-models/issues/778), using the coreai-models version of 2026-12-31, which still has the error. [The script and our real inputs](repro/blocked-sdpa/) are here.
 
 ## Ordinary linear layers show it too
 
